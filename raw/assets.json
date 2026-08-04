@@ -1,0 +1,103 @@
+{
+ "css": {},
+ "skin": {
+  "/wiki/skins/common/commonPrint.css": {
+   "timestamp": "20070212053112",
+   "url": "http://www.dcpp.net:80/wiki/skins/common/commonPrint.css?42b"
+  },
+  "/wiki/skins/common/images/button_bold.png": {
+   "timestamp": "20070219133925",
+   "url": "http://www.dcpp.net:80/wiki/skins/common/images/button_bold.png"
+  },
+  "/wiki/skins/common/images/button_extlink.png": {
+   "timestamp": "20070219134305",
+   "url": "http://www.dcpp.net:80/wiki/skins/common/images/button_extlink.png"
+  },
+  "/wiki/skins/common/images/button_headline.png": {
+   "timestamp": "20070219133831",
+   "url": "http://www.dcpp.net:80/wiki/skins/common/images/button_headline.png"
+  },
+  "/wiki/skins/common/images/button_hr.png": {
+   "timestamp": "20070219133944",
+   "url": "http://www.dcpp.net:80/wiki/skins/common/images/button_hr.png"
+  },
+  "/wiki/skins/common/images/button_image.png": {
+   "timestamp": "20070219134134",
+   "url": "http://www.dcpp.net:80/wiki/skins/common/images/button_image.png"
+  },
+  "/wiki/skins/common/images/button_italic.png": {
+   "timestamp": "20070219134015",
+   "url": "http://www.dcpp.net:80/wiki/skins/common/images/button_italic.png"
+  },
+  "/wiki/skins/common/images/button_link.png": {
+   "timestamp": "20070219133909",
+   "url": "http://www.dcpp.net:80/wiki/skins/common/images/button_link.png"
+  },
+  "/wiki/skins/common/images/button_math.png": {
+   "timestamp": "20070219133901",
+   "url": "http://www.dcpp.net:80/wiki/skins/common/images/button_math.png"
+  },
+  "/wiki/skins/common/images/button_media.png": {
+   "timestamp": "20070219133711",
+   "url": "http://www.dcpp.net:80/wiki/skins/common/images/button_media.png"
+  },
+  "/wiki/skins/common/images/button_nowiki.png": {
+   "timestamp": "20070219134203",
+   "url": "http://www.dcpp.net:80/wiki/skins/common/images/button_nowiki.png"
+  },
+  "/wiki/skins/common/images/button_sig.png": {
+   "timestamp": "20070219134255",
+   "url": "http://www.dcpp.net:80/wiki/skins/common/images/button_sig.png"
+  },
+  "/wiki/skins/common/images/poweredby_mediawiki_88x31.png": {
+   "timestamp": "20070212053245",
+   "url": "http://www.dcpp.net:80/wiki/skins/common/images/poweredby_mediawiki_88x31.png"
+  },
+  "/wiki/skins/common/wikibits.js": {
+   "timestamp": "20070212053228",
+   "url": "http://www.dcpp.net:80/wiki/skins/common/wikibits.js?42b"
+  },
+  "/wiki/skins/monobook/handheld.css": {
+   "timestamp": "20070212053337",
+   "url": "http://www.dcpp.net:80/wiki/skins/monobook/handheld.css?42b"
+  }
+ },
+ "images": {
+  "/wiki/images/c/c3/Bcdcpp0.686b.PNG": {
+   "timestamp": "20060518054607",
+   "url": "http://dcpp.net:80/wiki/images/c/c3/Bcdcpp0.686b.PNG"
+  },
+  "/wiki/images/e/e8/Lm128.png": {
+   "timestamp": "20060506153658",
+   "url": "http://dcpp.net:80/wiki/images/e/e8/Lm128.png"
+  },
+  "/wiki/images/f/f0/NMDCv1.0beta9.png": {
+   "timestamp": "20070203180813",
+   "url": "http://www.dcpp.net:80/wiki/images/f/f0/NMDCv1.0beta9.png"
+  },
+  "/wiki/images/thumb/0/0f/DCHSharp-0.6-Beta.PNG/250px-DCHSharp-0.6-Beta.PNG": {
+   "timestamp": "20060518142123",
+   "url": "http://www.dcpp.net:80/wiki/images/thumb/0/0f/DCHSharp-0.6-Beta.PNG/250px-DCHSharp-0.6-Beta.PNG"
+  },
+  "/wiki/images/thumb/8/84/YABBA.png/250px-YABBA.png": {
+   "timestamp": "20070210144858",
+   "url": "http://www.dcpp.net:80/wiki/images/thumb/8/84/YABBA.png/250px-YABBA.png"
+  },
+  "/wiki/images/thumb/b/bb/BlackDC.png/200px-BlackDC.png": {
+   "timestamp": "20060513094406",
+   "url": "http://www.dcpp.net:80/wiki/images/thumb/b/bb/BlackDC.png/200px-BlackDC.png"
+  },
+  "/wiki/images/thumb/c/c3/Bcdcpp0.686b.PNG/200px-Bcdcpp0.686b.PNG": {
+   "timestamp": "20060510164533",
+   "url": "http://www.dcpp.net:80/wiki/images/thumb/c/c3/Bcdcpp0.686b.PNG/200px-Bcdcpp0.686b.PNG"
+  },
+  "/wiki/images/thumb/c/c3/Bcdcpp0.686b.PNG/800px-Bcdcpp0.686b.PNG": {
+   "timestamp": "20060518055645",
+   "url": "http://dcpp.net:80/wiki/images/thumb/c/c3/Bcdcpp0.686b.PNG/800px-Bcdcpp0.686b.PNG"
+  },
+  "/wiki/images/thumb/f/f0/NMDCv1.0beta9.png/250px-NMDCv1.0beta9.png": {
+   "timestamp": "20060721143857",
+   "url": "http://www.dcpp.net:80/wiki/images/thumb/f/f0/NMDCv1.0beta9.png/250px-NMDCv1.0beta9.png"
+  }
+ }
+}

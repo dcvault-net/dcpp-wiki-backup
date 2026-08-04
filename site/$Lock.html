@@ -1,0 +1,142 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html dir="ltr" lang="en" xml:lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<meta content="$Lock,$Key,Client-Hub Handshake,Clients,DCPlusPlus,Hubs,LockToKey,NMDC,NMDC Hub,Hublist Registration,Client-Client Handshake" name="keywords"/>
+
+<title>$Lock - DCppWiki</title>
+
+
+
+
+
+
+
+
+
+
+
+<!-- Head Scripts -->
+<link href="/skin/monobook/main.css" media="screen" rel="stylesheet"/><link href="/skin/common/commonPrint.css" media="print" rel="stylesheet"/><link href="/overrides.css" media="all" rel="stylesheet"/></head>
+<body class="ns-0 ltr">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content">
+<a id="top" name="top"></a>
+<h1 class="firstHeading">$Lock</h1>
+<div id="bodyContent">
+
+
+ <!-- start content -->
+<div class="table-scroll"><table class="toc" id="toc" summary="Contents"><tr><td><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1"><a href="#Syntax"><span class="tocnumber">1</span> <span class="toctext">Syntax</span></a></li>
+<li class="toclevel-1"><a href="#Description"><span class="tocnumber">2</span> <span class="toctext">Description</span></a></li>
+<li class="toclevel-1"><a href="#NMDC_Hub_specific_behaviour"><span class="tocnumber">3</span> <span class="toctext">NMDC Hub specific behaviour</span></a></li>
+<li class="toclevel-1"><a href="#See_also"><span class="tocnumber">4</span> <span class="toctext">See also</span></a></li>
+</ul>
+</td></tr></table></div>
+<a name="Syntax"></a><h2>Syntax</h2>
+<pre>$Lock &lt;lock&gt; Pk=&lt;pk&gt;|
+</pre>
+<a name="Description"></a><h2>Description</h2>
+<p>This command is presumably used to make sure that only the original DC client (<a href="/NMDC">NMDC</a>) would be able to connect to Direct Connect <a href="/Hubs">Hubs</a> and <a href="/Clients">Clients</a>. Hubs are not required to check the validity of the returned key, but they must send this command.
+</p>
+<ul><li> &lt;lock&gt; is a sequence of random characters (except (space), $, |, (?more?)), the minimum and maximum length is not known.
+</li><li> It is not known what the &lt;pk&gt; is for. and some client implementations skip the Pk= part altogether (<a href="/DCPlusPlus">DC++</a> can cope with this, presumably <a href="/NMDC">NMDC</a> as well).
+</li></ul>
+<p>This command is used in the <a href="/Client-Hub_Handshake">Client-Hub Handshake</a>, the <a class="new disabled-chrome" href="#" title="Not available in this archive">Client-Client Handshake</a> and the <a class="new disabled-chrome" href="#" title="Not available in this archive">Hublist Registration</a>. The other party has to authenticate itself using the <a href="/LockToKey">LockToKey</a> function. The algorithm used has been decrypted however, so now anyone may create a client for the DC network.
+</p><p>The client never has to send a $Lock to the hub. Clients have to send a $Lock when two clients connect to eachother.
+</p><p>Example lock for DC++-0.242:
+</p>
+<pre>$Lock EXTENDEDPROTOCOLABCABCABCABCABCABC Pk=DCPLUSPLUS0.242ABCABC|
+</pre>
+<p>The "ABCABC" section is just fillers.
+</p>
+<a name="NMDC_Hub_specific_behaviour"></a><h2><a href="/NMDC_Hub">NMDC Hub</a> specific behaviour</h2>
+<ul><li> Lock length: 46 to 115
+</li><li> Pk length: 16
+</li><li> Characters: random, from code 37 to 122
+</li></ul>
+<a name="See_also"></a><h2>See also</h2>
+<p><a href="/$Key">$Key</a>
+</p>
+<!-- Saved in parser cache with key dcpp_mediawiki:pcache:idhash:999-0!1!0!0!!en!2 and timestamp 20061206132138 -->
+
+<div id="catlinks"><p class="catlinks"><a class="disabled-chrome" href="#" title="Not available in this archive">Category</a>: <span dir="ltr"><a href="/Category_NMDC_commands">NMDC commands</a></span></p></div> <!-- end content -->
+<div class="visualClear"></div>
+</div>
+</div>
+</div>
+<div id="column-one">
+<div class="portlet" id="p-cactions">
+<h5>Views</h5>
+<ul>
+<li class="selected" id="ca-nstab-main"><a href="/$Lock">Article</a></li>
+<li class="new" id="ca-talk"><a class="disabled-chrome" href="#" title="Not available in this archive">Discussion</a></li>
+<li id="ca-edit"><a class="disabled-chrome" href="#" title="Not available in this archive">Edit</a></li>
+<li id="ca-history"><a class="disabled-chrome" href="#" title="Not available in this archive">History</a></li>
+</ul>
+</div>
+<div class="portlet" id="p-personal">
+<h5>Personal tools</h5>
+<div class="pBody">
+<ul>
+<li id="pt-login"><a class="disabled-chrome" href="#" title="Not available in this archive">Log in / create account</a></li>
+</ul>
+</div>
+</div>
+<div class="portlet" id="p-logo">
+<a href="/" style=""></a>
+</div>
+
+<div class="portlet" id="p-navigation">
+<h5>Navigation</h5>
+<div class="pBody">
+<ul>
+<li id="n-mainpage"><a href="/">Main Page</a></li>
+<li id="n-currentevents"><a href="/DCppWiki_Current_events">Current events</a></li>
+<li id="n-recentchanges"><a class="disabled-chrome" href="#" title="Page not archived">Recent changes</a></li>
+<li id="n-randompage"><a class="disabled-chrome" href="#" title="Page not archived">Random page</a></li>
+<li id="n-help"><a href="/Help_Contents">Help</a></li>
+<li id="n-allpages"><a href="/Special_Allpages">All pages</a></li></ul>
+</div>
+</div>
+<div class="portlet" id="p-search">
+<h5><label for="searchInput">Search</label></h5>
+<div class="pBody" id="searchBody">
+<form action="/search" id="searchform" method="get"><div>
+<input accesskey="f" id="searchInput" name="search" type="text" value=""/>
+<input class="searchButton" id="searchGoButton" name="go" type="submit" value="Go"/> 
+				<input class="searchButton" name="fulltext" type="submit" value="Search"/>
+</div></form>
+</div>
+</div>
+<div class="portlet" id="p-tb">
+<h5>Toolbox</h5>
+<div class="pBody">
+<ul>
+<li id="t-whatlinkshere"><a class="disabled-chrome" href="#" title="Page not archived">What links here</a></li>
+<li id="t-recentchangeslinked"><a class="disabled-chrome" href="#" title="Page not archived">Related changes</a></li>
+<li id="t-upload"><a class="disabled-chrome" href="#" title="Page not archived">Upload file</a></li>
+<li id="t-specialpages"><a class="disabled-chrome" href="#" title="Page not archived">Special pages</a></li>
+<li id="t-print"><a class="disabled-chrome" href="#" title="Not available in this archive">Printable version</a></li> <li id="t-permalink"><a class="disabled-chrome" href="#" title="Not available in this archive">Permanent link</a></li> </ul>
+</div>
+</div>
+</div><!-- end of the left (by default at least) column -->
+<div class="visualClear"></div>
+<div id="footer"><div class="archive-note">This is a static archive of the <b>DCppWiki</b> (dcpp.net/wiki), the DC++ project wiki and NMDC protocol reference. It was reconstructed from <a href="https://web.archive.org/">Internet Archive</a> snapshots of 2005 to 2007, each page taken from its last good capture. Links to pages the archive never captured are shown <span style="color:#ba0000">red</span> and cannot be opened. The MonoBook skin CSS is the stock MediaWiki 1.6 file, since dcpp.net’s own copy was not archived.</div>
+<div id="f-poweredbyico"><a href="http://www.mediawiki.org/"><img alt="MediaWiki" src="/skin/common/images/poweredby_mediawiki_88x31.png"/></a></div>
+<ul id="f-list">
+<li id="lastmod"> This page was last modified 20:14, 28 September 2006.</li>
+<li id="viewcount">This page has been accessed 3,031 times.</li>
+<li id="privacy"><a href="/DCppWiki_Privacy_policy">Privacy policy</a></li>
+<li id="about"><a href="/DCppWiki_About">About DCppWiki</a></li>
+<li id="disclaimer"><a href="/DCppWiki_General_disclaimer">Disclaimers</a></li>
+</ul>
+</div>
+
+</div>
+<!-- Served by lilo in 0.08 secs. -->
+</body></html>

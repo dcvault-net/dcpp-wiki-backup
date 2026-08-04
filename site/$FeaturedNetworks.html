@@ -1,0 +1,136 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html dir="ltr" lang="en" xml:lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<meta content="$FeaturedNetworks,Hub,MHC" name="keywords"/>
+
+<title>$FeaturedNetworks - DCppWiki</title>
+
+
+
+
+
+
+
+
+
+
+
+<!-- Head Scripts -->
+<link href="/skin/monobook/main.css" media="screen" rel="stylesheet"/><link href="/skin/common/commonPrint.css" media="print" rel="stylesheet"/><link href="/overrides.css" media="all" rel="stylesheet"/></head>
+<body class="ns-0 ltr">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content">
+<a id="top" name="top"></a>
+<h1 class="firstHeading">$FeaturedNetworks</h1>
+<div id="bodyContent">
+
+
+ <!-- start content -->
+<a name="Description"></a><h2>Description</h2>
+<p><b>$FeaturedNetworks</b> is a protocol extension of the APN MultiHubChatsystem to identify the different hubs and other entry points (<a class="extiw" href="http://en.wikipedia.org/wiki/IRC" title="wikipedia:IRC">IRC</a>, <a class="extiw" href="http://en.wikipedia.org/wiki/Telnet" title="wikipedia:Telnet">Telnet</a>) etc. It was primarily created to aid APN developers and to allow a better integration of multi hub chat systems.
+</p><p>Messages coming through the chat network are prefixed with an unique network node (entry point) identifier, normally three characters long. The central point of the chat network is a single hub that collects chat messages from one entry point and sends them back all other entry points.
+</p>
+<a name="Syntax"></a><h2>Syntax</h2>
+<p>An APN MultiHubChat message normally has this format:
+</p>
+<pre>&lt;(YYY)XXXXX&gt; MMMMMMM|
+</pre>
+<p>Where YYY is the entry point prefix, XXXXX is the username and MMMMMMM is the message.
+</p><p>To allow the different entry point handlers to identify which messages are coming from other multi hub chat entry points, there is a command send by the hub after login called FeaturedNetworks:
+</p>
+<pre>$FeaturedNetworks YYY$$YYY$YYY$$|
+</pre>
+<p>YYY stands for one entry point to the chat network. In the biggest currently running instance of the APN MultiHubChat system, five or more different prefixes are used.
+</p>
+<a name="Implementation"></a><h2>Implementation</h2>
+<p>If implemented, this command could be sent from one of the entry point hubs aswell to aid the client in distinguishing user set prefixes ([BBB], [psv], (FUG) etc..) from network prefixes, and can be used by bots to detect prefix abuse. 
+</p><p>The prefixes are to be defined by the network administrator. In the biggest running instance of the network however, the following prefixes are used by several <a class="new disabled-chrome" href="#" title="Not available in this archive">MHC</a> plugins for the different entry points:
+</p>
+<ul><li> APx - <a href="/Hub">Hub</a> x (DC, where x is Â¹,Â³ or Â²).
+</li><li> APt - Telnet Access (Telnet Chat Plugin)
+</li><li> IRC - IRC Access (IRC plugin)
+</li><li> APs - <a class="extiw" href="http://en.wikipedia.org/wiki/Shoutcast" title="wikipedia:Shoutcast">Shoutcast</a> (Shoutcast Announcer Plugin)
+</li></ul>
+<p><b>$FeaturedNetworks</b> can be implemented by virtually any hub by either using the MHC bot or by injecting it into the server → client stream using a textfile (like a <a class="extiw" href="http://en.wikipedia.org/wiki/MOTD" title="wikipedia:MOTD">MOTD</a>).
+</p>
+<!-- Saved in parser cache with key dcpp_mediawiki:pcache:idhash:1766-0!1!0!0!!en!2 and timestamp 20070204024209 -->
+
+<div id="catlinks"><p class="catlinks"><a class="disabled-chrome" href="#" title="Not available in this archive">Categories</a>: <span dir="ltr"><a href="/Category_NMDC_commands">NMDC commands</a></span> | <span dir="ltr"><a href="/Category_NMDC_Protocol_Extensions">NMDC Protocol Extensions</a></span></p></div> <!-- end content -->
+<div class="visualClear"></div>
+</div>
+</div>
+</div>
+<div id="column-one">
+<div class="portlet" id="p-cactions">
+<h5>Views</h5>
+<ul>
+<li class="selected" id="ca-nstab-main"><a href="/$FeaturedNetworks">Article</a></li>
+<li class="new" id="ca-talk"><a class="disabled-chrome" href="#" title="Not available in this archive">Discussion</a></li>
+<li id="ca-edit"><a class="disabled-chrome" href="#" title="Not available in this archive">Edit</a></li>
+<li id="ca-history"><a class="disabled-chrome" href="#" title="Not available in this archive">History</a></li>
+</ul>
+</div>
+<div class="portlet" id="p-personal">
+<h5>Personal tools</h5>
+<div class="pBody">
+<ul>
+<li id="pt-login"><a class="disabled-chrome" href="#" title="Not available in this archive">Log in / create account</a></li>
+</ul>
+</div>
+</div>
+<div class="portlet" id="p-logo">
+<a href="/" style=""></a>
+</div>
+
+<div class="portlet" id="p-navigation">
+<h5>Navigation</h5>
+<div class="pBody">
+<ul>
+<li id="n-mainpage"><a href="/">Main Page</a></li>
+<li id="n-currentevents"><a href="/DCppWiki_Current_events">Current events</a></li>
+<li id="n-recentchanges"><a class="disabled-chrome" href="#" title="Page not archived">Recent changes</a></li>
+<li id="n-randompage"><a class="disabled-chrome" href="#" title="Page not archived">Random page</a></li>
+<li id="n-help"><a href="/Help_Contents">Help</a></li>
+<li id="n-allpages"><a href="/Special_Allpages">All pages</a></li></ul>
+</div>
+</div>
+<div class="portlet" id="p-search">
+<h5><label for="searchInput">Search</label></h5>
+<div class="pBody" id="searchBody">
+<form action="/search" id="searchform" method="get"><div>
+<input accesskey="f" id="searchInput" name="search" type="text" value=""/>
+<input class="searchButton" id="searchGoButton" name="go" type="submit" value="Go"/> 
+				<input class="searchButton" name="fulltext" type="submit" value="Search"/>
+</div></form>
+</div>
+</div>
+<div class="portlet" id="p-tb">
+<h5>Toolbox</h5>
+<div class="pBody">
+<ul>
+<li id="t-whatlinkshere"><a class="disabled-chrome" href="#" title="Page not archived">What links here</a></li>
+<li id="t-recentchangeslinked"><a class="disabled-chrome" href="#" title="Page not archived">Related changes</a></li>
+<li id="t-upload"><a class="disabled-chrome" href="#" title="Page not archived">Upload file</a></li>
+<li id="t-specialpages"><a class="disabled-chrome" href="#" title="Page not archived">Special pages</a></li>
+<li id="t-print"><a class="disabled-chrome" href="#" title="Not available in this archive">Printable version</a></li> <li id="t-permalink"><a class="disabled-chrome" href="#" title="Not available in this archive">Permanent link</a></li> </ul>
+</div>
+</div>
+</div><!-- end of the left (by default at least) column -->
+<div class="visualClear"></div>
+<div id="footer"><div class="archive-note">This is a static archive of the <b>DCppWiki</b> (dcpp.net/wiki), the DC++ project wiki and NMDC protocol reference. It was reconstructed from <a href="https://web.archive.org/">Internet Archive</a> snapshots of 2005 to 2007, each page taken from its last good capture. Links to pages the archive never captured are shown <span style="color:#ba0000">red</span> and cannot be opened. The MonoBook skin CSS is the stock MediaWiki 1.6 file, since dcpp.net’s own copy was not archived.</div>
+<div id="f-poweredbyico"><a href="http://www.mediawiki.org/"><img alt="MediaWiki" src="/skin/common/images/poweredby_mediawiki_88x31.png"/></a></div>
+<ul id="f-list">
+<li id="lastmod"> This page was last modified 20:50, 15 January 2006.</li>
+<li id="viewcount">This page has been accessed 948 times.</li>
+<li id="privacy"><a href="/DCppWiki_Privacy_policy">Privacy policy</a></li>
+<li id="about"><a href="/DCppWiki_About">About DCppWiki</a></li>
+<li id="disclaimer"><a href="/DCppWiki_General_disclaimer">Disclaimers</a></li>
+</ul>
+</div>
+
+</div>
+<!-- Served by lilo in 0.09 secs. -->
+</body></html>

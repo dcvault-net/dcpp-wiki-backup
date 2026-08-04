@@ -1,0 +1,128 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html dir="ltr" lang="en" xml:lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<meta content="TTH Hash,$SR,$Search" name="keywords"/>
+
+<title>TTH Hash - DCppWiki</title>
+
+
+
+
+
+
+
+
+
+
+
+<!-- Head Scripts -->
+<link href="/skin/monobook/main.css" media="screen" rel="stylesheet"/><link href="/skin/common/commonPrint.css" media="print" rel="stylesheet"/><link href="/overrides.css" media="all" rel="stylesheet"/></head>
+<body class="ns-0 ltr">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content">
+<a id="top" name="top"></a>
+<h1 class="firstHeading">TTH Hash</h1>
+<div id="bodyContent">
+
+
+ <!-- start content -->
+<p>A <a href="/$SR">SR command</a>/<a href="/$Search">Search command</a> extension/modification that enables clients to identify files by hash.
+</p>
+<a name="Client-to-Client"></a><h2> Client-to-Client </h2>
+<pre>$GetMeta <i>&lt;meta-type&gt;</i>$<i>&lt;extended-filename&gt;</i>|
+$Meta <i>&lt;meta-type&gt;</i>:<i>&lt;meta-data&gt;</i>$<i>&lt;extended-filename&gt;</i>|
+</pre>
+<pre>extended-filename := &lt;meta-type&gt;:&lt;base32-encoded-hash&gt; || &lt;filename&gt;
+meta-type := TTH;&lt;hash-tree-depth-requested&gt;
+</pre>
+<p>Note: The answer will look like TTH;X: where X is the actual amount of levels sent. Dont count on this being what you requested, and also dont count on the returned data to adher to this or anything else. Also, validate the tree. (this is just robustness tips) BCDC++ currently stores 9 levels of trees.
+</p>
+<a name="Search"></a><h2> Search </h2>
+<p>The number 9 (the first available search-type) is used when searching by hash.
+the search term must consist of "TTH:&lt;base32encoded-tigertree-hash&gt;"
+</p>
+<a name="SR_.28Search_Result.29"></a><h2> SR (Search Result) </h2>
+<p>When the client knows the root hash of a file, it should not send HubName in the <a href="/$SR">$SR</a>, but instead "TTH:&lt;base32encoded-tigertree-hash&gt;" (note that the hub name field is still postceeded by the hubaddress and port)
+</p><p><b>Note:</b> This describes the hashing extension present in BCDC++ versions up to 0.306.  After DC++ implemented hashing in 0.307, support for this extension was dropped.  Neo-Modus 2.x implemented hashing in a BCDC compatible way; its implementation predated that in DC++.
+</p>
+<!-- Saved in parser cache with key dcpp_mediawiki:pcache:idhash:1059-0!1!0!0!!en!2 and timestamp 20070204042420 -->
+
+<!-- end content -->
+<div class="visualClear"></div>
+</div>
+</div>
+</div>
+<div id="column-one">
+<div class="portlet" id="p-cactions">
+<h5>Views</h5>
+<ul>
+<li class="selected" id="ca-nstab-main"><a href="/TTH_Hash">Article</a></li>
+<li class="new" id="ca-talk"><a class="disabled-chrome" href="#" title="Not available in this archive">Discussion</a></li>
+<li id="ca-edit"><a class="disabled-chrome" href="#" title="Not available in this archive">Edit</a></li>
+<li id="ca-history"><a class="disabled-chrome" href="#" title="Not available in this archive">History</a></li>
+</ul>
+</div>
+<div class="portlet" id="p-personal">
+<h5>Personal tools</h5>
+<div class="pBody">
+<ul>
+<li id="pt-login"><a class="disabled-chrome" href="#" title="Not available in this archive">Log in / create account</a></li>
+</ul>
+</div>
+</div>
+<div class="portlet" id="p-logo">
+<a href="/" style=""></a>
+</div>
+
+<div class="portlet" id="p-navigation">
+<h5>Navigation</h5>
+<div class="pBody">
+<ul>
+<li id="n-mainpage"><a href="/">Main Page</a></li>
+<li id="n-currentevents"><a href="/DCppWiki_Current_events">Current events</a></li>
+<li id="n-recentchanges"><a class="disabled-chrome" href="#" title="Page not archived">Recent changes</a></li>
+<li id="n-randompage"><a class="disabled-chrome" href="#" title="Page not archived">Random page</a></li>
+<li id="n-help"><a href="/Help_Contents">Help</a></li>
+<li id="n-allpages"><a href="/Special_Allpages">All pages</a></li></ul>
+</div>
+</div>
+<div class="portlet" id="p-search">
+<h5><label for="searchInput">Search</label></h5>
+<div class="pBody" id="searchBody">
+<form action="/search" id="searchform" method="get"><div>
+<input accesskey="f" id="searchInput" name="search" type="text" value=""/>
+<input class="searchButton" id="searchGoButton" name="go" type="submit" value="Go"/> 
+				<input class="searchButton" name="fulltext" type="submit" value="Search"/>
+</div></form>
+</div>
+</div>
+<div class="portlet" id="p-tb">
+<h5>Toolbox</h5>
+<div class="pBody">
+<ul>
+<li id="t-whatlinkshere"><a class="disabled-chrome" href="#" title="Page not archived">What links here</a></li>
+<li id="t-recentchangeslinked"><a class="disabled-chrome" href="#" title="Page not archived">Related changes</a></li>
+<li id="t-upload"><a class="disabled-chrome" href="#" title="Page not archived">Upload file</a></li>
+<li id="t-specialpages"><a class="disabled-chrome" href="#" title="Page not archived">Special pages</a></li>
+<li id="t-print"><a class="disabled-chrome" href="#" title="Not available in this archive">Printable version</a></li> <li id="t-permalink"><a class="disabled-chrome" href="#" title="Not available in this archive">Permanent link</a></li> </ul>
+</div>
+</div>
+</div><!-- end of the left (by default at least) column -->
+<div class="visualClear"></div>
+<div id="footer"><div class="archive-note">This is a static archive of the <b>DCppWiki</b> (dcpp.net/wiki), the DC++ project wiki and NMDC protocol reference. It was reconstructed from <a href="https://web.archive.org/">Internet Archive</a> snapshots of 2005 to 2007, each page taken from its last good capture. Links to pages the archive never captured are shown <span style="color:#ba0000">red</span> and cannot be opened. The MonoBook skin CSS is the stock MediaWiki 1.6 file, since dcpp.net’s own copy was not archived.</div>
+<div id="f-poweredbyico"><a href="http://www.mediawiki.org/"><img alt="MediaWiki" src="/skin/common/images/poweredby_mediawiki_88x31.png"/></a></div>
+<ul id="f-list">
+<li id="lastmod"> This page was last modified 19:45, 30 July 2005.</li>
+<li id="viewcount">This page has been accessed 2,280 times.</li>
+<li id="privacy"><a href="/DCppWiki_Privacy_policy">Privacy policy</a></li>
+<li id="about"><a href="/DCppWiki_About">About DCppWiki</a></li>
+<li id="disclaimer"><a href="/DCppWiki_General_disclaimer">Disclaimers</a></li>
+</ul>
+</div>
+
+</div>
+<!-- Served by lilo in 0.07 secs. -->
+</body></html>

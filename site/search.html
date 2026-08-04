@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search - DCppWiki</title>
+<link rel="stylesheet" href="/skin/monobook/main.css" media="screen">
+<link rel="stylesheet" href="/overrides.css">
+<style>
+  body { background:#f9f9f9; margin:0; }
+  #sw { max-width:900px; margin:0 auto; padding:16px 20px 40px; }
+  #sw-top { display:flex; align-items:center; gap:12px; border-bottom:1px solid #aaa; padding-bottom:10px; margin-bottom:16px; }
+  #sw-top a.home { font-size:15px; }
+  h1.sw-h { font-family:"Times New Roman",serif; font-weight:normal; border-bottom:1px solid #aaa;
+            margin:0 0 12px; padding-bottom:4px; font-size:26px; }
+  #sw-form { display:flex; gap:8px; margin-bottom:8px; }
+  #sw-q { flex:1; padding:6px 9px; font-size:15px; border:1px solid #7d9bb3; }
+  #sw-btn { padding:6px 16px; font-size:14px; cursor:pointer; border:1px solid #7d9bb3; background:#f0f0f0; }
+  #sw-status { color:#54595d; font-size:13px; margin:8px 2px; min-height:16px; }
+  .swr { padding:9px 0; border-bottom:1px solid #eaecf0; }
+  .swr-title { font-size:16px; }
+  .swr-snip { color:#202122; line-height:1.5; margin-top:2px; font-size:14px; }
+  .swr-snip mark { background:#fc3; color:inherit; padding:0 1px; }
+  .swr-url { color:#007720; font-size:12px; margin-top:2px; }
+</style></head><body>
+<div id="sw">
+  <div id="sw-top"><a class="home" href="/">&larr; DCppWiki</a></div>
+  <h1 class="sw-h">Search</h1>
+  <form id="sw-form" onsubmit="return run(event)">
+    <input id="sw-q" type="search" name="search" placeholder="Search the wiki\u2026" autocomplete="off" autofocus>
+    <button id="sw-btn" type="submit">Search</button>
+  </form>
+  <div id="sw-status"></div>
+  <div id="results"></div>
+</div>
+<script>
+var DOCS=[], READY=false, PENDING=null;
+function esc(s){ return (s||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+function escRe(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"); }
+function toks(s){ return (s.toLowerCase().match(/[a-z0-9$]+/g)||[]); }
+function query(q){
+  var terms=toks(q); if(!terms.length) return [];
+  var out=[];
+  for(var i=0;i<DOCS.length;i++){
+    var d=DOCS[i], tl=d.t.toLowerCase(), xl=d.x.toLowerCase(), score=0, ok=true;
+    for(var j=0;j<terms.length;j++){
+      var t=terms[j], s=0;
+      if(tl.indexOf(t)>=0) s+=12;
+      var n=xl.split(t).length-1; if(n>0) s+=Math.min(n,10);
+      if(s===0) ok=false; score+=s;
+    }
+    if(ok&&score>0) out.push({d:d,score:score,terms:terms});
+  }
+  out.sort(function(a,b){return b.score-a.score;});
+  return out.slice(0,50);
+}
+function snippet(d,terms){
+  var xl=d.x.toLowerCase(), pos=-1;
+  for(var i=0;i<terms.length;i++){ var k=xl.indexOf(terms[i]); if(k>=0&&(pos<0||k<pos)) pos=k; }
+  if(pos<0) pos=0;
+  var start=Math.max(0,pos-70), snip=d.x.substr(start,260);
+  var html=esc((start>0?"\u2026 ":"")+snip+" \u2026");
+  for(var i=0;i<terms.length;i++){ html=html.replace(new RegExp("("+escRe(terms[i])+")","gi"),"<mark>$1</mark>"); }
+  return html;
+}
+function render(q){
+  var box=document.getElementById("results"), st=document.getElementById("sw-status");
+  if(!q){ box.innerHTML=""; st.textContent=""; return; }
+  var res=query(q);
+  if(!res.length){ st.textContent='No pages found for \u201c'+q+'\u201d.'; box.innerHTML=""; return; }
+  st.textContent=res.length+(res.length===50?"+":"")+' result'+(res.length===1?"":"s")+' for \u201c'+q+'\u201d';
+  box.innerHTML=res.map(function(r){
+    var url="/"+r.d.u.replace(/\.html$/,"");
+    return '<div class="swr"><div class="swr-title"><a href="'+url+'">'+esc(r.d.t)+'</a></div>'+
+           '<div class="swr-snip">'+snippet(r.d,r.terms)+'</div>'+
+           '<div class="swr-url">'+esc(url)+'</div></div>';
+  }).join("");
+}
+function run(e){ if(e) e.preventDefault();
+  var q=document.getElementById("sw-q").value.trim();
+  history.replaceState(null,"",q?("?search="+encodeURIComponent(q)):location.pathname);
+  if(READY) render(q); else PENDING=q; return false; }
+fetch("/search-index.json").then(function(r){return r.json();}).then(function(d){
+  DOCS=d; READY=true; if(PENDING!==null){ render(PENDING); PENDING=null; }
+}).catch(function(){ document.getElementById("sw-status").textContent="Search index failed to load."; });
+(function(){ var p=new URLSearchParams(location.search).get("search")||new URLSearchParams(location.search).get("q");
+  if(p){ document.getElementById("sw-q").value=p; PENDING=p; } })();
+</script>
+</body></html>

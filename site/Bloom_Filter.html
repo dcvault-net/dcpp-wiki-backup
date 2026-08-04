@@ -1,0 +1,124 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html dir="ltr" lang="en" xml:lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<meta content="Bloom Filter" name="KEYWORDS"/>
+<meta content="index,follow" name="robots"/>
+
+<title>Bloom Filter - DCppWiki</title>
+
+
+
+
+
+
+ 
+ <link href="/skin/monobook/main.css" media="screen" rel="stylesheet"/><link href="/skin/common/commonPrint.css" media="print" rel="stylesheet"/><link href="/overrides.css" media="all" rel="stylesheet"/></head>
+<body class="ns-0">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content">
+<a id="top" name="top"></a>
+<h1 class="firstHeading">Bloom Filter</h1>
+<div id="bodyContent">
+
+
+<!-- start content -->
+<p>One of the larger bandwidth consumers of a hub is search propagation, due to its frequency and broadcast nature. <b>Bloom filters</b> provide one method of mitigating that issue.
+</p>
+<div class="table-scroll"><table class="toc" id="toc"><tr><td><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1"><a href="#Bloom_Filters_and_DC"><span class="tocnumber">1</span> <span class="toctext">Bloom Filters and DC</span></a></li>
+<li class="toclevel-1"><a href="#Substring_considerations"><span class="tocnumber">2</span> <span class="toctext">Substring considerations</span></a></li>
+<li class="toclevel-1"><a href="#Optimal_n-gram_length"><span class="tocnumber">3</span> <span class="toctext">Optimal n-gram length</span></a></li>
+<li class="toclevel-1"><a href="#Interaction_with_hashes"><span class="tocnumber">4</span> <span class="toctext">Interaction with hashes</span></a></li>
+<li class="toclevel-1"><a href="#Hub-side_treatment"><span class="tocnumber">5</span> <span class="toctext">Hub-side treatment</span></a></li>
+<li class="toclevel-1"><a href="#Protocol_Implementation"><span class="tocnumber">6</span> <span class="toctext">Protocol Implementation</span></a></li>
+</ul>
+</td></tr></table></div>
+<p>
+</p>
+<a name="Bloom_Filters_and_DC"></a><h2>Bloom Filters and DC</h2>
+<p>Bloom filters are a way of summarizing the content of a set by hashing its elements' values into a specified codomain with a range designed to allow for easy manipulation, and enabling a bit in an array at the resulting index. They provide approximate set membership information. By applying this to a user's share, a hub can refrain from sending a search to that user when he's guaranteed not to respond due to a lack of matching files; Bloom filters may exhibit false positives but not false negatives.
+</p>
+<a name="Substring_considerations"></a><h2>Substring considerations</h2>
+<p>The description of bloom filters above neglects that DC's searches are of a (multiple, but that's not a problem) substring nature. Accordingly, the standard bloom filter will not function. This may be solved by splitting search terms into n-grams, these being all of the substrings of length n in a search term (the word "palindromes"'s n-grams might be palin, alind, lindr, indro, ndrom, drome, and romes for n = 5, for example). When adding a term to the bloom filter table, add all of those n-grams. When checking for a term's presence, check for all of the n-grams as well.
+</p>
+<a name="Optimal_n-gram_length"></a><h2>Optimal n-gram length</h2>
+<p>Simulations of varying values of n have shown that for diverse workloads, n = 5 is optimal, and n = 4 is quite close.
+</p>
+<a name="Interaction_with_hashes"></a><h2>Interaction with hashes</h2>
+<p>Hashes behave quite differently than other DC search terms, in that they're not substrings. Thus, one should only insert the hashes of entire hash strings.
+</p><p>File-hashes also use up <i>much</i> more space in a table than hashes from text-strings do: text-string n-grams will have a few, out of all possible n-grams, common occurences, while file-hashes are random, so storing file-hashes (atleast in the same table as for text) is not a good idea.
+</p>
+<a name="Hub-side_treatment"></a><h2>Hub-side treatment</h2>
+<p>A hub should store the Bloom filter tables for each connected client, and verify that that client might potentially respond to a search query before forwarding it a search. It should assume an initially completely-filled table, so that clients which don't send it a bloom filter still receive all searches.
+</p>
+<a name="Protocol_Implementation"></a><h2>Protocol Implementation</h2>
+<p>The client should specify in its <a href="/$Supports">$Supports</a> command that it supports bloom filtering. A hub wishing to use that to its advantage should then send reply with its own Supports noting that it too agrees to use Bloom filters, and  the  size of the tables it's expecting to receive. From then on, any change in shares by the client should be signalled to the hub via  xor-updates from the last one sent.
+</p>
+<!-- Saved in parser cache with key dcpp_mediawiki:pcache:idhash:943-0!1!0!0!!en!2 and timestamp 20060526153308 -->
+
+<div id="catlinks"><p class="catlinks"><a class="disabled-chrome" href="#" title="Not available in this archive">Categories</a>: <a href="/Category_Proposals">Proposals</a></p></div> <!-- end content -->
+<div class="visualClear"></div>
+</div>
+</div>
+</div>
+<div id="column-one">
+<div class="portlet" id="p-cactions">
+<h5>Views</h5>
+<ul>
+<li class="selected" id="ca-nstab-main"><a href="/Bloom_Filter">Article</a></li><li id="ca-talk"><a class="archived-inert" href="#" title="Page not archived">Discussion</a></li><li id="ca-edit"><a class="disabled-chrome" href="#" title="Not available in this archive">Edit</a></li><li id="ca-history"><a class="disabled-chrome" href="#" title="Not available in this archive">History</a></li> </ul>
+</div>
+<div class="portlet" id="p-personal">
+<h5>Personal tools</h5>
+<div class="pBody">
+<ul>
+<li id="pt-login"><a class="disabled-chrome" href="#" title="Not available in this archive">Create an account or log in</a></li> </ul>
+</div>
+</div>
+<div class="portlet" id="p-logo">
+<a href="/" style=""></a>
+</div>
+
+<div class="portlet" id="p-navigation">
+<h5>Navigation</h5>
+<div class="pBody">
+<ul>
+<li id="n-mainpage"><a href="/">Main Page</a></li>
+<li id="n-currentevents"><a href="/DCppWiki_Current_events">Current events</a></li>
+<li id="n-recentchanges"><a class="disabled-chrome" href="#" title="Page not archived">Recent changes</a></li>
+<li id="n-randompage"><a class="disabled-chrome" href="#" title="Page not archived">Random page</a></li>
+<li id="n-help"><a href="/Help_Contents">Help</a></li>
+<li id="n-allpages"><a href="/Special_Allpages">All pages</a></li></ul>
+</div>
+</div>
+<div class="portlet" id="p-search">
+<h5><label for="searchInput">Search</label></h5>
+<div class="pBody">
+<form action="/search" id="searchform" method="get" name="searchform">
+<input accesskey="f" id="searchInput" name="search" type="text" value=""/>
+<input class="searchButton" id="searchGoButton" name="go" type="submit" value="Go"/> <input class="searchButton" name="fulltext" type="submit" value="Search"/>
+</form>
+</div>
+</div>
+<div class="portlet" id="p-tb">
+<h5>Toolbox</h5>
+<div class="pBody">
+<ul>
+<li id="t-whatlinkshere"><a class="disabled-chrome" href="#" title="Page not archived">What links here</a></li>
+<li id="t-recentchangeslinked"><a class="disabled-chrome" href="#" title="Page not archived">Related changes</a></li>
+<li id="t-upload"><a class="disabled-chrome" href="#" title="Page not archived">Upload file</a></li> <li id="t-specialpages"><a class="disabled-chrome" href="#" title="Page not archived">Special pages</a></li> <li id="t-print"><a class="disabled-chrome" href="#" title="Not available in this archive">Printable version</a></li>
+</ul>
+</div>
+</div>
+</div><!-- end of the left (by default at least) column -->
+<div class="visualClear"></div>
+<div id="footer"><div class="archive-note">This is a static archive of the <b>DCppWiki</b> (dcpp.net/wiki), the DC++ project wiki and NMDC protocol reference. It was reconstructed from <a href="https://web.archive.org/">Internet Archive</a> snapshots of 2005 to 2007, each page taken from its last good capture. Links to pages the archive never captured are shown <span style="color:#ba0000">red</span> and cannot be opened. The MonoBook skin CSS is the stock MediaWiki 1.6 file, since dcpp.net’s own copy was not archived.</div>
+<div id="f-poweredbyico"><a href="http://www.mediawiki.org/"><img alt="MediaWiki" src="/skin/common/images/poweredby_mediawiki_88x31.png"/></a></div> <ul id="f-list">
+<li id="f-lastmod"> This page was last modified 16:00, 24 April 2006.</li> <li id="f-viewcount">This page has been accessed 442 times.</li> <li id="f-about"><a href="/DCppWiki_About">About DCppWiki</a></li> <li id="f-disclaimer"><a href="/DCppWiki_General_disclaimer">Disclaimers</a></li> </ul>
+</div>
+</div>
+<!-- Served by brig.tchserver.net in 0.46 secs. --> </body>
+</html>

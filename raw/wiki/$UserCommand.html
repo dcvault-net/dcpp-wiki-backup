@@ -1,0 +1,207 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en" dir="ltr">
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta name="keywords" content="$UserCommand,Client,DCPlusPlus,Hub" />
+<link rel="shortcut icon" href="/favicon.ico" />
+		<title>$UserCommand - DCppWiki</title>
+		<style type="text/css" media="screen,projection">/*<![CDATA[*/ @import "/wiki/skins/monobook/main.css?7"; /*]]>*/</style>
+		<link rel="stylesheet" type="text/css" media="print" href="/wiki/skins/common/commonPrint.css" />
+		<!--[if lt IE 5.5000]><style type="text/css">@import "/wiki/skins/monobook/IE50Fixes.css";</style><![endif]-->
+		<!--[if IE 5.5000]><style type="text/css">@import "/wiki/skins/monobook/IE55Fixes.css";</style><![endif]-->
+		<!--[if IE 6]><style type="text/css">@import "/wiki/skins/monobook/IE60Fixes.css";</style><![endif]-->
+		<!--[if IE 7]><style type="text/css">@import "/wiki/skins/monobook/IE70Fixes.css?1";</style><![endif]-->
+		<!--[if lt IE 7]><script type="text/javascript" src="/wiki/skins/common/IEFixes.js"></script>
+		<meta http-equiv="imagetoolbar" content="no" /><![endif]-->
+		<script type="text/javascript">var skin = 'monobook';var stylepath = '/wiki/skins';</script>
+		<script type="text/javascript" src="/wiki/skins/common/wikibits.js"><!-- wikibits js --></script>
+		<script type="text/javascript" src="/wiki/index.php?title=-&amp;action=raw&amp;gen=js"><!-- site js --></script>
+		<style type="text/css">/*<![CDATA[*/
+@import "/wiki/index.php?title=MediaWiki:Common.css&action=raw&ctype=text/css&smaxage=18000";
+@import "/wiki/index.php?title=MediaWiki:Monobook.css&action=raw&ctype=text/css&smaxage=18000";
+@import "/wiki/index.php?title=-&action=raw&gen=css&maxage=18000";
+/*]]>*/</style>
+		<!-- Head Scripts -->
+			</head>
+<body  class="ns-0 ltr">
+	<div id="globalWrapper">
+		<div id="column-content">
+	<div id="content">
+		<a name="top" id="top"></a>
+				<h1 class="firstHeading">$UserCommand</h1>
+		<div id="bodyContent">
+			<h3 id="siteSub">From DCppWiki</h3>
+			<div id="contentSub"></div>
+									<div id="jump-to-nav">Jump to: <a href="#column-one">navigation</a>, <a href="#searchInput">search</a></div>			<!-- start content -->
+			<p>The <b>$UserCommand</b> command is used by <a href="/wiki/index.php/Hub" title="Hub">hubs</a> to put commands into the users context menu.
+</p>
+<table id="toc" class="toc" summary="Contents"><tr><td><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class='toclevel-1'><a href="#Syntax"><span class="tocnumber">1</span> <span class="toctext">Syntax</span></a></li>
+<li class='toclevel-1'><a href="#Escaping"><span class="tocnumber">2</span> <span class="toctext">Escaping</span></a></li>
+<li class='toclevel-1'><a href="#Contexts"><span class="tocnumber">3</span> <span class="toctext">Contexts</span></a></li>
+<li class='toclevel-1'><a href="#Details"><span class="tocnumber">4</span> <span class="toctext">Details</span></a>
+<ul>
+<li class='toclevel-2'><a href="#Separator"><span class="tocnumber">4.1</span> <span class="toctext">Separator</span></a></li>
+<li class='toclevel-2'><a href="#Raw"><span class="tocnumber">4.2</span> <span class="toctext">Raw</span></a></li>
+<li class='toclevel-2'><a href="#Raw-Nick-Limited"><span class="tocnumber">4.3</span> <span class="toctext">Raw-Nick-Limited</span></a></li>
+<li class='toclevel-2'><a href="#Erase"><span class="tocnumber">4.4</span> <span class="toctext">Erase</span></a></li>
+</ul>
+</li>
+<li class='toclevel-1'><a href="#Examples"><span class="tocnumber">5</span> <span class="toctext">Examples</span></a></li>
+</ul>
+</td></tr></table><script type="text/javascript"> if (window.showTocToggle) { var tocShowText = "show"; var tocHideText = "hide"; showTocToggle(); } </script>
+<div class="editsection" style="float:right;margin-left:5px;">[<a href="/wiki/index.php?title=%24UserCommand&amp;action=edit&amp;section=1" title="Edit section: Syntax">edit</a>]</div><a name="Syntax"></a><h2>Syntax</h2>
+<pre>$UserCommand <i>&lt;type&gt;</i> <i>&lt;context&gt;</i> <i>&lt;details&gt;</i>|
+</pre>
+<ul><li> <i>&lt;type&gt;</i> is a positive integer describing the kind of command, where:
+<ul><li> 0 = separator
+</li><li> 1 = raw
+</li><li> 2 = raw-nick-limited (same as raw with the exception that it should only be used once per %[nick])
+</li><li> 255 = erase all sent commands
+</li></ul>
+</li><li> <i>&lt;context&gt;</i> is sent as an integer, but is derived by <b>logical or</b>'ing the following values together.  This number controls which contexts the menus will be shown in:
+<ul><li> 0x01 = Hub context (available in DC++ when clicking on the hub's tab)
+<ul><li> Example: view hub rules, change password
+</li><li> This command should contain no 'somenick' arguments (i.e. not %[nick] but it may contain %[mynick] or %[line:blah]).
+</li></ul>
+</li><li> 0x02 = User context (generally available in DC++ when clicking on a user's nick)
+<ul><li> Example: show users's statistics, ban user
+</li><li> This command may take nick-specific arguments.
+</li></ul>
+</li><li> 0x04 = Search context
+<ul><li> Example: report "bad" file in search results
+</li><li> This command may take nick and file-specific arguments.
+</li></ul>
+</li><li> 0x08 = Filelist command
+<ul><li> Example: report a bad file found then browsing a user's list
+</li><li> This command may take nick and file-specific arguments.
+</li><li> Note: this context is new in <a href="/wiki/index.php/DCPlusPlus" title="DCPlusPlus">DC++</a> 0.669
+</li></ul>
+</li></ul>
+</li><li> <i>&lt;details&gt;</i> differs per <i>&lt;type&gt;</i>
+<ul><li> type 0 (separator) and 255 (erase) leave this field empty
+</li><li> type 1 (raw) uses <i>&lt;title&gt;</i>$<i>&lt;command&gt;</i> for the command title and the command itself
+<ul><li> Furthermore, <a href="/wiki/index.php/Client" title="Client">clients</a> MAY support sub-menus using the backslash ('\') in <i>&lt;title&gt;</i>, like: <i>&lt;menuname&gt;</i>\<i>&lt;title&gt;</i>. This scheme could also be used to create sub-sub-sub-menus.
+</li></ul>
+</li></ul>
+</li></ul>
+<p><i>Higher numbers are reserved for future use.</i>
+</p>
+<div class="editsection" style="float:right;margin-left:5px;">[<a href="/wiki/index.php?title=%24UserCommand&amp;action=edit&amp;section=2" title="Edit section: Escaping">edit</a>]</div><a name="Escaping"></a><h2>Escaping</h2>
+<p>Escaping of dollar and pipe is necessary for the <i>&lt;command&gt;</i> in 'raw' mode. The DC++ escape sequence will be used. i.e. <tt>&amp;#124;</tt> for pipe, <code>&amp;#36;</code> for dollar and <tt>&amp;amp;</tt> for the ampersand.
+</p><p>Escaping is used for all fields before they are sent to the hub / shown to the user.
+</p><p>As with all NMDC commands, they must be terminated by the pipe character.
+</p>
+<div class="editsection" style="float:right;margin-left:5px;">[<a href="/wiki/index.php?title=%24UserCommand&amp;action=edit&amp;section=3" title="Edit section: Contexts">edit</a>]</div><a name="Contexts"></a><h2>Contexts</h2>
+<p>The context number is a binary flag that can be combined with other numbers, i.e. a user command shown in chat and search has number <code>(2 | 4 = 6)</code>.
+</p>
+<div class="editsection" style="float:right;margin-left:5px;">[<a href="/wiki/index.php?title=%24UserCommand&amp;action=edit&amp;section=4" title="Edit section: Details">edit</a>]</div><a name="Details"></a><h2>Details</h2>
+<div class="editsection" style="float:right;margin-left:5px;">[<a href="/wiki/index.php?title=%24UserCommand&amp;action=edit&amp;section=5" title="Edit section: Separator">edit</a>]</div><a name="Separator"></a><h3>Separator</h3>
+<pre>$UserCommand 0 <i>&lt;context&gt;</i> |
+</pre>
+<p>Will add a menu separator (vertical bar) to the specified contexts (<i>&lt;context&gt;</i>). It is legal to add text (after the space) before the pipe, but it won't be used (yet).
+</p>
+<div class="editsection" style="float:right;margin-left:5px;">[<a href="/wiki/index.php?title=%24UserCommand&amp;action=edit&amp;section=6" title="Edit section: Raw">edit</a>]</div><a name="Raw"></a><h3>Raw</h3>
+<pre>$UserCommand 1 <i>&lt;context&gt;</i> <i>&lt;title&gt;</i>$<i>&lt;raw&gt;</i>|
+</pre>
+<p>Will add a raw menu item with title <code><i>&lt;title&gt;</i></code> with command <code><i>&lt;raw&gt;</i></code>. This command <b>must</b> end with a <code>&#124;</code>, if not it <b>should</b> be discarded. The raw command may be used to specify multiple commands to be sent to the hub.
+</p>
+<div class="editsection" style="float:right;margin-left:5px;">[<a href="/wiki/index.php?title=%24UserCommand&amp;action=edit&amp;section=7" title="Edit section: Raw-Nick-Limited">edit</a>]</div><a name="Raw-Nick-Limited"></a><h3>Raw-Nick-Limited</h3>
+<pre>$UserCommand 2 <i>&lt;context&gt;</i> <i>&lt;title&gt;</i>$<i>&lt;raw&gt;</i>|
+</pre>
+<p>Is exactly the same as Raw, except that the command should only be run once per %[nick]. This is to prevent the client from sending out more than one message that disconnects someone. Generally, this is only useful in the User-File context (e.g. viewing Search Results) where it is possible to select one user multiple times.
+</p>
+<div class="editsection" style="float:right;margin-left:5px;">[<a href="/wiki/index.php?title=%24UserCommand&amp;action=edit&amp;section=8" title="Edit section: Erase">edit</a>]</div><a name="Erase"></a><h3>Erase</h3>
+<pre>$UserCommand 255 <i>&lt;context&gt;</i> |
+</pre>
+<p>Will erase all commands that the hub has sent previously. This is for hubs/scripts that allow for updates while running. The erase <i>all</i> is intentional, keeping it simple. Note that contexts must still be used, and that erasing will remove all commands that match any of those ORed contexts (i.e. 7 will remove commands previously sent with <i>any</i> context of 1 through 7) but only from <i>that</i> context
+</p>
+<div class="editsection" style="float:right;margin-left:5px;">[<a href="/wiki/index.php?title=%24UserCommand&amp;action=edit&amp;section=9" title="Edit section: Examples">edit</a>]</div><a name="Examples"></a><h2>Examples</h2>
+<pre>$UserCommand 2 6 Kick$&amp;#36;To: %[nick] From: %[mynick] &amp;#36;&lt;%[mynick]&gt; You are being kicked====&amp;#124;&amp;#36;Kick %[nick]&amp;#124;|
+</pre>
+<p>This sends a PM with "You are being kicked====" to nick, and sends the $Kick command, shows up in search and chat, uses Raw-Nick-Limited to prevent multiple (redundant) kicks of one user
+</p>
+<pre>$UserCommand 255 1 |
+</pre>
+<p>This removes all commands in the hub context, also removing those that were sent with any mask which included the hub context, from the hub context commands. i.e., if you had <i>some-command</i> with context 7, you now have <i>some-command</i> with context 6
+</p>
+<!-- Saved in parser cache with key dcpp_mediawiki:pcache:idhash:1064-0!1!0!0!!en!2 and timestamp 20070204122354 -->
+<div class="printfooter">
+Retrieved from "<a href="http://www.dcpp.net/wiki/index.php/%24UserCommand">http://www.dcpp.net/wiki/index.php/%24UserCommand</a>"</div>
+			<div id="catlinks"><p class='catlinks'><a href="/wiki/index.php?title=Special:Categories&amp;article=%24UserCommand" title="Special:Categories">Categories</a>: <span dir='ltr'><a href="/wiki/index.php/Category:NMDC_commands" title="Category:NMDC commands">NMDC commands</a></span> | <span dir='ltr'><a href="/wiki/index.php/Category:NMDC_Protocol_Extensions" title="Category:NMDC Protocol Extensions">NMDC Protocol Extensions</a></span></p></div>			<!-- end content -->
+			<div class="visualClear"></div>
+		</div>
+	</div>
+		</div>
+		<div id="column-one">
+	<div id="p-cactions" class="portlet">
+		<h5>Views</h5>
+		<ul>
+				 <li id="ca-nstab-main" class="selected"><a href="/wiki/index.php/%24UserCommand">Article</a></li>
+				 <li id="ca-talk"><a href="/wiki/index.php/Talk:%24UserCommand">Discussion</a></li>
+				 <li id="ca-edit"><a href="/wiki/index.php?title=%24UserCommand&amp;action=edit">Edit</a></li>
+				 <li id="ca-history"><a href="/wiki/index.php?title=%24UserCommand&amp;action=history">History</a></li>
+		</ul>
+	</div>
+	<div class="portlet" id="p-personal">
+		<h5>Personal tools</h5>
+		<div class="pBody">
+			<ul>
+				<li id="pt-login"><a href="/wiki/index.php?title=Special:Userlogin&amp;returnto=%24UserCommand">Log in / create account</a></li>
+			</ul>
+		</div>
+	</div>
+	<div class="portlet" id="p-logo">
+		<a style="background-image: url(/wiki/logo-135.png);" href="/wiki/index.php/Main_Page" title="Main Page"></a>
+	</div>
+	<script type="text/javascript"> if (window.isMSIE55) fixalpha(); </script>
+		<div class='portlet' id='p-navigation'>
+		<h5>Navigation</h5>
+		<div class='pBody'>
+			<ul>
+				<li id="n-mainpage"><a href="/wiki/index.php/Main_Page">Main Page</a></li>
+				<li id="n-currentevents"><a href="/wiki/index.php/DCppWiki:Current_events">Current events</a></li>
+				<li id="n-recentchanges"><a href="/wiki/index.php/Special:Recentchanges">Recent changes</a></li>
+				<li id="n-randompage"><a href="/wiki/index.php/Special:Random">Random page</a></li>
+				<li id="n-help"><a href="/wiki/index.php/Help:Contents">Help</a></li>
+			</ul>
+		</div>
+	</div>
+		<div id="p-search" class="portlet">
+		<h5><label for="searchInput">Search</label></h5>
+		<div id="searchBody" class="pBody">
+			<form action="/wiki/index.php/Special:Search" id="searchform"><div>
+				<input id="searchInput" name="search" type="text" accesskey="f" value="" />
+				<input type='submit' name="go" class="searchButton" id="searchGoButton"	value="Go" />&nbsp;
+				<input type='submit' name="fulltext" class="searchButton" value="Search" />
+			</div></form>
+		</div>
+	</div>
+	<div class="portlet" id="p-tb">
+		<h5>Toolbox</h5>
+		<div class="pBody">
+			<ul>
+				<li id="t-whatlinkshere"><a href="/wiki/index.php/Special:Whatlinkshere/%24UserCommand">What links here</a></li>
+				<li id="t-recentchangeslinked"><a href="/wiki/index.php/Special:Recentchangeslinked/%24UserCommand">Related changes</a></li>
+<li id="t-upload"><a href="/wiki/index.php/Special:Upload">Upload file</a></li>
+<li id="t-specialpages"><a href="/wiki/index.php/Special:Specialpages">Special pages</a></li>
+				<li id="t-print"><a href="/wiki/index.php?title=%24UserCommand&amp;printable=yes">Printable version</a></li>				<li id="t-permalink"><a href="/wiki/index.php?title=%24UserCommand&amp;oldid=5183">Permanent link</a></li>			</ul>
+		</div>
+	</div>
+		</div><!-- end of the left (by default at least) column -->
+			<div class="visualClear"></div>
+			<div id="footer">
+				<div id="f-poweredbyico"><a href="http://www.mediawiki.org/"><img src="/wiki/skins/common/images/poweredby_mediawiki_88x31.png" alt="MediaWiki" /></a></div>
+			<ul id="f-list">
+				<li id="lastmod"> This page was last modified 23:08, 6 October 2006.</li>
+				<li id="viewcount">This page has been accessed 4,772 times.</li>
+				<li id="privacy"><a href="/wiki/index.php/DCppWiki:Privacy_policy" title="DCppWiki:Privacy policy">Privacy policy</a></li>
+				<li id="about"><a href="/wiki/index.php/DCppWiki:About" title="DCppWiki:About">About DCppWiki</a></li>
+				<li id="disclaimer"><a href="/wiki/index.php/DCppWiki:General_disclaimer" title="DCppWiki:General disclaimer">Disclaimers</a></li>
+			</ul>
+		</div>
+	<script type="text/javascript"> if (window.runOnloadHook) runOnloadHook();</script>
+</div>
+<!-- Served by lilo in 0.07 secs. -->
+</body></html>

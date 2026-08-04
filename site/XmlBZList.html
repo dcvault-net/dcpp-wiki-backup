@@ -1,0 +1,119 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html dir="ltr" lang="en" xml:lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<meta content="XmlBZList" name="KEYWORDS"/>
+<meta content="index,follow" name="robots"/>
+
+<title>XmlBZList - DCppWiki</title>
+
+
+
+
+
+
+ 
+ <link href="/skin/monobook/main.css" media="screen" rel="stylesheet"/><link href="/skin/common/commonPrint.css" media="print" rel="stylesheet"/><link href="/overrides.css" media="all" rel="stylesheet"/></head>
+<body class="ns-0">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content">
+<a id="top" name="top"></a>
+<h1 class="firstHeading">XmlBZList</h1>
+<div id="bodyContent">
+
+
+<!-- start content -->
+<p><b>Name:</b> XmlBZList
+</p><p><b>Context:</b> Client
+</p><p><b>Supported By:</b> DC++ 0.307+
+</p>
+<a name="Description"></a><h2>Description</h2>
+<p>Supporing this means supporting UTF-8 XML file lists with the
+following general structure:
+</p>
+<pre>&lt;FileListing Version="1" Generator="dc client name and version"&gt;
+	&lt;Directory Name="xxx"&gt;
+		&lt;Directory Name="yyy"&gt;
+			&lt;File Name="zzz" Size="1"/&gt;
+		&lt;/Directory&gt;
+	&lt;/Directory&gt;
+&lt;/FileList&gt;
+</pre>
+<p>In each directory, including the root, the name of the entity must be
+case-insensitive unique in that level of the hierarchy.
+</p><p>Other fields may be added as necessary. DC++ for instance adds the
+TTH attribute to each file it knows the TTH root of in base32 encoding.
+</p><p>The file list is available as "files.xml.bz2" (vs MyList.DcLst), and is
+compressed using bzip2.
+</p><p>Other than the file list, the client must also support one or two new commands, <a href="/$UGetBlock">$UGetBlock</a> and <a href="/$UGetZBlock">$UGetZBlock</a>. The syntax and semantics of <a href="/$UGetZBlock">$UGetZBlock</a> are exactly the same as the <a href="/$GetZBlock">$GetZBlock</a>, but the filename must be given in UTF-8 encoding.
+</p><p><a href="/$UGetZBlock">$UGetZBlock</a> must only be supported if <a href="/$GetZBlock">$GetZBlock</a> is supported, but <a href="/$UGetBlock">$UGetBlock</a> is always implied by <code>XmlBZList</code>.
+</p><p><a href="/$UGetBlock">$UGetBlock</a> follows <a href="/$UGetZBlock">$UGetZBlock</a> semantics, but without compressing the data. The &lt;bytes&gt; parameter of <a href="/$Sending">$Sending</a> specifies how many bytes will be sent.
+</p><p>Don't touch Version. Add your own, with a different name, if you feel compelled.
+</p><p>Don't trust Generator to determine features of the file list. It's there mainly for debugging and informative purposes.
+</p>
+<!-- Saved in parser cache with key dcpp_mediawiki:pcache:idhash:1074-0!1!0!0!!en!2 and timestamp 20060521123801 -->
+
+<div id="catlinks"><p class="catlinks"><a class="disabled-chrome" href="#" title="Not available in this archive">Categories</a>: <a href="/Category_NMDC_Protocol_Extensions">NMDC Protocol Extensions</a></p></div> <!-- end content -->
+<div class="visualClear"></div>
+</div>
+</div>
+</div>
+<div id="column-one">
+<div class="portlet" id="p-cactions">
+<h5>Views</h5>
+<ul>
+<li class="selected" id="ca-nstab-main"><a href="/XmlBZList">Article</a></li><li id="ca-talk"><a class="archived-inert" href="#" title="Page not archived">Discussion</a></li><li id="ca-edit"><a class="disabled-chrome" href="#" title="Not available in this archive">Edit</a></li><li id="ca-history"><a class="disabled-chrome" href="#" title="Not available in this archive">History</a></li> </ul>
+</div>
+<div class="portlet" id="p-personal">
+<h5>Personal tools</h5>
+<div class="pBody">
+<ul>
+<li id="pt-login"><a class="disabled-chrome" href="#" title="Not available in this archive">Create an account or log in</a></li> </ul>
+</div>
+</div>
+<div class="portlet" id="p-logo">
+<a href="/" style=""></a>
+</div>
+
+<div class="portlet" id="p-navigation">
+<h5>Navigation</h5>
+<div class="pBody">
+<ul>
+<li id="n-mainpage"><a href="/">Main Page</a></li>
+<li id="n-currentevents"><a href="/DCppWiki_Current_events">Current events</a></li>
+<li id="n-recentchanges"><a class="disabled-chrome" href="#" title="Page not archived">Recent changes</a></li>
+<li id="n-randompage"><a class="disabled-chrome" href="#" title="Page not archived">Random page</a></li>
+<li id="n-help"><a href="/Help_Contents">Help</a></li>
+<li id="n-allpages"><a href="/Special_Allpages">All pages</a></li></ul>
+</div>
+</div>
+<div class="portlet" id="p-search">
+<h5><label for="searchInput">Search</label></h5>
+<div class="pBody">
+<form action="/search" id="searchform" method="get" name="searchform">
+<input accesskey="f" id="searchInput" name="search" type="text" value=""/>
+<input class="searchButton" id="searchGoButton" name="go" type="submit" value="Go"/> <input class="searchButton" name="fulltext" type="submit" value="Search"/>
+</form>
+</div>
+</div>
+<div class="portlet" id="p-tb">
+<h5>Toolbox</h5>
+<div class="pBody">
+<ul>
+<li id="t-whatlinkshere"><a class="disabled-chrome" href="#" title="Page not archived">What links here</a></li>
+<li id="t-recentchangeslinked"><a class="disabled-chrome" href="#" title="Page not archived">Related changes</a></li>
+<li id="t-upload"><a class="disabled-chrome" href="#" title="Page not archived">Upload file</a></li> <li id="t-specialpages"><a class="disabled-chrome" href="#" title="Page not archived">Special pages</a></li> <li id="t-print"><a class="disabled-chrome" href="#" title="Not available in this archive">Printable version</a></li>
+</ul>
+</div>
+</div>
+</div><!-- end of the left (by default at least) column -->
+<div class="visualClear"></div>
+<div id="footer"><div class="archive-note">This is a static archive of the <b>DCppWiki</b> (dcpp.net/wiki), the DC++ project wiki and NMDC protocol reference. It was reconstructed from <a href="https://web.archive.org/">Internet Archive</a> snapshots of 2005 to 2007, each page taken from its last good capture. Links to pages the archive never captured are shown <span style="color:#ba0000">red</span> and cannot be opened. The MonoBook skin CSS is the stock MediaWiki 1.6 file, since dcpp.net’s own copy was not archived.</div>
+<div id="f-poweredbyico"><a href="http://www.mediawiki.org/"><img alt="MediaWiki" src="/skin/common/images/poweredby_mediawiki_88x31.png"/></a></div> <ul id="f-list">
+<li id="f-lastmod"> This page was last modified 22:09, 27 August 2005.</li> <li id="f-viewcount">This page has been accessed 574 times.</li> <li id="f-about"><a href="/DCppWiki_About">About DCppWiki</a></li> <li id="f-disclaimer"><a href="/DCppWiki_General_disclaimer">Disclaimers</a></li> </ul>
+</div>
+</div>
+<!-- Served by brig.tchserver.net in 0.38 secs. --> </body>
+</html>

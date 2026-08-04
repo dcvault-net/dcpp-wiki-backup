@@ -1,0 +1,195 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en" dir="ltr">
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+		<meta name="keywords" content="Talk:LockToKey,GargoyleMT,TheParanoidOne,Cologic" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="search" type="application/opensearchdescription+xml" href="/wiki/opensearch_desc.php" title="DCppWiki (English)" />
+		<title>Talk:LockToKey - DCppWiki</title>
+		<style type="text/css" media="screen,projection">/*<![CDATA[*/ @import "/wiki/skins/monobook/main.css?42b"; /*]]>*/</style>
+		<link rel="stylesheet" type="text/css" media="print" href="/wiki/skins/common/commonPrint.css?42b" />
+		<link rel="stylesheet" type="text/css" media="handheld" href="/wiki/skins/monobook/handheld.css?42b" />
+		<!--[if lt IE 5.5000]><style type="text/css">@import "/wiki/skins/monobook/IE50Fixes.css?42b";</style><![endif]-->
+		<!--[if IE 5.5000]><style type="text/css">@import "/wiki/skins/monobook/IE55Fixes.css?42b";</style><![endif]-->
+		<!--[if IE 6]><style type="text/css">@import "/wiki/skins/monobook/IE60Fixes.css?42b";</style><![endif]-->
+		<!--[if IE 7]><style type="text/css">@import "/wiki/skins/monobook/IE70Fixes.css?42b";</style><![endif]-->
+		<!--[if lt IE 7]><script type="text/javascript" src="/wiki/skins/common/IEFixes.js?42b"></script>
+		<meta http-equiv="imagetoolbar" content="no" /><![endif]-->
+		
+		<script type= "text/javascript">/*<![CDATA[*/
+var skin = "monobook";
+var stylepath = "/wiki/skins";
+var wgArticlePath = "/wiki/index.php/$1";
+var wgScriptPath = "/wiki";
+var wgServer = "http://www.dcpp.net";
+var wgCanonicalNamespace = "Talk";
+var wgCanonicalSpecialPageName = false;
+var wgNamespaceNumber = 1;
+var wgPageName = "Talk:LockToKey";
+var wgTitle = "LockToKey";
+var wgArticleId = "1121";
+var wgIsArticle = true;
+var wgUserName = null;
+var wgUserLanguage = "en";
+var wgContentLanguage = "en";
+var wgBreakFrames = false;
+var wgCurRevisionId = "4609";
+/*]]>*/</script>
+                
+		<script type="text/javascript" src="/wiki/skins/common/wikibits.js?42b"><!-- wikibits js --></script>
+		<script type="text/javascript" src="/wiki/index.php?title=-&amp;action=raw&amp;gen=js"><!-- site js --></script>
+		<style type="text/css">/*<![CDATA[*/
+@import "/wiki/index.php?title=MediaWiki:Common.css&usemsgcache=yes&action=raw&ctype=text/css&smaxage=18000";
+@import "/wiki/index.php?title=MediaWiki:Monobook.css&usemsgcache=yes&action=raw&ctype=text/css&smaxage=18000";
+@import "/wiki/index.php?title=-&action=raw&gen=css&maxage=18000";
+/*]]>*/</style>
+		<!-- Head Scripts -->
+			</head>
+<body  class="mediawiki ns-1 ltr page-Talk_LockToKey">
+	<div id="globalWrapper">
+		<div id="column-content">
+	<div id="content">
+		<a name="top" id="top"></a>
+				<h1 class="firstHeading">Talk:LockToKey</h1>
+		<div id="bodyContent">
+			<h3 id="siteSub">From DCppWiki</h3>
+			<div id="contentSub"></div>
+									<div id="jump-to-nav">Jump to: <a href="#column-one">navigation</a>, <a href="#searchInput">search</a></div>			<!-- start content -->
+			<table id="toc" class="toc" summary="Contents"><tr><td><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1"><a href="#Import_issues"><span class="tocnumber">1</span> <span class="toctext">Import issues</span></a></li>
+<li class="toclevel-1"><a href="#Non-working_C_version"><span class="tocnumber">2</span> <span class="toctext">Non-working C version</span></a></li>
+<li class="toclevel-1"><a href="#Missing_examples"><span class="tocnumber">3</span> <span class="toctext">Missing examples</span></a></li>
+<li class="toclevel-1"><a href="#C.2C_example_one"><span class="tocnumber">4</span> <span class="toctext">C, example one</span></a></li>
+<li class="toclevel-1"><a href="#PHP"><span class="tocnumber">5</span> <span class="toctext">PHP</span></a></li>
+</ul>
+</td></tr></table><script type="text/javascript"> if (window.showTocToggle) { var tocShowText = "show"; var tocHideText = "hide"; showTocToggle(); } </script>
+<a name="Import_issues"></a><h2><span class="editsection">[<a href="/wiki/index.php?title=Talk:LockToKey&amp;action=edit&amp;section=1" title="Edit section: Import issues">edit</a>]</span> <span class="mw-headline">Import issues</span></h2>
+<p>The transfer/import of wiki data from phpwiki to mediawiki seems to have seriously screwed up the code examples. I am currently working on fixing the layout and these are some of them gems that I have come across:
+</p>
+<ul><li> <b>*</b> being turned into <b>'''</b> (C comments? Pointers? Multiplication? Who needs them!)
+</li><li> <b>_</b> being turned into <b>''</b>
+</li><li> <b>array[i]</b> being turned into <b>array[[i]]</b> (one dimension got lonely so a pretend one was added)
+</li><li> <b>==</b> being turned into <b>&lt;code&gt;&lt;/code&gt;</b>
+</li><li> <b>|</b> being duplicated occasionally.
+</li></ul>
+<p>I highly recommend that people (preferrably the original authors) have a look at the code, check that it still works, and make any amendments as necessary.
+</p><p>--<a href="/wiki/index.php/User:TheParanoidOne" title="User:TheParanoidOne">TheParanoidOne</a> 17:49, 25 Jul 2005 (EDT)
+</p>
+<a name="Non-working_C_version"></a><h2><span class="editsection">[<a href="/wiki/index.php?title=Talk:LockToKey&amp;action=edit&amp;section=2" title="Edit section: Non-working C version">edit</a>]</span> <span class="mw-headline">Non-working C version</span></h2>
+<p>I'm unsure of convention here, so I'll try top-posting, as it were. Might it make sense to simply remove the initial non-working C implementation? It's been ostensibly nonfunctional for ages.
+</p><p>--<a href="/wiki/index.php?title=User:Cologic&amp;action=edit" class="new" title="User:Cologic">User:cologic</a>
+</p>
+<dl><dd>Well, clicking on the plus at beside the edit, allows to you start a new section on the discussion page. This gets placed at the bottom, so I guess that's the convention. Chronological order, and all that.
+</dd><dd>As to the code, if you reckon that this code really doesn't work (and hasn't for a long time), I'd say go ahead and get rid of it. This move is giving us ample opportunity to purge things that have accumulated over time. --<a href="/wiki/index.php/User:TheParanoidOne" title="User:TheParanoidOne">TheParanoidOne</a> 04:29, 29 Jul 2005 (EDT)
+</dd></dl>
+<a name="Missing_examples"></a><h2><span class="editsection">[<a href="/wiki/index.php?title=Talk:LockToKey&amp;action=edit&amp;section=3" title="Edit section: Missing examples">edit</a>]</span> <span class="mw-headline"> Missing examples </span></h2>
+<p>It appears that the following examples no longer exist:
+</p>
+<ul><li> Java
+</li><li> Delphi
+</li><li> Delphi.NET
+</li><li> BcB
+</li><li> C#
+</li><li> Visual FoxPro 6
+</li></ul>
+<p>Was their removal intentional, or did they just slip through the cracks during page cleanup? --<a href="/wiki/index.php/User:TheParanoidOne" title="User:TheParanoidOne">TheParanoidOne</a> 06:35, 7 Aug 2005 (EDT)
+</p>
+<blockquote>The latter.  --<a href="/wiki/index.php/User:GargoyleMT" title="User:GargoyleMT">GargoyleMT</a> 08:07, 7 Aug 2005 (EDT)
+</blockquote>
+<a name="C.2C_example_one"></a><h2><span class="editsection">[<a href="/wiki/index.php?title=Talk:LockToKey&amp;action=edit&amp;section=4" title="Edit section: C, example one">edit</a>]</span> <span class="mw-headline"> C, example one </span></h2>
+<dl><dd><i>Comment moved from article</i>
+</dd></dl>
+<p>(This doesnt work for me and I have tried changing it around many different ways.
+I dont believe this calculates the key the right way at all.)
+</p><p>-- <b>Update</b>: The problem is that the second byte is calculated with 
+reference to the first one, before the first one is set to what it 
+should be. Thus you are using uninitialized memory. The fix is simple, 
+assign key[0] before you do anything else. --- <i>Dj Offset</i>
+</p>
+<a name="PHP"></a><h2><span class="editsection">[<a href="/wiki/index.php?title=Talk:LockToKey&amp;action=edit&amp;section=5" title="Edit section: PHP">edit</a>]</span> <span class="mw-headline"> PHP </span></h2>
+<p>Both of PHP examples not working. I generate a $key from $lock of verlihub (it's EXTENDEDPROTOCOL_verlihub) and I received Operation timeout (Key)
+</p>
+<!-- Saved in parser cache with key dcpp_mediawiki:pcache:idhash:1121-0!1!0!!en!2 and timestamp 20070210091642 -->
+<div class="printfooter">
+Retrieved from "<a href="http://www.dcpp.net/wiki/index.php/Talk:LockToKey">http://www.dcpp.net/wiki/index.php/Talk:LockToKey</a>"</div>
+						<!-- end content -->
+			<div class="visualClear"></div>
+		</div>
+	</div>
+		</div>
+		<div id="column-one">
+	<div id="p-cactions" class="portlet">
+		<h5>Views</h5>
+		<div class="pBody">
+			<ul>
+						 <li id="ca-nstab-main"><a href="/wiki/index.php/LockToKey">Article</a></li>
+						 <li id="ca-talk" class="selected"><a href="/wiki/index.php/Talk:LockToKey">Discussion</a></li>
+						 <li id="ca-edit" class=" istalk"><a href="/wiki/index.php?title=Talk:LockToKey&amp;action=edit">Edit</a></li>
+						 <li id="ca-addsection"><a href="/wiki/index.php?title=Talk:LockToKey&amp;action=edit&amp;section=new">+</a></li>
+						 <li id="ca-history"><a href="/wiki/index.php?title=Talk:LockToKey&amp;action=history">History</a></li>
+				</ul>
+		</div>
+	</div>
+	<div class="portlet" id="p-personal">
+		<h5>Personal tools</h5>
+		<div class="pBody">
+			<ul>
+				<li id="pt-login"><a href="/wiki/index.php?title=Special:Userlogin&amp;returnto=Talk:LockToKey">Log in / create account</a></li>
+			</ul>
+		</div>
+	</div>
+	<div class="portlet" id="p-logo">
+		<a style="background-image: url(/wiki/logo-135.png);" href="/wiki/index.php/Main_Page" title="Main Page"></a>
+	</div>
+	<script type="text/javascript"> if (window.isMSIE55) fixalpha(); </script>
+		<div class='portlet' id='p-navigation'>
+		<h5>Navigation</h5>
+		<div class='pBody'>
+			<ul>
+				<li id="n-mainpage"><a href="/wiki/index.php/Main_Page">Main Page</a></li>
+				<li id="n-currentevents"><a href="/wiki/index.php/DCppWiki:Current_events">Current events</a></li>
+				<li id="n-recentchanges"><a href="/wiki/index.php/Special:Recentchanges">Recent changes</a></li>
+				<li id="n-randompage"><a href="/wiki/index.php/Special:Random">Random page</a></li>
+				<li id="n-help"><a href="/wiki/index.php/Help:Contents">Help</a></li>
+			</ul>
+		</div>
+	</div>
+		<div id="p-search" class="portlet">
+		<h5><label for="searchInput">Search</label></h5>
+		<div id="searchBody" class="pBody">
+			<form action="/wiki/index.php/Special:Search" id="searchform"><div>
+				<input id="searchInput" name="search" type="text" accesskey="f" value="" />
+				<input type='submit' name="go" class="searchButton" id="searchGoButton"	value="Go" />&nbsp;
+				<input type='submit' name="fulltext" class="searchButton" id="mw-searchButton" value="Search" />
+			</div></form>
+		</div>
+	</div>
+	<div class="portlet" id="p-tb">
+		<h5>Toolbox</h5>
+		<div class="pBody">
+			<ul>
+				<li id="t-whatlinkshere"><a href="/wiki/index.php/Special:Whatlinkshere/Talk:LockToKey">What links here</a></li>
+				<li id="t-recentchangeslinked"><a href="/wiki/index.php/Special:Recentchangeslinked/Talk:LockToKey">Related changes</a></li>
+<li id="t-upload"><a href="/wiki/index.php/Special:Upload">Upload file</a></li>
+<li id="t-specialpages"><a href="/wiki/index.php/Special:Specialpages">Special pages</a></li>
+				<li id="t-print"><a href="/wiki/index.php?title=Talk:LockToKey&amp;amp%3Baction=edit&amp;printable=yes">Printable version</a></li>				<li id="t-permalink"><a href="/wiki/index.php?title=Talk:LockToKey&amp;oldid=4609">Permanent link</a></li>			</ul>
+		</div>
+	</div>
+		</div><!-- end of the left (by default at least) column -->
+			<div class="visualClear"></div>
+			<div id="footer">
+				<div id="f-poweredbyico"><a href="http://www.mediawiki.org/"><img src="/wiki/skins/common/images/poweredby_mediawiki_88x31.png" alt="Powered by MediaWiki" /></a></div>
+			<ul id="f-list">
+				<li id="lastmod"> This page was last modified 16:24, 14 June 2006.</li>
+				<li id="viewcount">This page has been accessed 1,764 times.</li>
+				<li id="privacy"><a href="/wiki/index.php/DCppWiki:Privacy_policy" title="DCppWiki:Privacy policy">Privacy policy</a></li>
+				<li id="about"><a href="/wiki/index.php/DCppWiki:About" title="DCppWiki:About">About DCppWiki</a></li>
+				<li id="disclaimer"><a href="/wiki/index.php/DCppWiki:General_disclaimer" title="DCppWiki:General disclaimer">Disclaimers</a></li>
+			</ul>
+		</div>
+		
+	
+		<script type="text/javascript">if (window.runOnloadHook) runOnloadHook();</script>
+</div>
+<!-- Served by lilo in 0.066 secs. --></body></html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html dir="ltr" lang="en" xml:lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<meta content="NMDC vs DCPlusPlus,$Get,BCDCPlusPlus,NMDC vs DCPlusPlus" name="keywords"/>
+
+<title>NMDC vs DCPlusPlus - DCppWiki</title>
+
+
+
+
+
+
+
+
+
+
+
+<!-- Head Scripts -->
+<link href="/skin/monobook/main.css" media="screen" rel="stylesheet"/><link href="/skin/common/commonPrint.css" media="print" rel="stylesheet"/><link href="/overrides.css" media="all" rel="stylesheet"/></head>
+<body class="ns-0 ltr">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content">
+<a id="top" name="top"></a>
+<h1 class="firstHeading">NMDC vs DCPlusPlus</h1>
+<div id="bodyContent">
+
+
+ <!-- start content -->
+<div class="metadata" id="historical" style="width: 95%; background: #ffffdd; border: 1px solid #aaaa88; margin: 0 auto; padding: 0 10px 0 10px; text-align: center;">
+<p><b>This article is obsolete. It contains information that is old and/or inaccurate, but is kept primarily for historical interest.</b><br/>
+If you want to revive discussion regarding the subject, you may try using the  <a class="archived-inert" href="#" title="Page not archived">Talk page</a> (though your voice may not be heard).
+</p>
+</div>
+<a name="Behavioral_Differences_between_NMDC_and_DC.2B.2B"></a><h2>Behavioral Differences between NMDC and DC++</h2>
+<a name="Confirmed"></a><h3>Confirmed</h3>
+<ul><li> NMDC responds to a blank, passive search with a private message to VandelDebug contructed as:
+</li></ul>
+<pre>
+strftime(buf, 25, "%m/%d/%Y %I:%M:%S %p", localtime(&amp;now)); //(almost, there are a couple of leading zeroes in there NMDC doesn't have)
+privateMessage("Vandel\\Debug", "Error in wskToHub_DataArrival\r\nError: Invalid procedure call or argument\r\nExtra Data:  Time: " + string(buf));
+</pre>
+<ul><li> NMDC response to passive searches whilst passive; DC++ doesn't.
+</li><li> NMDC always responds to the $Lock command, even if it's not at the appropriate place in the protocol.
+</li><li> NMDC has no extended description tag.
+</li><li> NMDC sends a version of 1.0091 as opposed to 1,0091 (US vs. European thousands place separators).
+</li><li> NMDC always returns up to 5 search results, whereas DC++ responds with up to 5 or 10, in passive and active modes respectively.
+</li><li> NMDC doesn't support the $Supports command; DC++ does.
+</li><li> NMDC checks for key validity and closes the connection if it's invalid.
+</li><li> NMDC makes a random lock (length 80 to 134 according to that document, seems to work okay); DC++ uses EXTENDEDPROTOCOLABCABCABCABCABCABC.
+</li><li> NMDC uses a random Pk (length 16); DC++ uses "DCPLUSPLUS" VERSIONSTRING "ABCABC".
+</li><li> NMDC doesn't support .bz2 filelists (doesn't request them, will disconnect if someone requests one (see the <a href="/$Get">$Get</a> command).
+</li><li> NMDC appends the hub port, if not 411, to the hub IP in its search results.
+</li><li> NMDC won't respond to a search query that contains a term that begins with "-".
+</li><li> NMDC doesn't support DC++'s extra slots for filelists &amp; small files.
+</li><li> NMDC doesn't support ZBlock downloading (but, then again, neither does stock DC++).
+</li><li> NMDC responds to a different set of file extentions based on specified search type.
+</li></ul>
+<a name="Unconfirmed"></a><h3>Unconfirmed</h3>
+<ul><li> NMDC only looks after the last ? in a search query due to its parsing method.
+</li><li> NMDC sorts search query results, whereas DC++ doesn't.
+</li></ul>
+<p>(list compiled by BlackClaw (2003-04), creator of <a href="/BCDCPlusPlus">BCDC++</a>)
+</p>
+<div id="catlinks"><p class="catlinks"><a class="disabled-chrome" href="#" title="Not available in this archive">Category</a>: <span dir="ltr"><a href="/Category_Obsolete_articles">Obsolete articles</a></span></p></div> <!-- end content -->
+<div class="visualClear"></div>
+</div>
+</div>
+</div>
+<div id="column-one">
+<div class="portlet" id="p-cactions">
+<h5>Views</h5>
+<ul>
+<li class="selected" id="ca-nstab-main"><a href="/NMDC_vs_DCPlusPlus">Article</a></li>
+<li id="ca-talk"><a class="archived-inert" href="#" title="Page not archived">Discussion</a></li>
+<li id="ca-edit"><a class="disabled-chrome" href="#" title="Not available in this archive">Edit</a></li>
+<li id="ca-history"><a class="disabled-chrome" href="#" title="Not available in this archive">History</a></li>
+</ul>
+</div>
+<div class="portlet" id="p-personal">
+<h5>Personal tools</h5>
+<div class="pBody">
+<ul>
+<li id="pt-login"><a class="disabled-chrome" href="#" title="Not available in this archive">Log in / create account</a></li>
+</ul>
+</div>
+</div>
+<div class="portlet" id="p-logo">
+<a href="/" style=""></a>
+</div>
+
+<div class="portlet" id="p-navigation">
+<h5>Navigation</h5>
+<div class="pBody">
+<ul>
+<li id="n-mainpage"><a href="/">Main Page</a></li>
+<li id="n-currentevents"><a href="/DCppWiki_Current_events">Current events</a></li>
+<li id="n-recentchanges"><a class="disabled-chrome" href="#" title="Page not archived">Recent changes</a></li>
+<li id="n-randompage"><a class="disabled-chrome" href="#" title="Page not archived">Random page</a></li>
+<li id="n-help"><a href="/Help_Contents">Help</a></li>
+<li id="n-allpages"><a href="/Special_Allpages">All pages</a></li></ul>
+</div>
+</div>
+<div class="portlet" id="p-search">
+<h5><label for="searchInput">Search</label></h5>
+<div class="pBody" id="searchBody">
+<form action="/search" id="searchform" method="get"><div>
+<input accesskey="f" id="searchInput" name="search" type="text" value=""/>
+<input class="searchButton" id="searchGoButton" name="go" type="submit" value="Go"/> 
+				<input class="searchButton" name="fulltext" type="submit" value="Search"/>
+</div></form>
+</div>
+</div>
+<div class="portlet" id="p-tb">
+<h5>Toolbox</h5>
+<div class="pBody">
+<ul>
+<li id="t-whatlinkshere"><a class="disabled-chrome" href="#" title="Page not archived">What links here</a></li>
+<li id="t-recentchangeslinked"><a class="disabled-chrome" href="#" title="Page not archived">Related changes</a></li>
+<li id="t-upload"><a class="disabled-chrome" href="#" title="Page not archived">Upload file</a></li>
+<li id="t-specialpages"><a class="disabled-chrome" href="#" title="Page not archived">Special pages</a></li>
+<li id="t-print"><a class="disabled-chrome" href="#" title="Not available in this archive">Printable version</a></li> <li id="t-permalink"><a class="disabled-chrome" href="#" title="Not available in this archive">Permanent link</a></li> </ul>
+</div>
+</div>
+</div><!-- end of the left (by default at least) column -->
+<div class="visualClear"></div>
+<div id="footer"><div class="archive-note">This is a static archive of the <b>DCppWiki</b> (dcpp.net/wiki), the DC++ project wiki and NMDC protocol reference. It was reconstructed from <a href="https://web.archive.org/">Internet Archive</a> snapshots of 2005 to 2007, each page taken from its last good capture. Links to pages the archive never captured are shown <span style="color:#ba0000">red</span> and cannot be opened. The MonoBook skin CSS is the stock MediaWiki 1.6 file, since dcpp.net’s own copy was not archived.</div>
+<div id="f-poweredbyico"><a href="http://www.mediawiki.org/"><img alt="MediaWiki" src="/skin/common/images/poweredby_mediawiki_88x31.png"/></a></div>
+<ul id="f-list">
+<li id="lastmod"> This page was last modified 13:54, 28 November 2005.</li>
+<li id="viewcount">This page has been accessed 2,250 times.</li>
+<li id="privacy"><a href="/DCppWiki_Privacy_policy">Privacy policy</a></li>
+<li id="about"><a href="/DCppWiki_About">About DCppWiki</a></li>
+<li id="disclaimer"><a href="/DCppWiki_General_disclaimer">Disclaimers</a></li>
+</ul>
+</div>
+
+</div>
+<!-- Served by lilo in 0.48 secs. -->
+</body></html>

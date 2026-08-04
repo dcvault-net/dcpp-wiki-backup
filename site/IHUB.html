@@ -1,0 +1,170 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html dir="ltr" lang="en" xml:lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<meta content="IHUB" name="KEYWORDS"/>
+<meta content="index,follow" name="robots"/>
+
+<title>IHUB - DCppWiki</title>
+
+
+
+
+
+
+ 
+ <link href="/skin/monobook/main.css" media="screen" rel="stylesheet"/><link href="/skin/common/commonPrint.css" media="print" rel="stylesheet"/><link href="/overrides.css" media="all" rel="stylesheet"/></head>
+<body class="ns-0">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content">
+<a id="top" name="top"></a>
+<h1 class="firstHeading">IHUB</h1>
+<div id="bodyContent">
+
+
+<!-- start content -->
+<p><b>IHUB</b> is an <a href="/ADC">ADC</a> extension used by <a href="/Qhub">qhub</a>.  It includes a set of modifications to allow multiple physical hubs to operate as one, much like IRC.  qhub does not currently implement all of the specification, much like <a href="/DCPlusPlus">DC++</a> does with ADC.
+</p>
+<div class="table-scroll"><table class="toc" id="toc"><tr><td><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1"><a href="#New_message_types"><span class="tocnumber">1</span> <span class="toctext">New message types</span></a></li>
+<li class="toclevel-1"><a href="#SID_Assignment"><span class="tocnumber">2</span> <span class="toctext">SID Assignment</span></a></li>
+<li class="toclevel-1"><a href="#Handshake"><span class="tocnumber">3</span> <span class="toctext">Handshake</span></a></li>
+<li class="toclevel-1"><a href="#Additional_INF_parameters"><span class="tocnumber">4</span> <span class="toctext">Additional INF parameters</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Hub"><span class="tocnumber">4.1</span> <span class="toctext">Hub</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Normal_operation"><span class="tocnumber">5</span> <span class="toctext">Normal operation</span></a></li>
+<li class="toclevel-1"><a href="#Network_architecture"><span class="tocnumber">6</span> <span class="toctext">Network architecture</span></a></li>
+<li class="toclevel-1"><a href="#TODO"><span class="tocnumber">7</span> <span class="toctext">TODO</span></a></li>
+</ul>
+</td></tr></table></div>
+<p>
+</p>
+<a name="New_message_types"></a><h2>New message types</h2>
+<ul><li> S	command should be forwarded to all connected servers, but not passed on to clients.  structure identical to that of type B
+</li><li> L	command is local to this connection, do not forward at all. structure identical to that of types I and H
+</li></ul>
+<a name="SID_Assignment"></a><h2>SID Assignment</h2>
+<p>Each hub picks a 10-bit (2 character in BASE32) prefix, which must be unique in the network.  The first two characters of all session id's assigned by that hub must match the prefix.  This is to prevent race conditions in deciding what SIDs to give out.  When a SID is needed for the hub, as in type S messages, "AA" is appended to this prefix to form the SID.  Clients are not allowed to be assigned SIDs ending with "AA".
+</p>
+<a name="Handshake"></a><h2>Handshake</h2>
+<p>IHUB handshakes are similar to BASE handshakes, except there is no IDENTIFY state.  This is because passwords are dependent on the server, not the nick of the connecting client.  Passwords are required.  Here the client refers to the hub initiating the connection.
+</p>
+<div class="table-scroll"><table>
+<tr>
+<td> <b>Client</b>
+</td><td> <b>Server</b>
+</td></tr>
+<tr>
+<td> LSUP ADBASE ADIHUB
+</td><td>
+</td></tr>
+<tr>
+<td>
+</td><td> LSUP ADBASE ADIHUB<br/>LGPA foo
+</td></tr>
+<tr>
+<td> LPAS bar
+</td><td>
+</td></tr>
+<tr>
+<td> SINF SID1 ... HU1<br/>SINF SID3 ... HU1
+</td><td> SINF SID2 ... HU1<br/>SINF SID4 ... HU1
+</td></tr>
+<tr>
+<td> BINF ...<br/>BINF ...
+</td><td> BINF ...<br/>BINF ...
+</td></tr>
+<tr>
+<td> ...
+</td><td> ...
+</td></tr></table></div>
+<p><br/>
+After the password check, each side should send its own INF (type S), followed by the SINFs of all other servers it is currently connected to, followed by the BINFs of all connected clients.  In large hub networks, this can generate a large amount of traffic, so network administrators should be wary of creating too many new connections at once.
+</p>
+<a name="Additional_INF_parameters"></a><h2>Additional INF parameters</h2>
+<a name="Hub"></a><h4>Hub</h4>
+<ul><li> AD	full address of hub's client port, e.g. "adc://hub.foo.com:1234" (for redirects, if necessary)
+</li></ul>
+<a name="Normal_operation"></a><h2>Normal operation</h2>
+<p>Messages of types B, D, and F are transparently (to the client) forwarded to connected hubs, which then distribute the command to the correct client.  Hubs must take care to locally cache BINFs coming down the interhub connection so they are able to send the correct userlist to connecting clients.
+</p><p>Verification, however, should only be done by the hub the client is physically connected to; other hubs must trust this as verification is already taken care of by the password check at handshake time.
+</p><p><br/>
+</p>
+<a name="Network_architecture"></a><h2>Network architecture</h2>
+<p>The network of connected hubs should be laid out in a spanning tree configuration, similar to the IRC protocol.  See the IRC protocol RFC for a better explanation.  The question of which servers connect to each other is at the discretion of the people running the network.  Like in IRC, they will have the option of disconnecting and reconnecting servers to alleviate network
+congestion (though there are currently no facilities to do this).
+</p><p><br/>
+</p>
+<a name="TODO"></a><h2>TODO</h2>
+<ul><li> handling of I and H types
+</li><li> what about keeping plugin data like banlists consistent across all hubs in a network?
+</li></ul>
+<!-- Saved in parser cache with key dcpp_mediawiki:pcache:idhash:1222-0!1!0!0!!en!2 and timestamp 20060601113826 -->
+
+<div id="catlinks"><p class="catlinks"><a class="disabled-chrome" href="#" title="Not available in this archive">Categories</a>: <a href="/Category_ADC_extensions">ADC extensions</a></p></div> <!-- end content -->
+<div class="visualClear"></div>
+</div>
+</div>
+</div>
+<div id="column-one">
+<div class="portlet" id="p-cactions">
+<h5>Views</h5>
+<ul>
+<li class="selected" id="ca-nstab-main"><a href="/IHUB">Article</a></li><li class="new" id="ca-talk"><a class="disabled-chrome" href="#" title="Not available in this archive">Discussion</a></li><li id="ca-edit"><a class="disabled-chrome" href="#" title="Not available in this archive">Edit</a></li><li id="ca-history"><a class="disabled-chrome" href="#" title="Not available in this archive">History</a></li> </ul>
+</div>
+<div class="portlet" id="p-personal">
+<h5>Personal tools</h5>
+<div class="pBody">
+<ul>
+<li id="pt-login"><a class="disabled-chrome" href="#" title="Not available in this archive">Create an account or log in</a></li> </ul>
+</div>
+</div>
+<div class="portlet" id="p-logo">
+<a href="/" style=""></a>
+</div>
+
+<div class="portlet" id="p-navigation">
+<h5>Navigation</h5>
+<div class="pBody">
+<ul>
+<li id="n-mainpage"><a href="/">Main Page</a></li>
+<li id="n-currentevents"><a href="/DCppWiki_Current_events">Current events</a></li>
+<li id="n-recentchanges"><a class="disabled-chrome" href="#" title="Page not archived">Recent changes</a></li>
+<li id="n-randompage"><a class="disabled-chrome" href="#" title="Page not archived">Random page</a></li>
+<li id="n-help"><a href="/Help_Contents">Help</a></li>
+<li id="n-allpages"><a href="/Special_Allpages">All pages</a></li></ul>
+</div>
+</div>
+<div class="portlet" id="p-search">
+<h5><label for="searchInput">Search</label></h5>
+<div class="pBody">
+<form action="/search" id="searchform" method="get" name="searchform">
+<input accesskey="f" id="searchInput" name="search" type="text" value=""/>
+<input class="searchButton" id="searchGoButton" name="go" type="submit" value="Go"/> <input class="searchButton" name="fulltext" type="submit" value="Search"/>
+</form>
+</div>
+</div>
+<div class="portlet" id="p-tb">
+<h5>Toolbox</h5>
+<div class="pBody">
+<ul>
+<li id="t-whatlinkshere"><a class="disabled-chrome" href="#" title="Page not archived">What links here</a></li>
+<li id="t-recentchangeslinked"><a class="disabled-chrome" href="#" title="Page not archived">Related changes</a></li>
+<li id="t-upload"><a class="disabled-chrome" href="#" title="Page not archived">Upload file</a></li> <li id="t-specialpages"><a class="disabled-chrome" href="#" title="Page not archived">Special pages</a></li> <li id="t-print"><a class="disabled-chrome" href="#" title="Not available in this archive">Printable version</a></li>
+</ul>
+</div>
+</div>
+</div><!-- end of the left (by default at least) column -->
+<div class="visualClear"></div>
+<div id="footer"><div class="archive-note">This is a static archive of the <b>DCppWiki</b> (dcpp.net/wiki), the DC++ project wiki and NMDC protocol reference. It was reconstructed from <a href="https://web.archive.org/">Internet Archive</a> snapshots of 2005 to 2007, each page taken from its last good capture. Links to pages the archive never captured are shown <span style="color:#ba0000">red</span> and cannot be opened. The MonoBook skin CSS is the stock MediaWiki 1.6 file, since dcpp.net’s own copy was not archived.</div>
+<div id="f-poweredbyico"><a href="http://www.mediawiki.org/"><img alt="MediaWiki" src="/skin/common/images/poweredby_mediawiki_88x31.png"/></a></div> <ul id="f-list">
+<li id="f-lastmod"> This page was last modified 04:41, 20 May 2006.</li> <li id="f-viewcount">This page has been accessed 833 times.</li> <li id="f-about"><a href="/DCppWiki_About">About DCppWiki</a></li> <li id="f-disclaimer"><a href="/DCppWiki_General_disclaimer">Disclaimers</a></li> </ul>
+</div>
+</div>
+<!-- Served by brig.tchserver.net in 0.26 secs. --> </body>
+</html>

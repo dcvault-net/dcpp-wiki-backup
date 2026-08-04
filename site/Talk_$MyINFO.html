@@ -1,0 +1,164 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html dir="ltr" lang="en" xml:lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<meta content="Talk:$MyINFO,CZDCPlusPlus,DCPRO,DDCH,PeerwebDCPlusPlus,PtokaX,StrongDCPlusPlus,ZDCPlusPlus,ZionPlusPlus,GargoyleMT,TheNOP" name="keywords"/>
+
+<title>Talk:$MyINFO - DCppWiki</title>
+
+
+
+
+
+
+
+
+
+
+
+<!-- Head Scripts -->
+<link href="/skin/monobook/main.css" media="screen" rel="stylesheet"/><link href="/skin/common/commonPrint.css" media="print" rel="stylesheet"/><link href="/overrides.css" media="all" rel="stylesheet"/></head>
+<body class="ns-1 ltr">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content">
+<a id="top" name="top"></a>
+<h1 class="firstHeading">Talk:$MyINFO</h1>
+<div id="bodyContent">
+
+
+ <!-- start content -->
+<p>Extended MyINFO, useful on hubs stripping client tags (passive user complains without tags -&gt; without known other users mode).
+</p>
+<pre>$MyINFO $ALL &lt;nick&gt; &lt;description&gt;$&lt;modechar&gt;$&lt;connection&gt;&lt;flag&gt;$&lt;e-mail&gt;$&lt;sharesize&gt;$|
+</pre>
+<a name="Support"></a><h2>Support</h2>
+<p>Hubs:
+</p>
+<ul><li> <a href="/PtokaX">PtokaX</a>
+</li></ul>
+<p>Clients:
+</p>
+<ul><li> <a href="/CZDCPlusPlus">CZDC++</a>
+</li><li> <a href="/DCPRO">DCPRO</a>
+</li><li> <a href="/PeerwebDCPlusPlus">PeerWeb DC++</a>
+</li><li> <a href="/StrongDCPlusPlus">StrongDC++</a>
+</li><li> <a href="/ZDCPlusPlus">zDC++</a>
+</li><li> <a href="/ZionPlusPlus">Z++</a>
+</li></ul>
+<p><br/>
+</p>
+<dl><dd>I removed this from the article because I've never seen a hub supporting it.  Nor does DC++ support it. Can anyone shed light on this? --<a href="/User_GargoyleMT">GargoyleMT</a> 17:38, 30 January 2006 (EST)
+</dd></dl>
+<dl><dd>There is no such thing as "Extended" MyINFO when doing MyINFOs striping.
+</dd></dl>
+<p>MyINFOs stripping is done by hubs to save bandwidth while keeping everything working Hubs&lt;--&gt;Clients&lt;--&gt;Clients.
+The only fields that seems critical for it to work for all clients are:
+$MyINFO $ALL &lt;nick&gt; $ $&lt;connection&gt;&lt;flag&gt;$$0$
+&lt;connection&gt;: some bots are recognized with this.
+&lt;flag&gt;: some clients rely on it to detect "chat only" and some require it for parsing the MyINFOs (for example DC++ on myinfo without connection and flag show connection like $$0$).
+</p><p>Clients share size: client share in GB, the minimum share require to enter the hub in GB.(both are rounded to an integer value)
+or is the real share size.
+</p><p>Note: OPs always see real clients' MyINFOs
+</p><p>If the author of this, "while striping Extended MyINFO", request, want that implemented in hubs that do MyINFOs striping, he should ask the hubs makers...
+</p><p>--<a class="new disabled-chrome" href="#" title="Not available in this archive">TheNOP</a>
+</p><p>Author of this don't need to ask hubs makers because "Extended" MyINFO is already 1.5 year supported with good hubsofware and good clients. // PPK
+</p>
+<dl><dd>Er... okay.  Why not just say what supports it?  Judging by your 'good' comments, you presumably mean the two pieces of software that you're responsible for - <a href="/CZDCPlusPlus">CZDC++</a> and <a href="/PtokaX">PtokaX</a>.  Your style of saying that is bizarre, to say the least.  --<a href="/User_GargoyleMT">GargoyleMT</a> 07:53, 2 February 2006 (EST)
+</dd></dl>
+<p><br/>
+MyINFOs striping might have been around for quite some time now, but there are no standard in the way to implement it.
+For our part, <a href="/DDCH">DDCH</a> support MyINFOs striping.(Only when sending them to unregistered users and the feature is enable).
+It is implemented in a way to save maximum bandwidth while staying compatible with all clients. I don't see why the MyINFOs should be only partially striped.
+If clients were to notify the users each time he try to connect to a passive users that would be an other story, but they don't.
+Other hub makers might think differently and allow some of the field(s) to be kept or to let hub owners decide by themselves by allowing to strip any part(s) they want.
+But to my knowledge no hubsoft allow stripping all MyINFOs parts separately.  --<a class="new disabled-chrome" href="#" title="Not available in this archive">TheNOP</a>
+</p>
+<dl><dd>There is a warning in DC++ 0.68 and later about downloading from passive users in passive mode.  I think there was a mechanism before that version as well - a $RevConnectToMe in response to a $RevConnectToMe was the indication that the remote user was in passive mode.  I believe the queue item was then removed.  --<a href="/User_GargoyleMT">GargoyleMT</a> 11:49, 8 February 2006 (EST)
+</dd></dl>
+<dl><dd><dl><dd>Does the warning in DC++ 0.68+ rely on connection mode or it is still using "$RevConnectToMe in response to a $RevConnectToMe" detection ?
+</dd><dd>--<a class="new disabled-chrome" href="#" title="Not available in this archive">TheNOP</a>
+<dl><dd>It will set the passive bit in response to the value in the tag, but it will also set it in response to a passive search or the double $RevConnectToMe.  --<a href="/User_GargoyleMT">GargoyleMT</a> 08:34, 11 February 2006 (EST)
+</dd></dl>
+</dd></dl>
+</dd></dl>
+<!-- Saved in parser cache with key dcpp_mediawiki:pcache:idhash:1801-0!1!0!0!!en!2 and timestamp 20070203231443 -->
+
+<!-- end content -->
+<div class="visualClear"></div>
+</div>
+</div>
+</div>
+<div id="column-one">
+<div class="portlet" id="p-cactions">
+<h5>Views</h5>
+<ul>
+<li id="ca-nstab-main"><a href="/$MyINFO">Article</a></li>
+<li class="selected" id="ca-talk"><a href="/Talk_$MyINFO">Discussion</a></li>
+<li class="istalk" id="ca-edit"><a class="disabled-chrome" href="#" title="Not available in this archive">Edit</a></li>
+<li id="ca-addsection"><a class="disabled-chrome" href="#" title="Not available in this archive">+</a></li>
+<li id="ca-history"><a class="disabled-chrome" href="#" title="Not available in this archive">History</a></li>
+</ul>
+</div>
+<div class="portlet" id="p-personal">
+<h5>Personal tools</h5>
+<div class="pBody">
+<ul>
+<li id="pt-login"><a class="disabled-chrome" href="#" title="Not available in this archive">Log in / create account</a></li>
+</ul>
+</div>
+</div>
+<div class="portlet" id="p-logo">
+<a href="/" style=""></a>
+</div>
+
+<div class="portlet" id="p-navigation">
+<h5>Navigation</h5>
+<div class="pBody">
+<ul>
+<li id="n-mainpage"><a href="/">Main Page</a></li>
+<li id="n-currentevents"><a href="/DCppWiki_Current_events">Current events</a></li>
+<li id="n-recentchanges"><a class="disabled-chrome" href="#" title="Page not archived">Recent changes</a></li>
+<li id="n-randompage"><a class="disabled-chrome" href="#" title="Page not archived">Random page</a></li>
+<li id="n-help"><a href="/Help_Contents">Help</a></li>
+<li id="n-allpages"><a href="/Special_Allpages">All pages</a></li></ul>
+</div>
+</div>
+<div class="portlet" id="p-search">
+<h5><label for="searchInput">Search</label></h5>
+<div class="pBody" id="searchBody">
+<form action="/search" id="searchform" method="get"><div>
+<input accesskey="f" id="searchInput" name="search" type="text" value=""/>
+<input class="searchButton" id="searchGoButton" name="go" type="submit" value="Go"/> 
+				<input class="searchButton" name="fulltext" type="submit" value="Search"/>
+</div></form>
+</div>
+</div>
+<div class="portlet" id="p-tb">
+<h5>Toolbox</h5>
+<div class="pBody">
+<ul>
+<li id="t-whatlinkshere"><a class="disabled-chrome" href="#" title="Page not archived">What links here</a></li>
+<li id="t-recentchangeslinked"><a class="disabled-chrome" href="#" title="Page not archived">Related changes</a></li>
+<li id="t-upload"><a class="disabled-chrome" href="#" title="Page not archived">Upload file</a></li>
+<li id="t-specialpages"><a class="disabled-chrome" href="#" title="Page not archived">Special pages</a></li>
+<li id="t-print"><a class="disabled-chrome" href="#" title="Not available in this archive">Printable version</a></li> <li id="t-permalink"><a class="disabled-chrome" href="#" title="Not available in this archive">Permanent link</a></li> </ul>
+</div>
+</div>
+</div><!-- end of the left (by default at least) column -->
+<div class="visualClear"></div>
+<div id="footer"><div class="archive-note">This is a static archive of the <b>DCppWiki</b> (dcpp.net/wiki), the DC++ project wiki and NMDC protocol reference. It was reconstructed from <a href="https://web.archive.org/">Internet Archive</a> snapshots of 2005 to 2007, each page taken from its last good capture. Links to pages the archive never captured are shown <span style="color:#ba0000">red</span> and cannot be opened. The MonoBook skin CSS is the stock MediaWiki 1.6 file, since dcpp.net’s own copy was not archived.</div>
+<div id="f-poweredbyico"><a href="http://www.mediawiki.org/"><img alt="MediaWiki" src="/skin/common/images/poweredby_mediawiki_88x31.png"/></a></div>
+<ul id="f-list">
+<li id="lastmod"> This page was last modified 13:34, 11 February 2006.</li>
+<li id="viewcount">This page has been accessed 1,092 times.</li>
+<li id="privacy"><a href="/DCppWiki_Privacy_policy">Privacy policy</a></li>
+<li id="about"><a href="/DCppWiki_About">About DCppWiki</a></li>
+<li id="disclaimer"><a href="/DCppWiki_General_disclaimer">Disclaimers</a></li>
+</ul>
+</div>
+
+</div>
+<!-- Served by lilo in 0.06 secs. -->
+</body></html>

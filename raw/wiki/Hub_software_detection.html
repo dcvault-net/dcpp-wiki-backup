@@ -1,0 +1,271 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en" dir="ltr">
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta name="keywords" content="Hub software detection,$Lock,$MyINFO,Hub" />
+<link rel="shortcut icon" href="/favicon.ico" />
+		<title>Hub software detection - DCppWiki</title>
+		<style type="text/css" media="screen,projection">/*<![CDATA[*/ @import "/wiki/skins/monobook/main.css?7"; /*]]>*/</style>
+		<link rel="stylesheet" type="text/css" media="print" href="/wiki/skins/common/commonPrint.css" />
+		<!--[if lt IE 5.5000]><style type="text/css">@import "/wiki/skins/monobook/IE50Fixes.css";</style><![endif]-->
+		<!--[if IE 5.5000]><style type="text/css">@import "/wiki/skins/monobook/IE55Fixes.css";</style><![endif]-->
+		<!--[if IE 6]><style type="text/css">@import "/wiki/skins/monobook/IE60Fixes.css";</style><![endif]-->
+		<!--[if IE 7]><style type="text/css">@import "/wiki/skins/monobook/IE70Fixes.css?1";</style><![endif]-->
+		<!--[if lt IE 7]><script type="text/javascript" src="/wiki/skins/common/IEFixes.js"></script>
+		<meta http-equiv="imagetoolbar" content="no" /><![endif]-->
+		<script type="text/javascript">var skin = 'monobook';var stylepath = '/wiki/skins';</script>
+		<script type="text/javascript" src="/wiki/skins/common/wikibits.js"><!-- wikibits js --></script>
+		<script type="text/javascript" src="/wiki/index.php?title=-&amp;action=raw&amp;gen=js"><!-- site js --></script>
+		<style type="text/css">/*<![CDATA[*/
+@import "/wiki/index.php?title=MediaWiki:Common.css&action=raw&ctype=text/css&smaxage=18000";
+@import "/wiki/index.php?title=MediaWiki:Monobook.css&action=raw&ctype=text/css&smaxage=18000";
+@import "/wiki/index.php?title=-&action=raw&gen=css&maxage=18000";
+/*]]>*/</style>
+		<!-- Head Scripts -->
+			</head>
+<body  class="ns-0 ltr">
+	<div id="globalWrapper">
+		<div id="column-content">
+	<div id="content">
+		<a name="top" id="top"></a>
+				<h1 class="firstHeading">Hub software detection</h1>
+		<div id="bodyContent">
+			<h3 id="siteSub">From DCppWiki</h3>
+			<div id="contentSub"></div>
+									<div id="jump-to-nav">Jump to: <a href="#column-one">navigation</a>, <a href="#searchInput">search</a></div>			<!-- start content -->
+			<p>Hublist.org uses a <a href="/wiki/index.php/Hub" title="Hub">hub</a>'s <a href="/wiki/index.php/%24Lock" title="$Lock">$Lock</a> string to detect the hub type and the features supported (such as not sending <a href="/wiki/index.php/%24MyINFO" title="$MyINFO">$MyINFO</a>). Correct detection helps to gather statistics from the hubs and helps to use minimum bandwidth from the hub.
+</p><p>Here is the detection method (VB version):
+</p>
+<pre>
+Function DetectLock(sLock As String) As eType
+  '(C) Gadget
+  DetectLock = typUnknownHub
+  If EReg(&quot;^\$Lock [0-9A-Za-z\%\&amp;\'\(\)\*\+\,\-\.\/\:\;\&lt;\=\&gt;\?\@\[\\\]\^\_\`]{40,120} Pk=[0-9A-Za-z\%\&amp;\'\(\)\*\+\,\-\.\/\:\;\&lt;\=\&gt;\?\@\[\\\]\^\_\`]{16}$&quot;, sLock) Then DetectLock = typNMDCHub
+  If EReg(&quot;^\$Lock [0-9A-Za-z\:\;\&lt;\=\&gt;\?\@\[\\\]\^\_\`]{45} Pk=PTOKAX[0-9A-Za-z\:\;\&lt;\=\&gt;\?\@\[\\\]\^\_\`]{16}$&quot;, sLock) Then
+    DetectLock = typPtokaX 'Ptaczek's version
+  ElseIf EReg(&quot;^\$Lock [0-9A-Za-z\:\;\&lt;\=\&gt;\?\@\[\\\]\^\_\`]{45} Pk=PTOKAX$&quot;, sLock) Then
+    DetectLock = typPtokaX 'PtokaX DC Hub 0.3.3.0 PPK devel build
+  ElseIf EReg(&quot;^\$Lock EXTENDEDPROTOCOL[0-9A-Za-z\:\;\&lt;\=\&gt;\?\@\[\\\]\^\_\`]{29} Pk=PtokaX$&quot;, sLock) Then
+    DetectLock = typPtokaX 'Version 0.3.3.0 build 16.07 or above
+  ElseIf EReg(&quot;^\$Lock EXTENDEDPROTOCOL[0-9A-Za-z\:\;\&lt;\=\&gt;\?\@\[\\\]\^\_\`]{30} Pk=PtokaX$&quot;, sLock) Then
+    DetectLock = typPtokaX 'Version 0.3.3.1 or above
+  ElseIf EReg(&quot;^\$Lock .{30,80} Pk=SBDCHUB$&quot;, sLock) Then
+    DetectLock = typSBHub
+  ElseIf sLock = &quot;$Lock 987654321 Pk=Xh&quot; Or sLock = &quot;$Lock 987654321 Pk=xx&quot; Then
+    DetectLock = typxHub
+  ElseIf sLock = &quot;$Lock EXTENDEDPROTOCOL987654321 Pk=Xh&quot; Then
+    DetectLock = typxHub
+  ElseIf EReg(&quot;^\$Lock [0-9A-Za-z\*\&lt;\&gt;\%\-\'\:\;\(\)\+]{54} Pk=[0-9A-Za-z\*\&lt;\&gt;\%\-\'\:\;\(\)\+]{16}$&quot;, sLock) Then
+    DetectLock = typShasta
+  ElseIf EReg(&quot;^\$Lock [0-9A-Za-y\%\&amp;\'\(\)\*\+\,\-\.\/\:\;\&lt;\=\&gt;\?\@\[\\\]\^\_\`]{30,80} Pk=[0-9A-Za-y]{10}$&quot;, sLock) Then
+    DetectLock = typNetcomandos
+  ElseIf EReg(&quot;^\$Lock [0-9A-Za-y\%\&amp;\'\(\)\*\+\,\-\.\/\:\;\&lt;\=\&gt;\?\@\[\\\]\^\_\`]{28} Pk=$&quot;, sLock) Then
+    DetectLock = typNetcomandos 'Looks like it, claims to be NMDCH, lock length static and pk missing
+  ElseIf sLock = &quot;$Lock EXTENDEDPROTOCOL Pk=NETC&quot; Then
+    DetectLock = typNetcomandos 'Newer variation
+  ElseIf EReg(&quot;^\$Lock [0-9A-Za-y\%\&amp;\'\(\)\*\+\,\-\.\/\:\;\&lt;\=\&gt;\?\@\[\\\]\^\_\`]{30,60} Pk=\[YABBA-[0-9\.]{5,8}\][0-9A-Za-y\%\&amp;\'\(\)\*\+\,\-\.\/\:\;\&lt;\=\&gt;\?\@\[\\\]\^\_\`]{2}$&quot;, sLock) Then
+    DetectLock = typYABBA 'Version 1
+  ElseIf EReg(&quot;^\$Lock .{50,100} Pk=YABBA-2.x-(win32|linux)$&quot;, sLock) Then
+    DetectLock = typYABBA 'Version 2
+  ElseIf sLock = &quot;$Lock o=;CxWkTu=59fJ,kPvRe1ysMaL7UxS&lt;agr3@340;,KQfoMZ8FJH-D&amp;I&amp;tY(7Lop0aKQA%(K[zZ?PBz;nPi. Pk='mL@lNXypQ;uE,X)&quot; Then
+    DetectLock = typRyalth
+  ElseIf EReg(&quot;^\$Lock [a-z]{2,200} Pk=[a-z]{2,200}$&quot;, sLock) Then
+    DetectLock = typNMDCHub2
+  ElseIf EReg(&quot;^\$Lock EXTENDEDPROTOCOLDEFDEFDEFDEFDEFDEFDEF Pk=SDCH[0-9\.\,]{1,9}DEFDEF$&quot;, sLock) Then
+    DetectLock = typSDCH
+  ElseIf EReg(&quot;^\$Lock EXTENDEDPROTOCOLDEFDEFDEFDEFDEFDEFDEF Pk=DDCH[0-9\.\,]{1,9}DEFDEF$&quot;, sLock) Then
+    DetectLock = typDDCH 'DDCH by TheNOP 0.3.37
+  ElseIf EReg(&quot;^\$Lock EXTENDEDPROTOCOLDEFDEFDEFDEFDEFDEFDEF Pk=DDCH[0-9\.\,]{1,9} SVN [0-9]{2,4}DEFDEF$&quot;, sLock) Then
+    DetectLock = typDDCH 'DDCH by TheNOP 0.3.38
+  ElseIf EReg(&quot;^\$Lock EXTENDEDPROTOCOLDEFDEFDEFDEFDEFDEFDEF Pk=DDCH[0-9\.\,]{1,9}SVN[0-9]{2,4}DEFDEF$&quot;, sLock) Then
+    DetectLock = typDDCH 'DDCH by TheNOP &gt;=0.3.39
+  ElseIf EReg(&quot;^\$Lock NONEXTENDEDPROTOCOLABCABC Pk=DCHUBPLUSPLUS[0-9\.]{1,6}ABCABC$&quot;, sLock) Then
+    DetectLock = typDCHpp 'pre-0.290
+  ElseIf EReg(&quot;^\$Lock EXTENDEDPROTOCOLABCABC Pk=DCHUBPLUSPLUS[0-9a-z\.]{1,7}ABCABC$&quot;, sLock) Then
+    DetectLock = typDCHpp
+  ElseIf sLock = &quot;$Lock Sending_key_isn't_neccessary,_key_won't_be_checked. Pk=Same_goes_here.&quot; Then
+    DetectLock = typOpenDCHub
+  ElseIf sLock = &quot;$Lock EXTENDEDPROTOCOLABCABCABCABCABCABCABC Pk=OPENDCVBHUBABCABC&quot; Then
+    DetectLock = typOpenDCVBHub
+  ElseIf sLock = &quot;$Lock EXTENDEDPROTOCOLABCABCABCABC Pk=OPENCSHARPHUB&quot; Then
+    DetectLock = typOpenCSharpHub
+  ElseIf sLock = &quot;$Lock NONEXTENDEDPROTOCOLABCABCABCABC Pk=OPENCSHARPHUB&quot; Then
+    DetectLock = typOpenCSharpHub 'Older version
+  ElseIf EReg(&quot;^\$Lock [0-9A-Za-z\#\%\&amp;\'\(\)\*\+\,\-\.\/\:\;\&lt;\=\&gt;\?\@\[\\\]\^\_\`\}\~\Ã \Ã§]{48,80} Pk=[0-9A-Za-z\#\%\&amp;\'\(\)\*\+\,\-\.\/\:\;\&lt;\=\&gt;\?\@\[\\\]\^\_\`\}\~\Ã \Ã§]{15}$&quot;, sLock) Then
+    DetectLock = typOpenCSharpHub 'Very old version
+  ElseIf EReg(&quot;^\$Lock EXTENDEDPROTOCOL_verlihub (Pk|pK)=version[a-zA-Z0-9\_\.\+\- ]{1,60}$&quot;, sLock) Then
+    DetectLock = typVerlihub
+  ElseIf EReg(&quot;^\$Lock EXTENDEDPROTOCOL_(winverlihub|winverliHub|WinVerliHub) (Pk|pK)=version[a-zA-Z0-9\_\.\+\- ]{1,60}$&quot;, sLock) Then
+    DetectLock = typWinVerlihub
+  ElseIf EReg(&quot;^\$Lock ANGELHUBSERVEREXTENDEDPROTOCOL pk=ANGELHUBV[0-9\.]{1,6}$&quot;, sLock) Then
+    DetectLock = typAngelHub
+  ElseIf sLock = &quot;$Lock EXTENDEDPROTOCOL:SPEEDSHAKE_This_hub_was_written_by_Yoshi_ Pk=None&quot; Then
+    DetectLock = typYHub 'pre-0.385
+  ElseIf EReg(&quot;^\$Lock YHUB::This_hub_was_written_by_Yoshi::.{13,20} Pk=[A-Za-z0-9\.\[\] ]{3,26}$&quot;, sLock) Then
+    DetectLock = typYHub 'pre-Beta 0.387 [t9]
+  ElseIf EReg(&quot;^\$Lock EXTENDEDPROTOCOL::This_hub_was_written_by_Yoshi::.{13,20} Pk=YHub$&quot;, sLock) Then
+    DetectLock = typYHub
+  ElseIf EReg(&quot;^\$Lock EXTENDEDPROTOCOL::This_hub_was_written_by_Yoshi::.{10,15} Pk=YnHub$&quot;, sLock) Then
+    DetectLock = typYNHub
+  ElseIf sLock = &quot;$Lock EXTENDEDPROTOCOLashwaswrittenbynevandyoshiandfusbar2DfsTPlnd Pk=c2DaLnrJQ2dsE('P&quot; Then
+    DetectLock = typAsh
+  ElseIf sLock = &quot;$Lock LINUXHUB Pk=EXTENDED&quot; Then
+    DetectLock = typImpHub
+  ElseIf sLock = &quot;$Lock EXTENDEDPROTOCOL Pk=ImpHub&quot; Then
+    DetectLock = typImpHub 'clone5.myftp.org
+  ElseIf EReg(&quot;^\$Lock [0-9A-Za-z]{16} Pk=ImpHub$&quot;, sLock) Then
+    DetectLock = typImpHub 'newer version
+  ElseIf EReg(&quot;^\$Lock REDIRECTHUB-V[0-9\.]{1,5}-ABCABCABCABCABCABC Pk=aDe2003$&quot;, sLock) Then
+    DetectLock = typRedirectHub 'Ade's version
+  ElseIf sLock = &quot;$Lock DC++HubRedirecterBySniper Pk=HubRedirecter&quot; Then
+    DetectLock = typRedirectHub 'Sniper's version
+  ElseIf sLock = &quot;$Lock XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX Pk=DIRECTCONNECTSECURHUB&quot; Then
+    DetectLock = typDCSH 'pre v1.2
+  ElseIf EReg(&quot;^\$Lock XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX Pk=DCSH:[0-9\.]{1,5}$&quot;, sLock) Then
+    DetectLock = typDCSH
+  ElseIf EReg(&quot;^\$Lock EXTENDEDPROTOCOLABCABCABCABCABCABC Pk=DCSH:[0-9\.]{1,5}$&quot;, sLock) Then
+    DetectLock = typDCSH
+  ElseIf EReg(&quot;^\$Lock [0-9A-Za-y\%\&amp;\'\(\)\*\+\,\-\.\/\:\;\&lt;\=\&gt;\?\@\[\\\]\^\_\`]{30,100} Pk=Net4God$&quot;, sLock) Then
+    DetectLock = typZPocHub 'Net2God/OpenDCD variation
+  ElseIf EReg(&quot;^\$Lock [0-9A-Za-y\%\&amp;\'\(\)\*\+\,\-\.\/\:\;\&lt;\=\&gt;\?\@\[\\\]\^\_\`]{30,100} Pk=AllianceHubServer$&quot;, sLock) Then
+    DetectLock = typZPocHub 'AllianceHubServer/OpenDCD variation
+  ElseIf sLock = &quot;$Lock EXTENDEDPROTOCOLABCABCABCABCABCABCABC Pk=ZDCROOMSERVERAABC&quot; Then
+    DetectLock = typZPocHub 'ZDC Room Server (ZPOC w/dc protocol)
+  ElseIf sLock = &quot;$Lock EXTENDEDPROTOCOLABCABCABCABCABCABCABC Pk=ZPOCCHRISITANCABC&quot; Then
+    DetectLock = typZPocHub 'ZDC Room Server (ZPOC w/dc protocol)
+  ElseIf sLock = &quot;$Lock X(f355e24-3Q6hgfsBd3#3rd2 Pk=PTOKAX%3FTc/&quot; Then
+    DetectLock = typVerlihub 'arena.tropico.se, claims to be ptokax but static and too short lock
+  ElseIf sLock = &quot;$Lock ABCDEFGHIJKLMNOPQABCDEFGHIJKLMNOPQ Pk=THISISATEST&quot; Then
+    DetectLock = typUndetected 'dc411.jmimix.no-ip.org &quot;PtokaX DC Hub 0.3.2.2 PF'2003 edition&quot;
+  ElseIf sLock = &quot;$Lock NoLockImplementedYet Pk=1234&quot; Then
+    DetectLock = typUndetected 'borf.mine.nu
+  ElseIf EReg(&quot;^\$Lock EXTENDEDPROTOCOLDEFDEFDEFDEFDEFDEFDEF Pk=xDC[0-9\.\,]{1,5}DEFDEF$&quot;, sLock) Then
+    DetectLock = typxDC 'xDC
+  ElseIf EReg(&quot;^\$Lock EXTENDEDPROTOCOLDEFDEFDEFDEFDEFDEFDEF Pk=ISDCH[0-9\.\,]{1,5}DEFDEF$&quot;, sLock) Then
+    DetectLock = typISDCH
+  ElseIf sLock = &quot;$Lock EXTENDEDPROTOCOL::LatHack_DC_Hub Pk=LatHack_DC_Hub&quot; Then
+    DetectLock = typLatHack
+  ElseIf EReg(&quot;^\$Lock EXTENDEDPROTOCOL_nimaci Pk=version[0-9\.\,]{1,7}$&quot;, sLock) Then
+    DetectLock = typNimaci
+  ElseIf EReg(&quot;^\$Lock DCHPRO Pk=[0-9a-zA-Z\.\,]{5,8}$&quot;, sLock) Then
+    DetectLock = typDCHPro
+  ElseIf EReg(&quot;^\$Lock [A-Z] Pk=[0-9A-Za-z\%\&amp;\'\(\)\*\+\,\-\.\/\:\;\&lt;\=\&gt;\?\@\[\\\]\^\_\`]{15,16}$&quot;, sLock) Then
+    DetectLock = typSDHub 'SdHub++ 0.10, Agent 0017's hub software (with invalid lock)
+  ElseIf sLock = &quot;$Lock EXTENDEDPROTOCOLABCABCABCABCABCABCABC Pk=PTOKAX_0.1.6&quot; Then
+    DetectLock = typUndetected 'petson.mine.nu, maybe leaked DCH++ or opendcvbhub?
+  ElseIf sLock = &quot;$Lock Sparrow DC HUB:11241124740527&quot; Then
+    DetectLock = typSparrow 'sparrow.no-ip.biz, only seen once
+  ElseIf EReg(&quot;^\$Lock [0-9A-Za-y\%\&amp;\'\(\)\*\+\,\-\.\/\:\;\&lt;\=\&gt;\?\@\[\\\]\^\_\`]{50,100} $&quot;, sLock) Then
+    DetectLock = typUndetected 'dc.buh.cz (claiming to be nmdch 1.0.25, lock missing, looks like opendcd variation)
+  ElseIf sLock = &quot;$Lock EXTENDEDPROTOCOLABCABCABCABCABCABCABC Pk=TMMDCHUBABCABC&quot; Then
+    DetectLock = typTMMDCHub
+  ElseIf sLock = &quot;$Lock BUILDBYCHRISTIANTREPANIER@GSPRODUC.WEBHOP.ORG Pk=GSDCHUBSERVERABABABABA&quot; Then
+    DetectLock = typGSDCHub
+  ElseIf sLock = &quot;$Lock EXTENDEDPROTOCOLBLACKDCHUBBLACKDCHUBBLACKDCHUB Pk=BLACKDCHUB_WIN32&quot; Then
+    DetectLock = typBlackDCHub
+  ElseIf sLock = &quot;$Lock EXTENDEDPROTOCOLBLACKDCHUBBLACKDCHUBBLACKDCHUB Pk=BLACKDCHUB_LINUX&quot; Then
+    DetectLock = typBlackDCHub
+  ElseIf EReg(&quot;^\$Lock EXTENDEDPROTOCOL[0-9A-Za-z\.\,\-\_]{1,40} Pk=DC_Galaxy$&quot;, sLock) Then
+    DetectLock = typDCGalaxy 'b_w_johan-Kkipars-K-Pone-Shadow
+  ElseIf EReg(&quot;^\$Lock EXTENDEDPROTOCOL_HeXhub_RO_[a-zA-Z0-9]{10,16} Pk=versiunea[a-zA-Z0-9\.]{1,8}$&quot;, sLock) Then
+    DetectLock = typHexHub 'Lord_Zero's hubsoft
+  ElseIf EReg(&quot;^\$Lock EXTENDEDPROTOCOLAquila\[\[.{4}\]\] Pk=Aquila$&quot;, sLock) Then
+    DetectLock = typAquilaHub 'Aquila by Jove
+  ElseIf EReg(&quot;^\$Lock EXTENDEDPROTOCOL::TkHub_was_written_by_Cat::[0-9\.]{3,60} Pk=tkhub$&quot;, sLock) Then
+    DetectLock = typTkHub 'TkHub by Cat
+  ElseIf EReg(&quot;^\$Lock EXTENDEDPROTOCOL::AdmiHUB_[0-9\.\,]{1,8} Pk=Irrevelant$&quot;, sLock) Then
+    DetectLock = typAdmiHub
+  ElseIf EReg(&quot;^\$Lock [0-9A-Za-z\.\,\-\_]{3,32} Pk=xhub$&quot;, sLock) Then
+    DetectLock = typxHub2
+  ElseIf EReg(&quot;^\$Lock [0-9A-Za-y\%\&amp;\'\(\)\*\+\,\-\.\/\:\;\&lt;\=\&gt;\?\@\[\\\]\^\_\`]{30,100} Pk=OpenDCd$&quot;, sLock) Then
+    DetectLock = typOpenDCD
+  ElseIf EReg(&quot;^\$Lock [0-9A-Za-y\%\&amp;\'\(\)\*\+\,\-\.\/\:\;\&lt;\=\&gt;\?\@\[\\\]\^\_\`]{30,100} Pk=opendcd$&quot;, sLock) Then
+    DetectLock = typOpenDCD
+  ElseIf EReg(&quot;^\$Lock [0-9A-Za-y\%\&amp;\'\(\)\*\+\,\-\.\/\:\;\&lt;\=\&gt;\?\@\[\\\]\^\_\`]{50,100} Pk=[0-9A-Za-y\%\&amp;\'\(\)\*\+\,\-\.\/\:\;\&lt;\=\&gt;\?\@\[\\\]\^\_\`]{5}$&quot;, sLock) Then
+    DetectLock = typDCDaemon
+  ElseIf EReg(&quot;^\$Lock EXTENDEDPROTOCOL_Hubsoft_made_by_TnT[ [0-255\.] ] Pk=NitroHub&quot;, sLock) Then
+    DetectLock = typNitroHub
+  End If
+End Function
+</pre>
+<p>New or changed hub versions/lock strings can be sent with description to gadget@hublist.org
+</p>
+<!-- Saved in parser cache with key dcpp_mediawiki:pcache:idhash:996-0!1!0!0!!en!2 and timestamp 20070203220913 -->
+<div class="printfooter">
+Retrieved from "<a href="http://www.dcpp.net/wiki/index.php/Hub_software_detection">http://www.dcpp.net/wiki/index.php/Hub_software_detection</a>"</div>
+						<!-- end content -->
+			<div class="visualClear"></div>
+		</div>
+	</div>
+		</div>
+		<div id="column-one">
+	<div id="p-cactions" class="portlet">
+		<h5>Views</h5>
+		<ul>
+				 <li id="ca-nstab-main" class="selected"><a href="/wiki/index.php/Hub_software_detection">Article</a></li>
+				 <li id="ca-talk"><a href="/wiki/index.php/Talk:Hub_software_detection">Discussion</a></li>
+				 <li id="ca-edit"><a href="/wiki/index.php?title=Hub_software_detection&amp;action=edit">Edit</a></li>
+				 <li id="ca-history"><a href="/wiki/index.php?title=Hub_software_detection&amp;action=history">History</a></li>
+		</ul>
+	</div>
+	<div class="portlet" id="p-personal">
+		<h5>Personal tools</h5>
+		<div class="pBody">
+			<ul>
+				<li id="pt-login"><a href="/wiki/index.php?title=Special:Userlogin&amp;returnto=Hub_software_detection">Log in / create account</a></li>
+			</ul>
+		</div>
+	</div>
+	<div class="portlet" id="p-logo">
+		<a style="background-image: url(/wiki/logo-135.png);" href="/wiki/index.php/Main_Page" title="Main Page"></a>
+	</div>
+	<script type="text/javascript"> if (window.isMSIE55) fixalpha(); </script>
+		<div class='portlet' id='p-navigation'>
+		<h5>Navigation</h5>
+		<div class='pBody'>
+			<ul>
+				<li id="n-mainpage"><a href="/wiki/index.php/Main_Page">Main Page</a></li>
+				<li id="n-currentevents"><a href="/wiki/index.php/DCppWiki:Current_events">Current events</a></li>
+				<li id="n-recentchanges"><a href="/wiki/index.php/Special:Recentchanges">Recent changes</a></li>
+				<li id="n-randompage"><a href="/wiki/index.php/Special:Random">Random page</a></li>
+				<li id="n-help"><a href="/wiki/index.php/Help:Contents">Help</a></li>
+			</ul>
+		</div>
+	</div>
+		<div id="p-search" class="portlet">
+		<h5><label for="searchInput">Search</label></h5>
+		<div id="searchBody" class="pBody">
+			<form action="/wiki/index.php/Special:Search" id="searchform"><div>
+				<input id="searchInput" name="search" type="text" accesskey="f" value="" />
+				<input type='submit' name="go" class="searchButton" id="searchGoButton"	value="Go" />&nbsp;
+				<input type='submit' name="fulltext" class="searchButton" value="Search" />
+			</div></form>
+		</div>
+	</div>
+	<div class="portlet" id="p-tb">
+		<h5>Toolbox</h5>
+		<div class="pBody">
+			<ul>
+				<li id="t-whatlinkshere"><a href="/wiki/index.php/Special:Whatlinkshere/Hub_software_detection">What links here</a></li>
+				<li id="t-recentchangeslinked"><a href="/wiki/index.php/Special:Recentchangeslinked/Hub_software_detection">Related changes</a></li>
+<li id="t-upload"><a href="/wiki/index.php/Special:Upload">Upload file</a></li>
+<li id="t-specialpages"><a href="/wiki/index.php/Special:Specialpages">Special pages</a></li>
+				<li id="t-print"><a href="/wiki/index.php?title=Hub_software_detection&amp;printable=yes">Printable version</a></li>				<li id="t-permalink"><a href="/wiki/index.php?title=Hub_software_detection&amp;oldid=4948">Permanent link</a></li>			</ul>
+		</div>
+	</div>
+		</div><!-- end of the left (by default at least) column -->
+			<div class="visualClear"></div>
+			<div id="footer">
+				<div id="f-poweredbyico"><a href="http://www.mediawiki.org/"><img src="/wiki/skins/common/images/poweredby_mediawiki_88x31.png" alt="MediaWiki" /></a></div>
+			<ul id="f-list">
+				<li id="lastmod"> This page was last modified 08:35, 13 August 2006.</li>
+				<li id="viewcount">This page has been accessed 2,541 times.</li>
+				<li id="privacy"><a href="/wiki/index.php/DCppWiki:Privacy_policy" title="DCppWiki:Privacy policy">Privacy policy</a></li>
+				<li id="about"><a href="/wiki/index.php/DCppWiki:About" title="DCppWiki:About">About DCppWiki</a></li>
+				<li id="disclaimer"><a href="/wiki/index.php/DCppWiki:General_disclaimer" title="DCppWiki:General disclaimer">Disclaimers</a></li>
+			</ul>
+		</div>
+	<script type="text/javascript"> if (window.runOnloadHook) runOnloadHook();</script>
+</div>
+<!-- Served by lilo in 0.06 secs. -->
+</body></html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en" dir="ltr">
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta name="keywords" content="Hub Performance,$ConnectToMe,$MyINFO,$NickList,$RevConnectToMe,$SR,$Search,$To,$Up,$UpToo,$UserIP" />
+<link rel="shortcut icon" href="/favicon.ico" />
+		<title>Hub Performance - DCppWiki</title>
+		<style type="text/css" media="screen,projection">/*<![CDATA[*/ @import "/wiki/skins/monobook/main.css?7"; /*]]>*/</style>
+		<link rel="stylesheet" type="text/css" media="print" href="/wiki/skins/common/commonPrint.css" />
+		<!--[if lt IE 5.5000]><style type="text/css">@import "/wiki/skins/monobook/IE50Fixes.css";</style><![endif]-->
+		<!--[if IE 5.5000]><style type="text/css">@import "/wiki/skins/monobook/IE55Fixes.css";</style><![endif]-->
+		<!--[if IE 6]><style type="text/css">@import "/wiki/skins/monobook/IE60Fixes.css";</style><![endif]-->
+		<!--[if IE 7]><style type="text/css">@import "/wiki/skins/monobook/IE70Fixes.css?1";</style><![endif]-->
+		<!--[if lt IE 7]><script type="text/javascript" src="/wiki/skins/common/IEFixes.js"></script>
+		<meta http-equiv="imagetoolbar" content="no" /><![endif]-->
+		<script type="text/javascript">var skin = 'monobook';var stylepath = '/wiki/skins';</script>
+		<script type="text/javascript" src="/wiki/skins/common/wikibits.js"><!-- wikibits js --></script>
+		<script type="text/javascript" src="/wiki/index.php?title=-&amp;action=raw&amp;gen=js"><!-- site js --></script>
+		<style type="text/css">/*<![CDATA[*/
+@import "/wiki/index.php?title=MediaWiki:Common.css&action=raw&ctype=text/css&smaxage=18000";
+@import "/wiki/index.php?title=MediaWiki:Monobook.css&action=raw&ctype=text/css&smaxage=18000";
+@import "/wiki/index.php?title=-&action=raw&gen=css&maxage=18000";
+/*]]>*/</style>
+		<!-- Head Scripts -->
+			</head>
+<body  class="ns-0 ltr">
+	<div id="globalWrapper">
+		<div id="column-content">
+	<div id="content">
+		<a name="top" id="top"></a>
+				<h1 class="firstHeading">Hub Performance</h1>
+		<div id="bodyContent">
+			<h3 id="siteSub">From DCppWiki</h3>
+			<div id="contentSub"></div>
+									<div id="jump-to-nav">Jump to: <a href="#column-one">navigation</a>, <a href="#searchInput">search</a></div>			<!-- start content -->
+			<p>This article is meant to discuss the following:
+</p>
+<ol><li>How to write a hub that performs well.
+</li><li>How well existing hubs perform.
+</li></ol>
+<table id="toc" class="toc" summary="Contents"><tr><td><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class='toclevel-1'><a href="#Threaded_vs._Non-threaded"><span class="tocnumber">1</span> <span class="toctext">Threaded vs. Non-threaded</span></a>
+<ul>
+<li class='toclevel-2'><a href="#Threaded_performance"><span class="tocnumber">1.1</span> <span class="toctext">Threaded performance</span></a></li>
+<li class='toclevel-2'><a href="#Non-threaded_performance"><span class="tocnumber">1.2</span> <span class="toctext">Non-threaded performance</span></a>
+<ul>
+<li class='toclevel-3'><a href="#Importance_of_readiness-notification_mechanism.3F"><span class="tocnumber">1.2.1</span> <span class="toctext">Importance of readiness-notification mechanism?</span></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class='toclevel-1'><a href="#Buffer_management"><span class="tocnumber">2</span> <span class="toctext">Buffer management</span></a>
+<ul>
+<li class='toclevel-2'><a href="#Pooled_buffers.3F"><span class="tocnumber">2.1</span> <span class="toctext">Pooled buffers?</span></a></li>
+</ul>
+</li>
+<li class='toclevel-1'><a href="#Send_strategy"><span class="tocnumber">3</span> <span class="toctext">Send strategy</span></a></li>
+<li class='toclevel-1'><a href="#Profiling"><span class="tocnumber">4</span> <span class="toctext">Profiling</span></a></li>
+<li class='toclevel-1'><a href="#Bandwidth_Estimation"><span class="tocnumber">5</span> <span class="toctext">Bandwidth Estimation</span></a></li>
+</ul>
+</td></tr></table><script type="text/javascript"> if (window.showTocToggle) { var tocShowText = "show"; var tocHideText = "hide"; showTocToggle(); } </script>
+<div class="editsection" style="float:right;margin-left:5px;">[<a href="/wiki/index.php?title=Hub_Performance&amp;action=edit&amp;section=1" title="Edit section: Threaded vs. Non-threaded">edit</a>]</div><a name="Threaded_vs._Non-threaded"></a><h2>Threaded vs. Non-threaded</h2>
+<div class="editsection" style="float:right;margin-left:5px;">[<a href="/wiki/index.php?title=Hub_Performance&amp;action=edit&amp;section=2" title="Edit section: Threaded performance">edit</a>]</div><a name="Threaded_performance"></a><h3>Threaded performance</h3>
+<div class="editsection" style="float:right;margin-left:5px;">[<a href="/wiki/index.php?title=Hub_Performance&amp;action=edit&amp;section=3" title="Edit section: Non-threaded performance">edit</a>]</div><a name="Non-threaded_performance"></a><h3>Non-threaded performance</h3>
+<div class="editsection" style="float:right;margin-left:5px;">[<a href="/wiki/index.php?title=Hub_Performance&amp;action=edit&amp;section=4" title="Edit section: Importance of readiness-notification mechanism?">edit</a>]</div><a name="Importance_of_readiness-notification_mechanism.3F"></a><h4>Importance of readiness-notification mechanism?</h4>
+<p>Poll vs. Select vs. /dev/poll vs. /dev/epoll vs. kqueue vs RT signals etc. Experiences?
+</p>
+<div class="editsection" style="float:right;margin-left:5px;">[<a href="/wiki/index.php?title=Hub_Performance&amp;action=edit&amp;section=5" title="Edit section: Buffer management">edit</a>]</div><a name="Buffer_management"></a><h2>Buffer management</h2>
+<div class="editsection" style="float:right;margin-left:5px;">[<a href="/wiki/index.php?title=Hub_Performance&amp;action=edit&amp;section=6" title="Edit section: Pooled buffers?">edit</a>]</div><a name="Pooled_buffers.3F"></a><h3>Pooled buffers?</h3>
+<p>Does anyone have any performance points comparing between pooled buffers and static buffers?
+</p><p>Do not abuse malloc()/free(). This could make your system process choke. The best way is to cache mostly used commands such as
+</p><p>hub &lt;-&gt; hub
+<a href="/wiki/index.php/%24Up" title="$Up">$Up</a>
+<a href="/wiki/index.php/%24UpToo" title="$UpToo">$UpToo</a>
+</p><p>client &lt;-&gt; hub
+<a href="/wiki/index.php/%24MyINFO" title="$MyINFO">$MyINFO</a>
+<a href="/wiki/index.php/%24UserIP" title="$UserIP">$UserIP</a>
+</p><p><a href="/wiki/index.php/DConnect_Daemon" title="DConnect Daemon">DConnect Daemon</a> because of this speeded up and system process is not choked.
+</p><p>Note: If you use pooled buffers and reuse the most recently used buffer, this could make the kernel copy your data instead of using zero-copy. This is at least the case on FreeBSD. For a send to be zero-copy on FreeBSD, you need to:
+</p>
+<ol><li> Send <b>at least</b> one page of data, page-aligned. (Question is: does the end also have to be page-aligned/size be a multiple of the page size?)
+</li><li> Don't overwrite the data before the kernel has freed the buffer. There is no indication of when this happens. The best way to guarantee the data has been written is setting a sendbuffer size that is appropriate, and make sure you have sent out as twice as much data as the sendbuffer size before reusing a buffer.
+</li></ol>
+<p>I guess similar restrictions apply to Linux.
+</p><p>Zero-copy receive has much more complex requirements under FreeBSD, such as a MTU &gt; pagesize, making most NICs useless for that. Linux might be better.
+</p>
+<div class="editsection" style="float:right;margin-left:5px;">[<a href="/wiki/index.php?title=Hub_Performance&amp;action=edit&amp;section=7" title="Edit section: Send strategy">edit</a>]</div><a name="Send_strategy"></a><h2>Send strategy</h2>
+<p>Coalescing small sends into larger ones should be beneficial for broadcast messages where only one memcpy per message is needed to merge the buffers, then the final buffer can be reused for every socket.
+</p><p>Zero-copy should be good for high-bandwidth/slow CPU hubs. FreeBSD 5.x is supposed to have it, I've got no info on Linux or Windows yet.
+</p>
+<div class="editsection" style="float:right;margin-left:5px;">[<a href="/wiki/index.php?title=Hub_Performance&amp;action=edit&amp;section=8" title="Edit section: Profiling">edit</a>]</div><a name="Profiling"></a><h2>Profiling</h2>
+<p>Here are some statistics gathered by <a href="/wiki/index.php/User:Fusbar" title="User:Fusbar">fusbar</a>.
+</p><p><i>((from a 800-2200 user hub over 6 days))</i>
+</p>
+<table border="1" cellpadding="2">
+<tr>
+<td><b>Command</b>
+</td><td><b>Count</b>
+</td></tr>
+<tr>
+<td><a href="/wiki/index.php/Chat" title="Chat">Chat</a> </td><td> 34,870
+</td></tr>
+<tr>
+<td><a href="/wiki/index.php/%24Search" title="$Search">$Search</a> (active) </td><td>1,326,908
+</td></tr>
+<tr>
+<td><a href="/wiki/index.php/%24Search" title="$Search">$Search</a> (passive) </td><td>48,650
+</td></tr>
+<tr>
+<td><a href="/wiki/index.php/%24SR" title="$SR">$SR</a> </td><td>567,589
+</td></tr>
+<tr>
+<td><a href="/wiki/index.php/%24MyINFO" title="$MyINFO">$MyINFO</a> </td><td>95,105
+</td></tr>
+<tr>
+<td><a href="/wiki/index.php/%24NickList" title="$NickList">$NickList</a> </td><td>93,429
+</td></tr>
+<tr>
+<td><a href="/wiki/index.php/%24ConnectToMe" title="$ConnectToMe">$ConnectToMe</a> </td><td>6,013,652
+</td></tr>
+<tr>
+<td><a href="/wiki/index.php/%24To" title="$To">$To</a> </td><td>13,668
+</td></tr>
+<tr>
+<td><a href="/wiki/index.php/%24RevConnectToMe" title="$RevConnectToMe">$RevConnectToMe</a> </td><td>173,232
+</td></tr></table>
+<div class="editsection" style="float:right;margin-left:5px;">[<a href="/wiki/index.php?title=Hub_Performance&amp;action=edit&amp;section=9" title="Edit section: Bandwidth Estimation">edit</a>]</div><a name="Bandwidth_Estimation"></a><h2>Bandwidth Estimation</h2>
+<p>The running formula for estimating the amount of bandwidth you need given a user count:
+</p><p>(Number of users/20)^2 kilobits per second
+</p><p>This formula was originally given by Verliba, author of <a href="/wiki/index.php/Verlihub" title="Verlihub">verlihub</a>
+</p>
+<!-- Saved in parser cache with key dcpp_mediawiki:pcache:idhash:993-0!1!0!0!!en!2 and timestamp 20070203181359 -->
+<div class="printfooter">
+Retrieved from "<a href="http://www.dcpp.net/wiki/index.php/Hub_Performance">http://www.dcpp.net/wiki/index.php/Hub_Performance</a>"</div>
+						<!-- end content -->
+			<div class="visualClear"></div>
+		</div>
+	</div>
+		</div>
+		<div id="column-one">
+	<div id="p-cactions" class="portlet">
+		<h5>Views</h5>
+		<ul>
+				 <li id="ca-nstab-main" class="selected"><a href="/wiki/index.php/Hub_Performance">Article</a></li>
+				 <li id="ca-talk"><a href="/wiki/index.php/Talk:Hub_Performance">Discussion</a></li>
+				 <li id="ca-edit"><a href="/wiki/index.php?title=Hub_Performance&amp;action=edit">Edit</a></li>
+				 <li id="ca-history"><a href="/wiki/index.php?title=Hub_Performance&amp;action=history">History</a></li>
+		</ul>
+	</div>
+	<div class="portlet" id="p-personal">
+		<h5>Personal tools</h5>
+		<div class="pBody">
+			<ul>
+				<li id="pt-login"><a href="/wiki/index.php?title=Special:Userlogin&amp;returnto=Hub_Performance">Log in / create account</a></li>
+			</ul>
+		</div>
+	</div>
+	<div class="portlet" id="p-logo">
+		<a style="background-image: url(/wiki/logo-135.png);" href="/wiki/index.php/Main_Page" title="Main Page"></a>
+	</div>
+	<script type="text/javascript"> if (window.isMSIE55) fixalpha(); </script>
+		<div class='portlet' id='p-navigation'>
+		<h5>Navigation</h5>
+		<div class='pBody'>
+			<ul>
+				<li id="n-mainpage"><a href="/wiki/index.php/Main_Page">Main Page</a></li>
+				<li id="n-currentevents"><a href="/wiki/index.php/DCppWiki:Current_events">Current events</a></li>
+				<li id="n-recentchanges"><a href="/wiki/index.php/Special:Recentchanges">Recent changes</a></li>
+				<li id="n-randompage"><a href="/wiki/index.php/Special:Random">Random page</a></li>
+				<li id="n-help"><a href="/wiki/index.php/Help:Contents">Help</a></li>
+			</ul>
+		</div>
+	</div>
+		<div id="p-search" class="portlet">
+		<h5><label for="searchInput">Search</label></h5>
+		<div id="searchBody" class="pBody">
+			<form action="/wiki/index.php/Special:Search" id="searchform"><div>
+				<input id="searchInput" name="search" type="text" accesskey="f" value="" />
+				<input type='submit' name="go" class="searchButton" id="searchGoButton"	value="Go" />&nbsp;
+				<input type='submit' name="fulltext" class="searchButton" value="Search" />
+			</div></form>
+		</div>
+	</div>
+	<div class="portlet" id="p-tb">
+		<h5>Toolbox</h5>
+		<div class="pBody">
+			<ul>
+				<li id="t-whatlinkshere"><a href="/wiki/index.php/Special:Whatlinkshere/Hub_Performance">What links here</a></li>
+				<li id="t-recentchangeslinked"><a href="/wiki/index.php/Special:Recentchangeslinked/Hub_Performance">Related changes</a></li>
+<li id="t-upload"><a href="/wiki/index.php/Special:Upload">Upload file</a></li>
+<li id="t-specialpages"><a href="/wiki/index.php/Special:Specialpages">Special pages</a></li>
+				<li id="t-print"><a href="/wiki/index.php?title=Hub_Performance&amp;amp%3Baction=edit&amp;amp%3Bsection=9&amp;printable=yes">Printable version</a></li>				<li id="t-permalink"><a href="/wiki/index.php?title=Hub_Performance&amp;oldid=5013">Permanent link</a></li>			</ul>
+		</div>
+	</div>
+		</div><!-- end of the left (by default at least) column -->
+			<div class="visualClear"></div>
+			<div id="footer">
+				<div id="f-poweredbyico"><a href="http://www.mediawiki.org/"><img src="/wiki/skins/common/images/poweredby_mediawiki_88x31.png" alt="MediaWiki" /></a></div>
+			<ul id="f-list">
+				<li id="lastmod"> This page was last modified 13:47, 6 September 2006.</li>
+				<li id="viewcount">This page has been accessed 2,467 times.</li>
+				<li id="privacy"><a href="/wiki/index.php/DCppWiki:Privacy_policy" title="DCppWiki:Privacy policy">Privacy policy</a></li>
+				<li id="about"><a href="/wiki/index.php/DCppWiki:About" title="DCppWiki:About">About DCppWiki</a></li>
+				<li id="disclaimer"><a href="/wiki/index.php/DCppWiki:General_disclaimer" title="DCppWiki:General disclaimer">Disclaimers</a></li>
+			</ul>
+		</div>
+	<script type="text/javascript"> if (window.runOnloadHook) runOnloadHook();</script>
+</div>
+<!-- Served by lilo in 0.09 secs. -->
+</body></html>

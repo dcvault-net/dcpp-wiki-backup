@@ -1,0 +1,126 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html dir="ltr" lang="en" xml:lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<meta content="CTCP,Proposals,DCHPlusPlus" name="KEYWORDS"/>
+<meta content="index,follow" name="robots"/>
+
+<title>CTCP - DCppWiki</title>
+
+
+
+
+
+
+ 
+ <link href="/skin/monobook/main.css" media="screen" rel="stylesheet"/><link href="/skin/common/commonPrint.css" media="print" rel="stylesheet"/><link href="/overrides.css" media="all" rel="stylesheet"/></head>
+<body class="ns-0">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content">
+<a id="top" name="top"></a>
+<h1 class="firstHeading">CTCP</h1>
+<div id="bodyContent">
+
+
+<!-- start content -->
+<p><b>Client To Client Protocol</b> (CTCP) is something that IRC clients have used for a long time, to use the server as a transport for binary data. This is good because clients can be readily upgraded to new commands and tricks without the server having to be updated.
+</p><p>One way is to use Search for broadcast CTCP and passive SR for directed CTCP. Alternatives are mainchat and private messages, respectively. The problem with them are that if a old non-ctcp client receives ctcp variants of those, there is a risk the user will see garbage on his screen. Neither SR nor Search will produce garbage, and certainly not in the text-portion of any window.
+</p><p>(I realize c-c should be used whenever possible. Adding <code>"$SendCtcp &lt;bytes&gt; &lt;data&gt;|"</code> is possible, or <code>$SendZCtcp</code> for a zblock-compressed version. This is somewhat odd though since the current c-c is a get-only protocol. Also this is only the lowest level of ctcp, the actual transport. Meanings must be given to messages in a standard way between clients for CTCP to work, specifically different encodings should be specified due to the holes in the range of bytevalues allowed)
+</p>
+<div class="table-scroll"><table class="toc" id="toc"><tr><td><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1"><a href="#Broadcast"><span class="tocnumber">1</span> <span class="toctext">Broadcast</span></a></li>
+<li class="toclevel-1"><a href="#Directed"><span class="tocnumber">2</span> <span class="toctext">Directed</span></a></li>
+<li class="toclevel-1"><a href="#Why_use_CTCP.3F"><span class="tocnumber">3</span> <span class="toctext">Why use CTCP?</span></a></li>
+<li class="toclevel-1"><a href="#See_Also"><span class="tocnumber">4</span> <span class="toctext">See Also</span></a></li>
+</ul>
+</td></tr></table></div>
+<p>
+</p>
+<a name="Broadcast"></a><h2>Broadcast</h2>
+<p>Simple one, search-by-hash already uses a equivalent approach. The search string should be
+</p>
+<pre>CTCP:&lt;data&gt;
+</pre>
+<p>Searchtype should be set to 10, atleast <a href="/DCHPlusPlus">dch++</a> propagates these searches.
+</p>
+<a name="Directed"></a><h2>Directed</h2>
+<p>A normal SR has the format:
+</p>
+<pre>$SR &lt;fromuser&gt; &lt;path\to\file.ext&gt;&lt;0x05&gt;&lt;filesize&gt; &lt;freeslots&gt;/&lt;openslots&gt;&lt;0x05&gt;&lt;hubname&gt; (&lt;hubaddress[:port]&gt;)&lt;0x05&gt;&lt;touser&gt;|
+</pre>
+<p>Ideally, clients which do local filtering of SRs should have a high chance of filtering any CTCP SRs out as to not present garbage results to the user in old clients. The path part is replaced with "\CTCP:V1\". The data is stored in the hub name field, after a "CTCP:" prefix. The data can, of course, not contain byte values that DC doesnt want in these contexts (SR+Search): "|", "\5" and ("\0"), anything else?
+</p><p>The size should be a magic number, negative is good: -8083048
+</p>
+<a name="Why_use_CTCP.3F"></a><h2>Why use CTCP?</h2>
+<p>The CTCP mechanism is one way to lay the burden of implementation on those that use the implementation. It is not as effective as specifying a new extension (since some space will have to be sacrificed to specify encoding and to differentiate commands) so it is a bad idea to use CTCP for anything high-volume. Those that do not want to use CTCP has a very easy task of filtering everything-CTCP out.
+</p>
+<a name="See_Also"></a><h2>See Also</h2>
+<p><a class="external free" href="http://www.invlogic.com/irc/ctcp.html" rel="nofollow" title="http://www.invlogic.com/irc/ctcp.html">http://www.invlogic.com/irc/ctcp.html</a>
+</p>
+<div id="catlinks"><p class="catlinks"><a class="disabled-chrome" href="#" title="Not available in this archive">Categories</a>: <a href="/Category_Proposals">Proposals</a></p></div> <!-- end content -->
+<div class="visualClear"></div>
+</div>
+</div>
+</div>
+<div id="column-one">
+<div class="portlet" id="p-cactions">
+<h5>Views</h5>
+<ul>
+<li class="selected" id="ca-nstab-main"><a href="/CTCP">Article</a></li><li class="new" id="ca-talk"><a class="disabled-chrome" href="#" title="Not available in this archive">Discussion</a></li><li id="ca-edit"><a class="disabled-chrome" href="#" title="Not available in this archive">Edit</a></li><li id="ca-history"><a class="disabled-chrome" href="#" title="Not available in this archive">History</a></li> </ul>
+</div>
+<div class="portlet" id="p-personal">
+<h5>Personal tools</h5>
+<div class="pBody">
+<ul>
+<li id="pt-login"><a class="disabled-chrome" href="#" title="Not available in this archive">Create an account or log in</a></li> </ul>
+</div>
+</div>
+<div class="portlet" id="p-logo">
+<a href="/" style=""></a>
+</div>
+
+<div class="portlet" id="p-navigation">
+<h5>Navigation</h5>
+<div class="pBody">
+<ul>
+<li id="n-mainpage"><a href="/">Main Page</a></li>
+<li id="n-currentevents"><a href="/DCppWiki_Current_events">Current events</a></li>
+<li id="n-recentchanges"><a class="disabled-chrome" href="#" title="Page not archived">Recent changes</a></li>
+<li id="n-randompage"><a class="disabled-chrome" href="#" title="Page not archived">Random page</a></li>
+<li id="n-help"><a href="/Help_Contents">Help</a></li>
+<li id="n-allpages"><a href="/Special_Allpages">All pages</a></li></ul>
+</div>
+</div>
+<div class="portlet" id="p-search">
+<h5><label for="searchInput">Search</label></h5>
+<div class="pBody">
+<form action="/search" id="searchform" method="get" name="searchform">
+<input accesskey="f" id="searchInput" name="search" type="text" value=""/>
+<input class="searchButton" id="searchGoButton" name="go" type="submit" value="Go"/> <input class="searchButton" name="fulltext" type="submit" value="Search"/>
+</form>
+</div>
+</div>
+<div class="portlet" id="p-tb">
+<h5>Toolbox</h5>
+<div class="pBody">
+<ul>
+<li id="t-whatlinkshere"><a class="disabled-chrome" href="#" title="Page not archived">What links here</a></li>
+<li id="t-recentchangeslinked"><a class="disabled-chrome" href="#" title="Page not archived">Related changes</a></li>
+<li id="t-upload"><a class="disabled-chrome" href="#" title="Page not archived">Upload file</a></li> <li id="t-specialpages"><a class="disabled-chrome" href="#" title="Page not archived">Special pages</a></li> <li id="t-print"><a class="disabled-chrome" href="#" title="Not available in this archive">Printable version</a></li>
+</ul>
+</div>
+</div>
+</div><!-- end of the left (by default at least) column -->
+<div class="visualClear"></div>
+<div id="footer"><div class="archive-note">This is a static archive of the <b>DCppWiki</b> (dcpp.net/wiki), the DC++ project wiki and NMDC protocol reference. It was reconstructed from <a href="https://web.archive.org/">Internet Archive</a> snapshots of 2005 to 2007, each page taken from its last good capture. Links to pages the archive never captured are shown <span style="color:#ba0000">red</span> and cannot be opened. The MonoBook skin CSS is the stock MediaWiki 1.6 file, since dcpp.net’s own copy was not archived.</div>
+<div id="f-poweredbyico"><a href="http://www.mediawiki.org/"><img alt="MediaWiki" src="/skin/common/images/poweredby_mediawiki_88x31.png"/></a></div> <ul id="f-list">
+<li id="f-lastmod"> This page was last modified 16:01, 24 April 2006.</li> <li id="f-viewcount">This page has been accessed 588 times.</li> <li id="f-about"><a href="/DCppWiki_About">About DCppWiki</a></li> <li id="f-disclaimer"><a href="/DCppWiki_General_disclaimer">Disclaimers</a></li> </ul>
+</div>
+</div>
+<!-- Served by brig.tchserver.net in 0.40 secs. -->
+
+</body>
+</html>

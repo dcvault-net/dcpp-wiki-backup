@@ -1,0 +1,177 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html dir="ltr" lang="en" xml:lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<meta content="Delayed entry,Delayed entry" name="keywords"/>
+
+<title>Delayed entry - DCppWiki</title>
+
+
+
+
+
+
+
+
+
+
+
+<!-- Head Scripts -->
+<link href="/skin/monobook/main.css" media="screen" rel="stylesheet"/><link href="/skin/common/commonPrint.css" media="print" rel="stylesheet"/><link href="/overrides.css" media="all" rel="stylesheet"/></head>
+<body class="ns-0 ltr">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content">
+<a id="top" name="top"></a>
+<h1 class="firstHeading">Delayed entry</h1>
+<div id="bodyContent">
+
+
+ <!-- start content -->
+<div class="metadata" id="historical" style="width: 95%; background: #ffffdd; border: 1px solid #aaaa88; margin: 0 auto; padding: 0 10px 0 10px; text-align: center;">
+<p><b>This article is obsolete. It contains information that is old and/or inaccurate, but is kept primarily for historical interest.</b><br/>
+If you want to revive discussion regarding the subject, you may try using the  <a class="archived-inert" href="#" title="Page not archived">Talk page</a> (though your voice may not be heard).
+</p>
+</div>
+<p>When you use delayed entry, you're blocking some modified clients that bypass the share checking by not sending $MyINFO at all. Now these lamers can taste their own medicine... They are not allowed in before they send $MyINFO (ie. they can not search anything or connect to anyone because they don't know anyone else is online) you can block the people sharing too little before their existence is broadcasted to other users. This helps reduce the required bendwidth. Also it makes using clients a lot nicer, because the user list is not so much "on the move" (no users appearing and disappearing all of the time)
+</p><p>Okay... Those were the advantages. <i>There is a <b>possible</b> disadvantage that some client does not eat this sort of "messed up" protocol</i>, but at least all the clients I've seen can cope with this just nicely. So this is just theoretical disadvantage, but possible however.
+</p><p>The easiest way to tell exactly what is being done is by these three transcripts of a conversation between the hub and two clients when the other client <i>TestUser2</i> is connecting (the other one <i>TestUser1</i> is already connected). Another one of these conversations is done with normal entry (the way NMDCH handles it) the second with delayed entry (our new method) when client is allowed in and the third with delayed entry when client is not allowed to enter. In this example we can imagine the already connected client <i>TestUser1</i> to represent <b>every</b> other already connected client.
+</p><p>Notice, that we transfer exactly the same amount of data in both of the first two examples (where we let the user enter), only the order is a bit different depending on the method. <i>However, if we choose to disallow a connecting client after it sends $MyINFO, <b>we gain the network traffic to all other clients</b></i>.
+</p><p><i><b>NORMAL</b></i>
+</p>
+<pre>
+ ''TestUser2'' connects to the hub
+
+ ''HUB'' -&gt; ''TestUser2'' $Lock &lt;LOCKSTRING&gt;
+ ''HUB'' -&gt; ''TestUser2'' $HubName &lt;HUBNAME&gt;
+ ''HUB'' -&gt; ''TestUser2'' &lt;HUB&gt; &lt;WELCOME&gt;
+ ''TestUser2'' -&gt; ''HUB'' $Key &lt;KEYSTRING&gt;
+ ''TestUser2'' -&gt; ''HUB'' $ValidateNick TestUser2
+ ''HUB'' -&gt; ''TestUser1'' $Hello TestUser2
+ ''HUB'' -&gt; ''TestUser2'' $Hello TestUser2
+ ''TestUser2'' -&gt; ''HUB'' $Version 1,0091
+ ''TestUser2'' -&gt; ''HUB'' $GetNickList
+ ''HUB'' -&gt; ''TestUser2'' $NickList TestUser2$$TestUser1$$
+ ''TestUser2'' -&gt; ''HUB'' $MyINFO $ALL TestUser2 &lt;++ V:0.181,M:A,H:0,S:1&gt;$ $DSLï¿½$$0$
+ ''HUB'' -&gt; ''TestUser1'' $MyINFO $ALL TestUser2 &lt;++ V:0.181,M:A,H:0,S:1&gt;$ $DSLï¿½$$0$
+ ''TestUser2'' -&gt; ''HUB'' $GetINFO TestUser2 TestUser2
+ ''HUB'' -&gt; ''TestUser2'' $MyINFO $ALL TestUser2 &lt;++ V:0.181,M:A,H:0,S:1&gt;$ $DSLï¿½$$0$
+ ''TestUser2'' -&gt; ''HUB'' $GetINFO TestUser1 TestUser2
+ ''HUB'' -&gt; ''TestUser2'' $MyINFO $ALL TestUser1 &lt;++ V:0.181,M:A,H:0,S:1&gt;$ $DSLï¿½$$0$
+</pre>
+<p><i><b>DELAYED (ACCESS GRANTED)</b></i>
+</p>
+<pre>
+ ''TestUser2'' connects to the hub
+
+ ''HUB'' -&gt; ''TestUser2'' $Lock &lt;LOCKSTRING&gt;
+ ''HUB'' -&gt; ''TestUser2'' $HubName &lt;HUBNAME&gt;
+ ''HUB'' -&gt; ''TestUser2'' &lt;HUB&gt; &lt;WELCOME&gt;
+ ''TestUser2'' -&gt; ''HUB'' $Key &lt;KEYSTRING&gt;
+ ''TestUser2'' -&gt; ''HUB'' $ValidateNick TestUser2
+ ''HUB'' -&gt; ''TestUser2'' $Hello TestUser2
+ ''TestUser2'' -&gt; ''HUB'' $Version 1,0091
+ ''TestUser2'' -&gt; ''HUB'' $GetNickList
+ ''TestUser2'' -&gt; ''HUB'' $MyINFO $ALL TestUser2 &lt;++ V:0.181,M:A,H:0,S:1&gt;$ $DSLï¿½$$0$
+ ''HUB'' -&gt; ''TestUser1'' $Hello TestUser2
+ ''HUB'' -&gt; ''TestUser2'' $NickList TestUser2$$TestUser1$$
+ ''HUB'' -&gt; ''TestUser1'' $MyINFO $ALL TestUser2 &lt;++ V:0.181,M:A,H:0,S:1&gt;$ $DSLï¿½$$0$
+ ''TestUser2'' -&gt; ''HUB'' $GetINFO TestUser2 TestUser2
+ ''HUB'' -&gt; ''TestUser2'' $MyINFO $ALL TestUser2 &lt;++ V:0.181,M:A,H:0,S:1&gt;$ $DSLï¿½$$0$
+ ''TestUser2'' -&gt; ''HUB'' $GetINFO TestUser1 TestUser2
+ ''HUB'' -&gt; ''TestUser2'' $MyINFO $ALL TestUser1 &lt;++ V:0.181,M:A,H:0,S:1&gt;$ $DSLï¿½$$0$
+</pre>
+<p><i><b>DELAYED (ACCESS DENIED)</b></i>
+</p>
+<pre>
+ ''TestUser2'' connects to the hub
+
+ ''HUB'' -&gt; ''TestUser2'' $Lock &lt;LOCKSTRING&gt;
+ ''HUB'' -&gt; ''TestUser2'' $HubName &lt;HUBNAME&gt;
+ ''HUB'' -&gt; ''TestUser2'' &lt;HUB&gt; &lt;WELCOME&gt;
+ ''TestUser2'' -&gt; ''HUB'' $Key &lt;KEYSTRING&gt;
+ ''TestUser2'' -&gt; ''HUB'' $ValidateNick TestUser2
+ ''HUB'' -&gt; ''TestUser2'' $Hello TestUser2
+ ''TestUser2'' -&gt; ''HUB'' $Version 1,0091
+ ''TestUser2'' -&gt; ''HUB'' $GetNickList
+ ''TestUser2'' -&gt; ''HUB'' $MyINFO $ALL TestUser2 &lt;++ V:0.181,M:A,H:0,S:1&gt;$ $DSLï¿½$$0$
+</pre>
+<!-- Saved in parser cache with key dcpp_mediawiki:pcache:idhash:971-0!1!0!0!!en!2 and timestamp 20070203180319 -->
+
+<div id="catlinks"><p class="catlinks"><a class="disabled-chrome" href="#" title="Not available in this archive">Category</a>: <span dir="ltr"><a href="/Category_Obsolete_articles">Obsolete articles</a></span></p></div> <!-- end content -->
+<div class="visualClear"></div>
+</div>
+</div>
+</div>
+<div id="column-one">
+<div class="portlet" id="p-cactions">
+<h5>Views</h5>
+<ul>
+<li class="selected" id="ca-nstab-main"><a href="/Delayed_entry">Article</a></li>
+<li id="ca-talk"><a class="archived-inert" href="#" title="Page not archived">Discussion</a></li>
+<li id="ca-edit"><a class="disabled-chrome" href="#" title="Not available in this archive">Edit</a></li>
+<li id="ca-history"><a class="disabled-chrome" href="#" title="Not available in this archive">History</a></li>
+</ul>
+</div>
+<div class="portlet" id="p-personal">
+<h5>Personal tools</h5>
+<div class="pBody">
+<ul>
+<li id="pt-login"><a class="disabled-chrome" href="#" title="Not available in this archive">Log in / create account</a></li>
+</ul>
+</div>
+</div>
+<div class="portlet" id="p-logo">
+<a href="/" style=""></a>
+</div>
+
+<div class="portlet" id="p-navigation">
+<h5>Navigation</h5>
+<div class="pBody">
+<ul>
+<li id="n-mainpage"><a href="/">Main Page</a></li>
+<li id="n-currentevents"><a href="/DCppWiki_Current_events">Current events</a></li>
+<li id="n-recentchanges"><a class="disabled-chrome" href="#" title="Page not archived">Recent changes</a></li>
+<li id="n-randompage"><a class="disabled-chrome" href="#" title="Page not archived">Random page</a></li>
+<li id="n-help"><a href="/Help_Contents">Help</a></li>
+<li id="n-allpages"><a href="/Special_Allpages">All pages</a></li></ul>
+</div>
+</div>
+<div class="portlet" id="p-search">
+<h5><label for="searchInput">Search</label></h5>
+<div class="pBody" id="searchBody">
+<form action="/search" id="searchform" method="get"><div>
+<input accesskey="f" id="searchInput" name="search" type="text" value=""/>
+<input class="searchButton" id="searchGoButton" name="go" type="submit" value="Go"/> 
+				<input class="searchButton" name="fulltext" type="submit" value="Search"/>
+</div></form>
+</div>
+</div>
+<div class="portlet" id="p-tb">
+<h5>Toolbox</h5>
+<div class="pBody">
+<ul>
+<li id="t-whatlinkshere"><a class="disabled-chrome" href="#" title="Page not archived">What links here</a></li>
+<li id="t-recentchangeslinked"><a class="disabled-chrome" href="#" title="Page not archived">Related changes</a></li>
+<li id="t-upload"><a class="disabled-chrome" href="#" title="Page not archived">Upload file</a></li>
+<li id="t-specialpages"><a class="disabled-chrome" href="#" title="Page not archived">Special pages</a></li>
+<li id="t-print"><a class="disabled-chrome" href="#" title="Not available in this archive">Printable version</a></li> <li id="t-permalink"><a class="disabled-chrome" href="#" title="Not available in this archive">Permanent link</a></li> </ul>
+</div>
+</div>
+</div><!-- end of the left (by default at least) column -->
+<div class="visualClear"></div>
+<div id="footer"><div class="archive-note">This is a static archive of the <b>DCppWiki</b> (dcpp.net/wiki), the DC++ project wiki and NMDC protocol reference. It was reconstructed from <a href="https://web.archive.org/">Internet Archive</a> snapshots of 2005 to 2007, each page taken from its last good capture. Links to pages the archive never captured are shown <span style="color:#ba0000">red</span> and cannot be opened. The MonoBook skin CSS is the stock MediaWiki 1.6 file, since dcpp.net’s own copy was not archived.</div>
+<div id="f-poweredbyico"><a href="http://www.mediawiki.org/"><img alt="MediaWiki" src="/skin/common/images/poweredby_mediawiki_88x31.png"/></a></div>
+<ul id="f-list">
+<li id="lastmod"> This page was last modified 19:33, 15 January 2006.</li>
+<li id="viewcount">This page has been accessed 1,435 times.</li>
+<li id="privacy"><a href="/DCppWiki_Privacy_policy">Privacy policy</a></li>
+<li id="about"><a href="/DCppWiki_About">About DCppWiki</a></li>
+<li id="disclaimer"><a href="/DCppWiki_General_disclaimer">Disclaimers</a></li>
+</ul>
+</div>
+
+</div>
+<!-- Served by lilo in 0.11 secs. -->
+</body></html>

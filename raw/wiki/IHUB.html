@@ -1,0 +1,186 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en" dir="ltr">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="KEYWORDS" content="IHUB" />
+<meta name="robots" content="index,follow" />
+<link rel="shortcut icon" href="/favicon.ico" />
+    <title>IHUB - DCppWiki</title>
+    <style type="text/css" media="screen,projection">/*<![CDATA[*/ @import "/wiki/skins/monobook/main.css"; /*]]>*/</style>
+    <link rel="stylesheet" type="text/css" media="print" href="/wiki/skins/common/commonPrint.css" />
+    <!--[if lt IE 5.5000]><style type="text/css">@import "/wiki/skins/monobook/IE50Fixes.css";</style><![endif]-->
+    <!--[if IE 5.5000]><style type="text/css">@import "/wiki/skins/monobook/IE55Fixes.css";</style><![endif]-->
+    <!--[if gte IE 6]><style type="text/css">@import "/wiki/skins/monobook/IE60Fixes.css";</style><![endif]-->
+    <!--[if lt IE 7]><script type="text/javascript" src="/wiki/skins/common/IEFixes.js"></script>
+    <meta http-equiv="imagetoolbar" content="no" /><![endif]-->
+    <script type="text/javascript" src="/wiki/index.php?title=-&amp;action=raw&amp;gen=js"></script>    <script type="text/javascript" src="/wiki/skins/common/wikibits.js"></script>
+    <style type="text/css">/*<![CDATA[*/
+@import "/wiki/index.php?title=MediaWiki:Monobook.css&action=raw&ctype=text/css&smaxage=18000";
+@import "/wiki/index.php?title=-&action=raw&gen=css&maxage=18000";
+/*]]>*/</style>              </head>
+  <body                 class="ns-0">
+    <div id="globalWrapper">
+      <div id="column-content">
+	<div id="content">
+	  <a name="top" id="top"></a>
+	  	  <h1 class="firstHeading">IHUB</h1>
+	  <div id="bodyContent">
+	    <h3 id="siteSub">From DCppWiki</h3>
+	    <div id="contentSub"></div>
+	    	    	    <!-- start content -->
+	    <p><b>IHUB</b> is an <a href="/wiki/index.php/ADC" title="ADC">ADC</a> extension used by <a href="/wiki/index.php/Qhub" title="Qhub">qhub</a>.  It includes a set of modifications to allow multiple physical hubs to operate as one, much like IRC.  qhub does not currently implement all of the specification, much like <a href="/wiki/index.php/DCPlusPlus" title="DCPlusPlus">DC++</a> does with ADC.
+</p>
+<table id='toc' class='toc'><tr><td><div id='toctitle'><h2>Contents</h2></div>
+<ul>
+<li class='toclevel-1'><a href="#New_message_types"><span class="tocnumber">1</span> <span class="toctext">New message types</span></a></li>
+<li class='toclevel-1'><a href="#SID_Assignment"><span class="tocnumber">2</span> <span class="toctext">SID Assignment</span></a></li>
+<li class='toclevel-1'><a href="#Handshake"><span class="tocnumber">3</span> <span class="toctext">Handshake</span></a></li>
+<li class='toclevel-1'><a href="#Additional_INF_parameters"><span class="tocnumber">4</span> <span class="toctext">Additional INF parameters</span></a>
+<ul>
+<li class='toclevel-2'><a href="#Hub"><span class="tocnumber">4.1</span> <span class="toctext">Hub</span></a></li>
+</ul>
+</li>
+<li class='toclevel-1'><a href="#Normal_operation"><span class="tocnumber">5</span> <span class="toctext">Normal operation</span></a></li>
+<li class='toclevel-1'><a href="#Network_architecture"><span class="tocnumber">6</span> <span class="toctext">Network architecture</span></a></li>
+<li class='toclevel-1'><a href="#TODO"><span class="tocnumber">7</span> <span class="toctext">TODO</span></a></li>
+</ul>
+</td></tr></table>
+<p><script type="text/javascript"> if (window.showTocToggle) { var tocShowText = "show"; var tocHideText = "hide"; showTocToggle(); } </script>
+</p>
+<div class="editsection" style="float:right;margin-left:5px;">[<a href="/wiki/index.php?title=IHUB&amp;action=edit&amp;section=1" title="IHUB">edit</a>]</div><a name="New_message_types"></a><h2>New message types</h2>
+<ul><li> S	command should be forwarded to all connected servers, but not passed on to clients.  structure identical to that of type B
+</li><li> L	command is local to this connection, do not forward at all. structure identical to that of types I and H
+</li></ul>
+<div class="editsection" style="float:right;margin-left:5px;">[<a href="/wiki/index.php?title=IHUB&amp;action=edit&amp;section=2" title="IHUB">edit</a>]</div><a name="SID_Assignment"></a><h2>SID Assignment</h2>
+<p>Each hub picks a 10-bit (2 character in BASE32) prefix, which must be unique in the network.  The first two characters of all session id's assigned by that hub must match the prefix.  This is to prevent race conditions in deciding what SIDs to give out.  When a SID is needed for the hub, as in type S messages, "AA" is appended to this prefix to form the SID.  Clients are not allowed to be assigned SIDs ending with "AA".
+</p>
+<div class="editsection" style="float:right;margin-left:5px;">[<a href="/wiki/index.php?title=IHUB&amp;action=edit&amp;section=3" title="IHUB">edit</a>]</div><a name="Handshake"></a><h2>Handshake</h2>
+<p>IHUB handshakes are similar to BASE handshakes, except there is no IDENTIFY state.  This is because passwords are dependent on the server, not the nick of the connecting client.  Passwords are required.  Here the client refers to the hub initiating the connection.
+</p>
+<table>
+<tr>
+<td> <b>Client</b>
+</td><td> <b>Server</b>
+</td></tr>
+<tr>
+<td> LSUP ADBASE ADIHUB
+</td><td>
+</td></tr>
+<tr>
+<td>
+</td><td> LSUP ADBASE ADIHUB<br />LGPA foo
+</td></tr>
+<tr>
+<td> LPAS bar
+</td><td>
+</td></tr>
+<tr>
+<td> SINF SID1 ... HU1<br />SINF SID3 ... HU1
+</td><td> SINF SID2 ... HU1<br />SINF SID4 ... HU1
+</td></tr>
+<tr>
+<td> BINF ...<br />BINF ...
+</td><td> BINF ...<br />BINF ...
+</td></tr>
+<tr>
+<td> ...
+</td><td> ...
+</td></tr></table>
+<p><br />
+After the password check, each side should send its own INF (type S), followed by the SINFs of all other servers it is currently connected to, followed by the BINFs of all connected clients.  In large hub networks, this can generate a large amount of traffic, so network administrators should be wary of creating too many new connections at once.
+</p>
+<div class="editsection" style="float:right;margin-left:5px;">[<a href="/wiki/index.php?title=IHUB&amp;action=edit&amp;section=4" title="IHUB">edit</a>]</div><a name="Additional_INF_parameters"></a><h2>Additional INF parameters</h2>
+<div class="editsection" style="float:right;margin-left:5px;">[<a href="/wiki/index.php?title=IHUB&amp;action=edit&amp;section=5" title="IHUB">edit</a>]</div><a name="Hub"></a><h4>Hub</h4>
+<ul><li> AD	full address of hub's client port, e.g. "adc://hub.foo.com:1234" (for redirects, if necessary)
+</li></ul>
+<div class="editsection" style="float:right;margin-left:5px;">[<a href="/wiki/index.php?title=IHUB&amp;action=edit&amp;section=6" title="IHUB">edit</a>]</div><a name="Normal_operation"></a><h2>Normal operation</h2>
+<p>Messages of types B, D, and F are transparently (to the client) forwarded to connected hubs, which then distribute the command to the correct client.  Hubs must take care to locally cache BINFs coming down the interhub connection so they are able to send the correct userlist to connecting clients.
+</p><p>Verification, however, should only be done by the hub the client is physically connected to; other hubs must trust this as verification is already taken care of by the password check at handshake time.
+</p><p><br />
+</p>
+<div class="editsection" style="float:right;margin-left:5px;">[<a href="/wiki/index.php?title=IHUB&amp;action=edit&amp;section=7" title="IHUB">edit</a>]</div><a name="Network_architecture"></a><h2>Network architecture</h2>
+<p>The network of connected hubs should be laid out in a spanning tree configuration, similar to the IRC protocol.  See the IRC protocol RFC for a better explanation.  The question of which servers connect to each other is at the discretion of the people running the network.  Like in IRC, they will have the option of disconnecting and reconnecting servers to alleviate network
+congestion (though there are currently no facilities to do this).
+</p><p><br />
+</p>
+<div class="editsection" style="float:right;margin-left:5px;">[<a href="/wiki/index.php?title=IHUB&amp;action=edit&amp;section=8" title="IHUB">edit</a>]</div><a name="TODO"></a><h2>TODO</h2>
+<ul><li> handling of I and H types
+</li><li> what about keeping plugin data like banlists consistent across all hubs in a network?
+</li></ul>
+
+<!-- Saved in parser cache with key dcpp_mediawiki:pcache:idhash:1222-0!1!0!0!!en!2 and timestamp 20060601113826 -->
+<div class="printfooter">
+Retrieved from "<a href="http://www.dcpp.net/wiki/index.php/IHUB">http://www.dcpp.net/wiki/index.php/IHUB</a>"</div>
+	    <div id="catlinks"><p class='catlinks'><a href="/wiki/index.php?title=Special:Categories&amp;article=IHUB" title="Special:Categories">Categories</a>: <a href="/wiki/index.php/Category:ADC_extensions" title="Category:ADC extensions">ADC extensions</a></p></div>	    <!-- end content -->
+	    <div class="visualClear"></div>
+	  </div>
+	</div>
+      </div>
+      <div id="column-one">
+	<div id="p-cactions" class="portlet">
+	  <h5>Views</h5>
+	  <ul>
+	    <li id="ca-nstab-main"
+	       class="selected"	       ><a href="/wiki/index.php/IHUB">Article</a></li><li id="ca-talk"
+	       class="new"	       ><a href="/wiki/index.php?title=Talk:IHUB&amp;action=edit">Discussion</a></li><li id="ca-edit"
+	       	       ><a href="/wiki/index.php?title=IHUB&amp;action=edit">Edit</a></li><li id="ca-history"
+	       	       ><a href="/wiki/index.php?title=IHUB&amp;action=history">History</a></li>	  </ul>
+	</div>
+	<div class="portlet" id="p-personal">
+	  <h5>Personal tools</h5>
+	  <div class="pBody">
+	    <ul>
+	    <li id="pt-login"><a href="/wiki/index.php?title=Special:Userlogin&amp;returnto=IHUB">Create an account or log in</a></li>	    </ul>
+	  </div>
+	</div>
+	<div class="portlet" id="p-logo">
+	  <a style="background-image: url(/wiki/logo-135.png);"
+	    href="/wiki/index.php/Main_Page"
+	    title="Main Page"></a>
+	</div>
+	<script type="text/javascript"> if (window.isMSIE55) fixalpha(); </script>
+		<div class='portlet' id='p-navigation'>
+	  <h5>Navigation</h5>
+	  <div class='pBody'>
+	    <ul>
+	    	      <li id="n-mainpage"><a href="/wiki/index.php/Main_Page">Main Page</a></li>
+	     	      <li id="n-currentevents"><a href="/wiki/index.php/DCppWiki:Current_events">Current events</a></li>
+	     	      <li id="n-recentchanges"><a href="/wiki/index.php/Special:Recentchanges">Recent changes</a></li>
+	     	      <li id="n-randompage"><a href="/wiki/index.php/Special:Random">Random page</a></li>
+	     	      <li id="n-help"><a href="/wiki/index.php/Help:Contents">Help</a></li>
+	     	    </ul>
+	  </div>
+	</div>
+		<div id="p-search" class="portlet">
+	  <h5><label for="searchInput">Search</label></h5>
+	  <div class="pBody">
+	    <form name="searchform" action="/wiki/index.php/Special:Search" id="searchform">
+	      <input id="searchInput" name="search" type="text"
+	        accesskey="f" value="" />
+	      <input type='submit' name="go" class="searchButton" id="searchGoButton"
+	        value="Go"
+	        />&nbsp;<input type='submit' name="fulltext"
+	        class="searchButton"
+	        value="Search" />
+	    </form>
+	  </div>
+	</div>
+	<div class="portlet" id="p-tb">
+	  <h5>Toolbox</h5>
+	  <div class="pBody">
+	    <ul>
+		  		  <li id="t-whatlinkshere"><a href="/wiki/index.php/Special:Whatlinkshere/IHUB">What links here</a></li>
+		  		  <li id="t-recentchangeslinked"><a href="/wiki/index.php/Special:Recentchangeslinked/IHUB">Related changes</a></li>
+		                	      	      	      	      	      	      	      <li id="t-upload"><a href="/wiki/index.php/Special:Upload">Upload file</a></li>	      	      <li id="t-specialpages"><a href="/wiki/index.php/Special:Specialpages">Special pages</a></li>	      	      	      <li id="t-print"><a href="/wiki/index.php?title=IHUB&amp;printable=yes">Printable version</a></li>
+	      	    </ul>
+	  </div>
+	</div>
+	      </div><!-- end of the left (by default at least) column -->
+      <div class="visualClear"></div>
+      <div id="footer">
+    <div id="f-poweredbyico"><a href="http://www.mediawiki.org/"><img src="/wiki/skins/common/images/poweredby_mediawiki_88x31.png" alt="MediaWiki" /></a></div>		<ul id="f-list">
+	  <li id="f-lastmod"> This page was last modified 04:41, 20 May 2006.</li>	  <li id="f-viewcount">This page has been accessed 833 times.</li>	  	  	  	  <li id="f-about"><a href="/wiki/index.php/DCppWiki:About" title="DCppWiki:About">About DCppWiki</a></li>	  <li id="f-disclaimer"><a href="/wiki/index.php/DCppWiki:General_disclaimer" title="DCppWiki:General disclaimer">Disclaimers</a></li>	  	</ul>
+      </div>
+    </div>
+    <!-- Served by brig.tchserver.net in 0.26 secs. -->  </body>
+</html>

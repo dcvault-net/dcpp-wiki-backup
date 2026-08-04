@@ -1,0 +1,301 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en" dir="ltr">
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+		<meta name="keywords" content="QuickList,$BadPass,$ConnectToMe,$ForceMove,$GetINFO,$GetNickList,$GetPass,$Hello,$HubName,$Key,$Kick" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="search" type="application/opensearchdescription+xml" href="/wiki/opensearch_desc.php" title="DCppWiki (English)" />
+		<title>QuickList - DCppWiki</title>
+		<style type="text/css" media="screen,projection">/*<![CDATA[*/ @import "/wiki/skins/monobook/main.css?42b"; /*]]>*/</style>
+		<link rel="stylesheet" type="text/css" media="print" href="/wiki/skins/common/commonPrint.css?42b" />
+		<link rel="stylesheet" type="text/css" media="handheld" href="/wiki/skins/monobook/handheld.css?42b" />
+		<!--[if lt IE 5.5000]><style type="text/css">@import "/wiki/skins/monobook/IE50Fixes.css?42b";</style><![endif]-->
+		<!--[if IE 5.5000]><style type="text/css">@import "/wiki/skins/monobook/IE55Fixes.css?42b";</style><![endif]-->
+		<!--[if IE 6]><style type="text/css">@import "/wiki/skins/monobook/IE60Fixes.css?42b";</style><![endif]-->
+		<!--[if IE 7]><style type="text/css">@import "/wiki/skins/monobook/IE70Fixes.css?42b";</style><![endif]-->
+		<!--[if lt IE 7]><script type="text/javascript" src="/wiki/skins/common/IEFixes.js?42b"></script>
+		<meta http-equiv="imagetoolbar" content="no" /><![endif]-->
+		
+		<script type= "text/javascript">/*<![CDATA[*/
+var skin = "monobook";
+var stylepath = "/wiki/skins";
+var wgArticlePath = "/wiki/index.php/$1";
+var wgScriptPath = "/wiki";
+var wgServer = "http://dcpp.net";
+var wgCanonicalNamespace = "";
+var wgCanonicalSpecialPageName = false;
+var wgNamespaceNumber = 0;
+var wgPageName = "QuickList";
+var wgTitle = "QuickList";
+var wgArticleId = "1038";
+var wgIsArticle = true;
+var wgUserName = null;
+var wgUserLanguage = "en";
+var wgContentLanguage = "en";
+var wgBreakFrames = false;
+var wgCurRevisionId = "5157";
+/*]]>*/</script>
+                
+		<script type="text/javascript" src="/wiki/skins/common/wikibits.js?42b"><!-- wikibits js --></script>
+		<script type="text/javascript" src="/wiki/index.php?title=-&amp;action=raw&amp;gen=js"><!-- site js --></script>
+		<style type="text/css">/*<![CDATA[*/
+@import "/wiki/index.php?title=MediaWiki:Common.css&usemsgcache=yes&action=raw&ctype=text/css&smaxage=18000";
+@import "/wiki/index.php?title=MediaWiki:Monobook.css&usemsgcache=yes&action=raw&ctype=text/css&smaxage=18000";
+@import "/wiki/index.php?title=-&action=raw&gen=css&maxage=18000";
+/*]]>*/</style>
+		<!-- Head Scripts -->
+			</head>
+<body  class="mediawiki ns-0 ltr page-QuickList">
+	<div id="globalWrapper">
+		<div id="column-content">
+	<div id="content">
+		<a name="top" id="top"></a>
+				<h1 class="firstHeading">QuickList</h1>
+		<div id="bodyContent">
+			<h3 id="siteSub">From DCppWiki</h3>
+			<div id="contentSub"></div>
+									<div id="jump-to-nav">Jump to: <a href="#column-one">navigation</a>, <a href="#searchInput">search</a></div>			<!-- start content -->
+			<p>This is the accepted version of the QuickList protocol as suggested by the QuickList team. The QuickList team did not exist until I wrote this sentence, but that doesn't stop me from drafting a couple of inspiring people into the group and give credit in no particular order. Many thanks to:
+</p>
+<ul><li> Neimad
+</li><li> Meltingfire
+</li><li> fusbar
+</li><li> ender
+</li><li> Gumboot
+</li><li> Sedulus
+</li><li> TasMan
+</li><li> Trem0r
+</li><li> arnetheduck
+</li><li> Knoton
+</li></ul>
+<p>I will use the terms NDC and NHUB to denote a client or hub not featuring QuickList and QDC and QHUB for those that do. The term DC is used when the type is not yet established or of no importance. EACH and ALL signals that a message is sent N times, one message for each connected user. Also note that the terms IF, MAY, SHOULD and MUST, have the same meaning as in the internet RFC specs.
+</p>
+<table id="toc" class="toc" summary="Contents"><tr><td><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1"><a href="#Walkthrough"><span class="tocnumber">1</span> <span class="toctext">Walkthrough</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Connecting"><span class="tocnumber">1.1</span> <span class="toctext">Connecting</span></a></li>
+<li class="toclevel-2"><a href="#Identification"><span class="tocnumber">1.2</span> <span class="toctext">Identification</span></a></li>
+<li class="toclevel-2"><a href="#Authentication"><span class="tocnumber">1.3</span> <span class="toctext">Authentication</span></a></li>
+<li class="toclevel-2"><a href="#Acceptance"><span class="tocnumber">1.4</span> <span class="toctext">Acceptance</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Explanation"><span class="tocnumber">2</span> <span class="toctext">Explanation</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Connecting_2"><span class="tocnumber">2.1</span> <span class="toctext">Connecting</span></a></li>
+<li class="toclevel-2"><a href="#Identification_2"><span class="tocnumber">2.2</span> <span class="toctext">Identification</span></a></li>
+<li class="toclevel-2"><a href="#Authentication_2"><span class="tocnumber">2.3</span> <span class="toctext">Authentication</span></a></li>
+<li class="toclevel-2"><a href="#Acceptance_2"><span class="tocnumber">2.4</span> <span class="toctext">Acceptance</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Commands_Sent"><span class="tocnumber">3</span> <span class="toctext">Commands Sent</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Connecting_3"><span class="tocnumber">3.1</span> <span class="toctext">Connecting</span></a></li>
+<li class="toclevel-2"><a href="#Identification_3"><span class="tocnumber">3.2</span> <span class="toctext">Identification</span></a></li>
+<li class="toclevel-2"><a href="#Authentication_3"><span class="tocnumber">3.3</span> <span class="toctext">Authentication</span></a></li>
+<li class="toclevel-2"><a href="#Acceptance_3"><span class="tocnumber">3.4</span> <span class="toctext">Acceptance</span></a></li>
+<li class="toclevel-2"><a href="#Connected"><span class="tocnumber">3.5</span> <span class="toctext">Connected</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Commands_Accepted"><span class="tocnumber">4</span> <span class="toctext">Commands Accepted</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Connecting_4"><span class="tocnumber">4.1</span> <span class="toctext">Connecting</span></a></li>
+<li class="toclevel-2"><a href="#Identification_4"><span class="tocnumber">4.2</span> <span class="toctext">Identification</span></a></li>
+<li class="toclevel-2"><a href="#Authentication_4"><span class="tocnumber">4.3</span> <span class="toctext">Authentication</span></a></li>
+<li class="toclevel-2"><a href="#Acceptance_4"><span class="tocnumber">4.4</span> <span class="toctext">Acceptance</span></a></li>
+<li class="toclevel-2"><a href="#Connected_2"><span class="tocnumber">4.5</span> <span class="toctext">Connected</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Notes"><span class="tocnumber">5</span> <span class="toctext">Notes</span></a></li>
+</ul>
+</td></tr></table><script type="text/javascript"> if (window.showTocToggle) { var tocShowText = "show"; var tocHideText = "hide"; showTocToggle(); } </script>
+<a name="Walkthrough"></a><h2><span class="editsection">[<a href="/wiki/index.php?title=QuickList&amp;action=edit&amp;section=1" title="Edit section: Walkthrough">edit</a>]</span> <span class="mw-headline">Walkthrough</span></h2>
+<a name="Connecting"></a><h3><span class="editsection">[<a href="/wiki/index.php?title=QuickList&amp;action=edit&amp;section=2" title="Edit section: Connecting">edit</a>]</span> <span class="mw-headline">Connecting</span></h3>
+<ol><li> A DC connects to QHUB and does nothing
+</li><li> QHUB sends $Lock which starts with <code>EXTENDEDPROTOCOL</code>
+</li><li> QHUB also sends <a href="/wiki/index.php/%24HubName" title="$HubName">$HubName</a>
+</li><li> A DC must send <a href="/wiki/index.php/%24Key" title="$Key">$Key</a>
+</li><li> A DC may also send '<a href="/wiki/index.php/%24Supports" title="$Supports">$Supports</a> QuickList|' to signal in is in fact a QDC
+</li><li> QHUB responds with '$Supports QuickList|'
+</li></ol>
+<a name="Identification"></a><h3><span class="editsection">[<a href="/wiki/index.php?title=QuickList&amp;action=edit&amp;section=3" title="Edit section: Identification">edit</a>]</span> <span class="mw-headline">Identification</span></h3>
+<ol><li> A QDC may but should not send <a href="/wiki/index.php/%24Version" title="$Version">$Version</a>
+</li><li> A QDC must send <a href="/wiki/index.php/%24MyINFO" title="$MyINFO">$MyINFO</a>
+</li></ol>
+<a name="Authentication"></a><h3><span class="editsection">[<a href="/wiki/index.php?title=QuickList&amp;action=edit&amp;section=4" title="Edit section: Authentication">edit</a>]</span> <span class="mw-headline">Authentication</span></h3>
+<ol><li> QHUB may send <a href="/wiki/index.php/%24GetPass" title="$GetPass">$GetPass</a>
+</li><li> QDC responds with <a href="/wiki/index.php/%24MyPass" title="$MyPass">$MyPass</a>
+</li><li> QHUB may send <a href="/wiki/index.php/%24BadPass" title="$BadPass">$BadPass</a> and disconnect
+</li><li> QHUB may send <a href="/wiki/index.php/%24ValidateDenide" title="$ValidateDenide">$ValidateDenide</a> and disconnect
+</li></ol>
+<a name="Acceptance"></a><h3><span class="editsection">[<a href="/wiki/index.php?title=QuickList&amp;action=edit&amp;section=5" title="Edit section: Acceptance">edit</a>]</span> <span class="mw-headline">Acceptance</span></h3>
+<ol><li> QHUB may send <a href="/wiki/index.php/%24LogedIn" title="$LogedIn">$LogedIn</a> to signal that H: should not be incremented
+</li><li> QHUB sends all clients MyINFO to the QDC
+</li><li> QHUB sends <a href="/wiki/index.php/%24OpList" title="$OpList">$OpList</a> to the QDC
+</li><li> QHUB may send <a href="/wiki/index.php/%24Hello" title="$Hello">$Hello</a> to all clients but should send it to non QDC only
+</li><li> QHUB sends <a href="/wiki/index.php/%24MyINFO" title="$MyINFO">$MyINFO</a> to all QDC clients
+</li></ol>
+<a name="Explanation"></a><h2><span class="editsection">[<a href="/wiki/index.php?title=QuickList&amp;action=edit&amp;section=6" title="Edit section: Explanation">edit</a>]</span> <span class="mw-headline">Explanation</span></h2>
+<a name="Connecting_2"></a><h3><span class="editsection">[<a href="/wiki/index.php?title=QuickList&amp;action=edit&amp;section=7" title="Edit section: Connecting">edit</a>]</span> <span class="mw-headline">Connecting</span></h3>
+<p>This part has been through some changes. There was an argument of having the client start with <a href="/wiki/index.php/%24Supports" title="$Supports">$Supports</a> and then having the hub respond to that. Having the client start with <code>$Supports</code> as a response to <code>EXTENDEDPROTOCOL</code> is in a sense much cleaner.
+</p>
+<ul><li> I have found that <a href="/wiki/index.php/%24HubName" title="$HubName">$HubName</a> can be sent pretty much at any time. I do it in conjunction with <a href="/wiki/index.php/%24Lock" title="$Lock">$Lock</a>.
+</li><li> $Supports are in the same format as in the client protocol; <code>'$Supports &lt;feat1&gt; &lt;feat2&gt; &lt;feat3&gt;|'</code>
+</li></ul>
+<a name="Identification_2"></a><h3><span class="editsection">[<a href="/wiki/index.php?title=QuickList&amp;action=edit&amp;section=8" title="Edit section: Identification">edit</a>]</span> <span class="mw-headline">Identification</span></h3>
+<ul><li> sending <a href="/wiki/index.php/%24MyPass" title="$MyPass">$MyPass</a> early has been removed from the spec.
+</li></ul>
+<a name="Authentication_2"></a><h3><span class="editsection">[<a href="/wiki/index.php?title=QuickList&amp;action=edit&amp;section=9" title="Edit section: Authentication">edit</a>]</span> <span class="mw-headline">Authentication</span></h3>
+<p>As previously mentioned <a href="/wiki/index.php/%24GetPass" title="$GetPass">$GetPass</a> is only sent if the user has an account and the <a href="/wiki/index.php/%24MyPass" title="$MyPass">$MyPass</a> was not sent in the identification process. <a href="/wiki/index.php/%24BadPass" title="$BadPass">$BadPass</a> or <a href="/wiki/index.php/%24ValidateDenide" title="$ValidateDenide">$ValidateDenide</a> is sent when proper as usual.
+</p>
+<a name="Acceptance_2"></a><h3><span class="editsection">[<a href="/wiki/index.php?title=QuickList&amp;action=edit&amp;section=10" title="Edit section: Acceptance">edit</a>]</span> <span class="mw-headline">Acceptance</span></h3>
+<p>From testing I have found that <a href="/wiki/index.php/%24Hello" title="$Hello">$Hello</a> and <a href="/wiki/index.php/%24MyINFO" title="$MyINFO">$MyINFO</a> can be sent together without having to wait for a <a href="/wiki/index.php/%24GetINFO" title="$GetINFO">$GetINFO</a>.
+</p>
+<ul><li> Let the hub decide if the account should be treated as a VIP, i.e. not increment H: in the tag, hence it is not mandatory for accounts. A QDC should only respond to this message for account logins only.
+</li><li> <a href="/wiki/index.php/%24OpList" title="$OpList">$OpList</a> was missing.
+</li></ul>
+<p><br />
+</p>
+<a name="Commands_Sent"></a><h2><span class="editsection">[<a href="/wiki/index.php?title=QuickList&amp;action=edit&amp;section=11" title="Edit section: Commands Sent">edit</a>]</span> <span class="mw-headline">Commands Sent</span></h2>
+<p>Messages that a QHUB sends in each state, QDC ignores otherwise;
+</p>
+<a name="Connecting_3"></a><h3><span class="editsection">[<a href="/wiki/index.php?title=QuickList&amp;action=edit&amp;section=12" title="Edit section: Connecting">edit</a>]</span> <span class="mw-headline">Connecting</span></h3>
+<ul><li> <a href="/wiki/index.php/%24Lock" title="$Lock">$Lock</a>
+</li><li> <a href="/wiki/index.php/%24HubName" title="$HubName">$HubName</a>
+</li><li> <a href="/wiki/index.php/%24Supports" title="$Supports">$Supports</a>
+</li></ul>
+<a name="Identification_3"></a><h3><span class="editsection">[<a href="/wiki/index.php?title=QuickList&amp;action=edit&amp;section=13" title="Edit section: Identification">edit</a>]</span> <span class="mw-headline">Identification</span></h3>
+<a name="Authentication_3"></a><h3><span class="editsection">[<a href="/wiki/index.php?title=QuickList&amp;action=edit&amp;section=14" title="Edit section: Authentication">edit</a>]</span> <span class="mw-headline">Authentication</span></h3>
+<ul><li> <a href="/wiki/index.php/%24GetPass" title="$GetPass">$GetPass</a>
+</li><li> <a href="/wiki/index.php/%24BadPass" title="$BadPass">$BadPass</a>
+</li><li> <a href="/wiki/index.php/%24ValidateDenide" title="$ValidateDenide">$ValidateDenide</a>
+</li></ul>
+<a name="Acceptance_3"></a><h3><span class="editsection">[<a href="/wiki/index.php?title=QuickList&amp;action=edit&amp;section=15" title="Edit section: Acceptance">edit</a>]</span> <span class="mw-headline">Acceptance</span></h3>
+<ul><li> <a href="/wiki/index.php/%24LogedIn" title="$LogedIn">$LogedIn</a>
+</li><li> <a href="/wiki/index.php/%24MyINFO" title="$MyINFO">$MyINFO</a>
+</li><li> <a href="/wiki/index.php/%24MyINFO" title="$MyINFO">$MyINFO</a> stream
+</li></ul>
+<a name="Connected"></a><h3><span class="editsection">[<a href="/wiki/index.php?title=QuickList&amp;action=edit&amp;section=16" title="Edit section: Connected">edit</a>]</span> <span class="mw-headline">Connected</span></h3>
+<ul><li> <a href="/wiki/index.php/%24To" title="$To">$To</a>
+</li><li> <a href="/wiki/index.php/%24Search" title="$Search">$Search</a>
+</li><li> <a href="/wiki/index.php/%24SR" title="$SR">$SR</a>
+</li><li> <a href="/wiki/index.php/%24ConnectToMe" title="$ConnectToMe">$ConnectToMe</a>
+</li><li> <a href="/wiki/index.php/%24RevConnectToMe" title="$RevConnectToMe">$RevConnectToMe</a>
+</li><li> <a href="/wiki/index.php/%24ForceMove" title="$ForceMove">$ForceMove</a>
+</li></ul>
+<a name="Commands_Accepted"></a><h2><span class="editsection">[<a href="/wiki/index.php?title=QuickList&amp;action=edit&amp;section=17" title="Edit section: Commands Accepted">edit</a>]</span> <span class="mw-headline">Commands Accepted</span></h2>
+<p>Messages that a QHUB listens to in each state, QHUB ignores otherwise;
+</p>
+<a name="Connecting_4"></a><h3><span class="editsection">[<a href="/wiki/index.php?title=QuickList&amp;action=edit&amp;section=18" title="Edit section: Connecting">edit</a>]</span> <span class="mw-headline">Connecting</span></h3>
+<ul><li> <a href="/wiki/index.php/%24Key" title="$Key">$Key</a>
+</li><li> <a href="/wiki/index.php/%24Supports" title="$Supports">$Supports</a>
+</li></ul>
+<a name="Identification_4"></a><h3><span class="editsection">[<a href="/wiki/index.php?title=QuickList&amp;action=edit&amp;section=19" title="Edit section: Identification">edit</a>]</span> <span class="mw-headline">Identification</span></h3>
+<ul><li> <a href="/wiki/index.php/%24Version" title="$Version">$Version</a>
+</li><li> <a href="/wiki/index.php/%24MyINFO" title="$MyINFO">$MyINFO</a>
+</li></ul>
+<a name="Authentication_4"></a><h3><span class="editsection">[<a href="/wiki/index.php?title=QuickList&amp;action=edit&amp;section=20" title="Edit section: Authentication">edit</a>]</span> <span class="mw-headline">Authentication</span></h3>
+<ul><li> <a href="/wiki/index.php/%24MyPass" title="$MyPass">$MyPass</a>
+</li></ul>
+<a name="Acceptance_4"></a><h3><span class="editsection">[<a href="/wiki/index.php?title=QuickList&amp;action=edit&amp;section=21" title="Edit section: Acceptance">edit</a>]</span> <span class="mw-headline">Acceptance</span></h3>
+<a name="Connected_2"></a><h3><span class="editsection">[<a href="/wiki/index.php?title=QuickList&amp;action=edit&amp;section=22" title="Edit section: Connected">edit</a>]</span> <span class="mw-headline">Connected</span></h3>
+<ul><li> <a href="/wiki/index.php/%24GetNickList" title="$GetNickList">$GetNickList</a>
+</li><li> <a href="/wiki/index.php/%24MyINFO" title="$MyINFO">$MyINFO</a>
+</li><li> <a href="/wiki/index.php/%24To" title="$To">$To</a>
+</li><li> <a href="/wiki/index.php/%24Search" title="$Search">$Search</a>
+</li><li> <a href="/wiki/index.php/%24SR" title="$SR">$SR</a>
+</li><li> <a href="/wiki/index.php/%24ConnectToMe" title="$ConnectToMe">$ConnectToMe</a>
+</li><li> <a href="/wiki/index.php/%24RevConnectToMe" title="$RevConnectToMe">$RevConnectToMe</a>
+</li><li> <a href="/wiki/index.php/%24Kick" title="$Kick">$Kick</a>
+</li><li> <a href="/wiki/index.php/%24OpForceMove" title="$OpForceMove">$OpForceMove</a>
+</li></ul>
+<a name="Notes"></a><h2><span class="editsection">[<a href="/wiki/index.php?title=QuickList&amp;action=edit&amp;section=23" title="Edit section: Notes">edit</a>]</span> <span class="mw-headline">Notes</span></h2>
+<ul><li> <a href="/wiki/index.php/%24ValidateNick" title="$ValidateNick">$ValidateNick</a> deprecated and ignored
+</li><li> <a href="/wiki/index.php/%24GetNickList" title="$GetNickList">$GetNickList</a> only valid when connected, a QDC does not receive a <a href="/wiki/index.php/%24NickList" title="$NickList">$NickList</a>, but a series of <a href="/wiki/index.php/%24MyINFO" title="$MyINFO">$MyINFOs</a> directly.
+</li><li> <a href="/wiki/index.php/%24Hello" title="$Hello">$Hello</a> deprecated and ignored
+</li><li> <a href="/wiki/index.php/%24GetINFO" title="$GetINFO">$GetINFO</a> deprecated and ignored
+</li><li> <a href="/wiki/index.php/%24MyINFO" title="$MyINFO">$MyINFO</a> is always accepted as valid and denotes a new or updated client.
+</li></ul>
+
+<!-- Saved in parser cache with key dcpp_mediawiki:pcache:idhash:1038-0!1!0!!en!2 and timestamp 20070217211009 -->
+<div class="printfooter">
+Retrieved from "<a href="http://dcpp.net/wiki/index.php/QuickList">http://dcpp.net/wiki/index.php/QuickList</a>"</div>
+			<div id="catlinks"><p class='catlinks'><a href="/wiki/index.php/Special:Categories" title="Special:Categories">Category</a>: <span dir='ltr'><a href="/wiki/index.php/Category:NMDC_Protocol_Extensions" title="Category:NMDC Protocol Extensions">NMDC Protocol Extensions</a></span></p></div>			<!-- end content -->
+			<div class="visualClear"></div>
+		</div>
+	</div>
+		</div>
+		<div id="column-one">
+	<div id="p-cactions" class="portlet">
+		<h5>Views</h5>
+		<div class="pBody">
+			<ul>
+						 <li id="ca-nstab-main" class="selected"><a href="/wiki/index.php/QuickList">Article</a></li>
+						 <li id="ca-talk"><a href="/wiki/index.php/Talk:QuickList">Discussion</a></li>
+						 <li id="ca-edit"><a href="/wiki/index.php?title=QuickList&amp;action=edit">Edit</a></li>
+						 <li id="ca-history"><a href="/wiki/index.php?title=QuickList&amp;action=history">History</a></li>
+				</ul>
+		</div>
+	</div>
+	<div class="portlet" id="p-personal">
+		<h5>Personal tools</h5>
+		<div class="pBody">
+			<ul>
+				<li id="pt-login"><a href="/wiki/index.php?title=Special:Userlogin&amp;returnto=QuickList">Log in / create account</a></li>
+			</ul>
+		</div>
+	</div>
+	<div class="portlet" id="p-logo">
+		<a style="background-image: url(/wiki/logo-135.png);" href="/wiki/index.php/Main_Page" title="Main Page"></a>
+	</div>
+	<script type="text/javascript"> if (window.isMSIE55) fixalpha(); </script>
+		<div class='portlet' id='p-navigation'>
+		<h5>Navigation</h5>
+		<div class='pBody'>
+			<ul>
+				<li id="n-mainpage"><a href="/wiki/index.php/Main_Page">Main Page</a></li>
+				<li id="n-currentevents"><a href="/wiki/index.php/DCppWiki:Current_events">Current events</a></li>
+				<li id="n-recentchanges"><a href="/wiki/index.php/Special:Recentchanges">Recent changes</a></li>
+				<li id="n-randompage"><a href="/wiki/index.php/Special:Random">Random page</a></li>
+				<li id="n-help"><a href="/wiki/index.php/Help:Contents">Help</a></li>
+			</ul>
+		</div>
+	</div>
+		<div id="p-search" class="portlet">
+		<h5><label for="searchInput">Search</label></h5>
+		<div id="searchBody" class="pBody">
+			<form action="/wiki/index.php/Special:Search" id="searchform"><div>
+				<input id="searchInput" name="search" type="text" accesskey="f" value="" />
+				<input type='submit' name="go" class="searchButton" id="searchGoButton"	value="Go" />&nbsp;
+				<input type='submit' name="fulltext" class="searchButton" id="mw-searchButton" value="Search" />
+			</div></form>
+		</div>
+	</div>
+	<div class="portlet" id="p-tb">
+		<h5>Toolbox</h5>
+		<div class="pBody">
+			<ul>
+				<li id="t-whatlinkshere"><a href="/wiki/index.php/Special:Whatlinkshere/QuickList">What links here</a></li>
+				<li id="t-recentchangeslinked"><a href="/wiki/index.php/Special:Recentchangeslinked/QuickList">Related changes</a></li>
+<li id="t-upload"><a href="/wiki/index.php/Special:Upload">Upload file</a></li>
+<li id="t-specialpages"><a href="/wiki/index.php/Special:Specialpages">Special pages</a></li>
+				<li id="t-print"><a href="/wiki/index.php?title=QuickList&amp;amp%3Baction=edit&amp;amp%3Bsection=10&amp;printable=yes">Printable version</a></li>				<li id="t-permalink"><a href="/wiki/index.php?title=QuickList&amp;oldid=5157">Permanent link</a></li>			</ul>
+		</div>
+	</div>
+		</div><!-- end of the left (by default at least) column -->
+			<div class="visualClear"></div>
+			<div id="footer">
+				<div id="f-poweredbyico"><a href="http://www.mediawiki.org/"><img src="/wiki/skins/common/images/poweredby_mediawiki_88x31.png" alt="Powered by MediaWiki" /></a></div>
+			<ul id="f-list">
+				<li id="lastmod"> This page was last modified 09:09, 30 September 2006.</li>
+				<li id="viewcount">This page has been accessed 2,092 times.</li>
+				<li id="privacy"><a href="/wiki/index.php/DCppWiki:Privacy_policy" title="DCppWiki:Privacy policy">Privacy policy</a></li>
+				<li id="about"><a href="/wiki/index.php/DCppWiki:About" title="DCppWiki:About">About DCppWiki</a></li>
+				<li id="disclaimer"><a href="/wiki/index.php/DCppWiki:General_disclaimer" title="DCppWiki:General disclaimer">Disclaimers</a></li>
+			</ul>
+		</div>
+		
+	
+		<script type="text/javascript">if (window.runOnloadHook) runOnloadHook();</script>
+</div>
+<!-- Served by lilo in 0.141 secs. --></body></html>

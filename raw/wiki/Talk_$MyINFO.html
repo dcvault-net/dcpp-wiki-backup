@@ -1,0 +1,170 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en" dir="ltr">
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta name="keywords" content="Talk:$MyINFO,CZDCPlusPlus,DCPRO,DDCH,PeerwebDCPlusPlus,PtokaX,StrongDCPlusPlus,ZDCPlusPlus,ZionPlusPlus,GargoyleMT,TheNOP" />
+<link rel="shortcut icon" href="/favicon.ico" />
+		<title>Talk:$MyINFO - DCppWiki</title>
+		<style type="text/css" media="screen,projection">/*<![CDATA[*/ @import "/wiki/skins/monobook/main.css?7"; /*]]>*/</style>
+		<link rel="stylesheet" type="text/css" media="print" href="/wiki/skins/common/commonPrint.css" />
+		<!--[if lt IE 5.5000]><style type="text/css">@import "/wiki/skins/monobook/IE50Fixes.css";</style><![endif]-->
+		<!--[if IE 5.5000]><style type="text/css">@import "/wiki/skins/monobook/IE55Fixes.css";</style><![endif]-->
+		<!--[if IE 6]><style type="text/css">@import "/wiki/skins/monobook/IE60Fixes.css";</style><![endif]-->
+		<!--[if IE 7]><style type="text/css">@import "/wiki/skins/monobook/IE70Fixes.css?1";</style><![endif]-->
+		<!--[if lt IE 7]><script type="text/javascript" src="/wiki/skins/common/IEFixes.js"></script>
+		<meta http-equiv="imagetoolbar" content="no" /><![endif]-->
+		<script type="text/javascript">var skin = 'monobook';var stylepath = '/wiki/skins';</script>
+		<script type="text/javascript" src="/wiki/skins/common/wikibits.js"><!-- wikibits js --></script>
+		<script type="text/javascript" src="/wiki/index.php?title=-&amp;action=raw&amp;gen=js"><!-- site js --></script>
+		<style type="text/css">/*<![CDATA[*/
+@import "/wiki/index.php?title=MediaWiki:Common.css&action=raw&ctype=text/css&smaxage=18000";
+@import "/wiki/index.php?title=MediaWiki:Monobook.css&action=raw&ctype=text/css&smaxage=18000";
+@import "/wiki/index.php?title=-&action=raw&gen=css&maxage=18000";
+/*]]>*/</style>
+		<!-- Head Scripts -->
+			</head>
+<body  class="ns-1 ltr">
+	<div id="globalWrapper">
+		<div id="column-content">
+	<div id="content">
+		<a name="top" id="top"></a>
+				<h1 class="firstHeading">Talk:$MyINFO</h1>
+		<div id="bodyContent">
+			<h3 id="siteSub">From DCppWiki</h3>
+			<div id="contentSub"></div>
+									<div id="jump-to-nav">Jump to: <a href="#column-one">navigation</a>, <a href="#searchInput">search</a></div>			<!-- start content -->
+			<p>Extended MyINFO, useful on hubs stripping client tags (passive user complains without tags -> without known other users mode).
+</p>
+<pre>$MyINFO $ALL &lt;nick&gt; &lt;description&gt;$&lt;modechar&gt;$&lt;connection&gt;&lt;flag&gt;$&lt;e-mail&gt;$&lt;sharesize&gt;$|
+</pre>
+<div class="editsection" style="float:right;margin-left:5px;">[<a href="/wiki/index.php?title=Talk:%24MyINFO&amp;action=edit&amp;section=1" title="Edit section: Support">edit</a>]</div><a name="Support"></a><h2>Support</h2>
+<p>Hubs:
+</p>
+<ul><li> <a href="/wiki/index.php/PtokaX" title="PtokaX">PtokaX</a>
+</li></ul>
+<p>Clients:
+</p>
+<ul><li> <a href="/wiki/index.php/CZDCPlusPlus" title="CZDCPlusPlus">CZDC++</a>
+</li><li> <a href="/wiki/index.php/DCPRO" title="DCPRO">DCPRO</a>
+</li><li> <a href="/wiki/index.php/PeerwebDCPlusPlus" title="PeerwebDCPlusPlus">PeerWeb DC++</a>
+</li><li> <a href="/wiki/index.php/StrongDCPlusPlus" title="StrongDCPlusPlus">StrongDC++</a>
+</li><li> <a href="/wiki/index.php/ZDCPlusPlus" title="ZDCPlusPlus">zDC++</a>
+</li><li> <a href="/wiki/index.php/ZionPlusPlus" title="ZionPlusPlus">Z++</a>
+</li></ul>
+<p><br />
+</p>
+<dl><dd>I removed this from the article because I've never seen a hub supporting it.  Nor does DC++ support it. Can anyone shed light on this? --<a href="/wiki/index.php/User:GargoyleMT" title="User:GargoyleMT">GargoyleMT</a> 17:38, 30 January 2006 (EST)
+</dd></dl>
+<dl><dd>There is no such thing as "Extended" MyINFO when doing MyINFOs striping.
+</dd></dl>
+<p>MyINFOs stripping is done by hubs to save bandwidth while keeping everything working Hubs&lt;--&gt;Clients&lt;--&gt;Clients.
+The only fields that seems critical for it to work for all clients are:
+$MyINFO $ALL &lt;nick&gt; $ $&lt;connection&gt;&lt;flag&gt;$$0$
+&lt;connection&gt;: some bots are recognized with this.
+&lt;flag&gt;: some clients rely on it to detect "chat only" and some require it for parsing the MyINFOs (for example DC++ on myinfo without connection and flag show connection like $$0$).
+</p><p>Clients share size: client share in GB, the minimum share require to enter the hub in GB.(both are rounded to an integer value)
+or is the real share size.
+</p><p>Note: OPs always see real clients' MyINFOs
+</p><p>If the author of this, "while striping Extended MyINFO", request, want that implemented in hubs that do MyINFOs striping, he should ask the hubs makers...
+</p><p>--<a href="/wiki/index.php?title=User:TheNOP&amp;action=edit" class="new" title="User:TheNOP">TheNOP</a>
+</p><p>Author of this don't need to ask hubs makers because "Extended" MyINFO is already 1.5 year supported with good hubsofware and good clients. // PPK
+</p>
+<dl><dd>Er... okay.  Why not just say what supports it?  Judging by your 'good' comments, you presumably mean the two pieces of software that you're responsible for - <a href="/wiki/index.php/CZDCPlusPlus" title="CZDCPlusPlus">CZDC++</a> and <a href="/wiki/index.php/PtokaX" title="PtokaX">PtokaX</a>.  Your style of saying that is bizarre, to say the least.  --<a href="/wiki/index.php/User:GargoyleMT" title="User:GargoyleMT">GargoyleMT</a> 07:53, 2 February 2006 (EST)
+</dd></dl>
+<p><br />
+MyINFOs striping might have been around for quite some time now, but there are no standard in the way to implement it.
+For our part, <a href="/wiki/index.php/DDCH" title="DDCH">DDCH</a> support MyINFOs striping.(Only when sending them to unregistered users and the feature is enable).
+It is implemented in a way to save maximum bandwidth while staying compatible with all clients. I don't see why the MyINFOs should be only partially striped.
+If clients were to notify the users each time he try to connect to a passive users that would be an other story, but they don't.
+Other hub makers might think differently and allow some of the field(s) to be kept or to let hub owners decide by themselves by allowing to strip any part(s) they want.
+But to my knowledge no hubsoft allow stripping all MyINFOs parts separately.  --<a href="/wiki/index.php?title=User:TheNOP&amp;action=edit" class="new" title="User:TheNOP">TheNOP</a>
+</p>
+<dl><dd>There is a warning in DC++ 0.68 and later about downloading from passive users in passive mode.  I think there was a mechanism before that version as well - a $RevConnectToMe in response to a $RevConnectToMe was the indication that the remote user was in passive mode.  I believe the queue item was then removed.  --<a href="/wiki/index.php/User:GargoyleMT" title="User:GargoyleMT">GargoyleMT</a> 11:49, 8 February 2006 (EST)
+</dd></dl>
+<dl><dd><dl><dd>Does the warning in DC++ 0.68+ rely on connection mode or it is still using "$RevConnectToMe in response to a $RevConnectToMe" detection&nbsp;?
+</dd><dd>--<a href="/wiki/index.php?title=User:TheNOP&amp;action=edit" class="new" title="User:TheNOP">TheNOP</a>
+<dl><dd>It will set the passive bit in response to the value in the tag, but it will also set it in response to a passive search or the double $RevConnectToMe.  --<a href="/wiki/index.php/User:GargoyleMT" title="User:GargoyleMT">GargoyleMT</a> 08:34, 11 February 2006 (EST)
+</dd></dl>
+</dd></dl>
+</dd></dl>
+
+<!-- Saved in parser cache with key dcpp_mediawiki:pcache:idhash:1801-0!1!0!0!!en!2 and timestamp 20070203231443 -->
+<div class="printfooter">
+Retrieved from "<a href="http://www.dcpp.net/wiki/index.php/Talk:%24MyINFO">http://www.dcpp.net/wiki/index.php/Talk:%24MyINFO</a>"</div>
+						<!-- end content -->
+			<div class="visualClear"></div>
+		</div>
+	</div>
+		</div>
+		<div id="column-one">
+	<div id="p-cactions" class="portlet">
+		<h5>Views</h5>
+		<ul>
+				 <li id="ca-nstab-main"><a href="/wiki/index.php/%24MyINFO">Article</a></li>
+				 <li id="ca-talk" class="selected"><a href="/wiki/index.php/Talk:%24MyINFO">Discussion</a></li>
+				 <li id="ca-edit" class=" istalk"><a href="/wiki/index.php?title=Talk:%24MyINFO&amp;action=edit">Edit</a></li>
+				 <li id="ca-addsection"><a href="/wiki/index.php?title=Talk:%24MyINFO&amp;action=edit&amp;section=new">+</a></li>
+				 <li id="ca-history"><a href="/wiki/index.php?title=Talk:%24MyINFO&amp;action=history">History</a></li>
+		</ul>
+	</div>
+	<div class="portlet" id="p-personal">
+		<h5>Personal tools</h5>
+		<div class="pBody">
+			<ul>
+				<li id="pt-login"><a href="/wiki/index.php?title=Special:Userlogin&amp;returnto=Talk:%24MyINFO">Log in / create account</a></li>
+			</ul>
+		</div>
+	</div>
+	<div class="portlet" id="p-logo">
+		<a style="background-image: url(/wiki/logo-135.png);" href="/wiki/index.php/Main_Page" title="Main Page"></a>
+	</div>
+	<script type="text/javascript"> if (window.isMSIE55) fixalpha(); </script>
+		<div class='portlet' id='p-navigation'>
+		<h5>Navigation</h5>
+		<div class='pBody'>
+			<ul>
+				<li id="n-mainpage"><a href="/wiki/index.php/Main_Page">Main Page</a></li>
+				<li id="n-currentevents"><a href="/wiki/index.php/DCppWiki:Current_events">Current events</a></li>
+				<li id="n-recentchanges"><a href="/wiki/index.php/Special:Recentchanges">Recent changes</a></li>
+				<li id="n-randompage"><a href="/wiki/index.php/Special:Random">Random page</a></li>
+				<li id="n-help"><a href="/wiki/index.php/Help:Contents">Help</a></li>
+			</ul>
+		</div>
+	</div>
+		<div id="p-search" class="portlet">
+		<h5><label for="searchInput">Search</label></h5>
+		<div id="searchBody" class="pBody">
+			<form action="/wiki/index.php/Special:Search" id="searchform"><div>
+				<input id="searchInput" name="search" type="text" accesskey="f" value="" />
+				<input type='submit' name="go" class="searchButton" id="searchGoButton"	value="Go" />&nbsp;
+				<input type='submit' name="fulltext" class="searchButton" value="Search" />
+			</div></form>
+		</div>
+	</div>
+	<div class="portlet" id="p-tb">
+		<h5>Toolbox</h5>
+		<div class="pBody">
+			<ul>
+				<li id="t-whatlinkshere"><a href="/wiki/index.php/Special:Whatlinkshere/Talk:%24MyINFO">What links here</a></li>
+				<li id="t-recentchangeslinked"><a href="/wiki/index.php/Special:Recentchangeslinked/Talk:%24MyINFO">Related changes</a></li>
+<li id="t-upload"><a href="/wiki/index.php/Special:Upload">Upload file</a></li>
+<li id="t-specialpages"><a href="/wiki/index.php/Special:Specialpages">Special pages</a></li>
+				<li id="t-print"><a href="/wiki/index.php?title=Talk:%24MyINFO&amp;printable=yes">Printable version</a></li>				<li id="t-permalink"><a href="/wiki/index.php?title=Talk:%24MyINFO&amp;oldid=3902">Permanent link</a></li>			</ul>
+		</div>
+	</div>
+		</div><!-- end of the left (by default at least) column -->
+			<div class="visualClear"></div>
+			<div id="footer">
+				<div id="f-poweredbyico"><a href="http://www.mediawiki.org/"><img src="/wiki/skins/common/images/poweredby_mediawiki_88x31.png" alt="MediaWiki" /></a></div>
+			<ul id="f-list">
+				<li id="lastmod"> This page was last modified 13:34, 11 February 2006.</li>
+				<li id="viewcount">This page has been accessed 1,092 times.</li>
+				<li id="privacy"><a href="/wiki/index.php/DCppWiki:Privacy_policy" title="DCppWiki:Privacy policy">Privacy policy</a></li>
+				<li id="about"><a href="/wiki/index.php/DCppWiki:About" title="DCppWiki:About">About DCppWiki</a></li>
+				<li id="disclaimer"><a href="/wiki/index.php/DCppWiki:General_disclaimer" title="DCppWiki:General disclaimer">Disclaimers</a></li>
+			</ul>
+		</div>
+	<script type="text/javascript"> if (window.runOnloadHook) runOnloadHook();</script>
+</div>
+<!-- Served by lilo in 0.06 secs. -->
+</body></html>

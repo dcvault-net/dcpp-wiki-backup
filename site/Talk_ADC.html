@@ -1,0 +1,355 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html dir="ltr" lang="en" xml:lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<meta content="Talk:ADC,Hub Performance,XmlBZList,ATD,FleetCommand,Fusbar,GargoyleMT,Jove,Ketsuron,Pretorian,Pseudo" name="keywords"/>
+
+<title>Talk:ADC - DCppWiki</title>
+
+
+
+
+
+
+
+
+
+
+
+<!-- Head Scripts -->
+<link href="/skin/monobook/main.css" media="screen" rel="stylesheet"/><link href="/skin/common/commonPrint.css" media="print" rel="stylesheet"/><link href="/overrides.css" media="all" rel="stylesheet"/></head>
+<body class="ns-1 ltr">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content">
+<a id="top" name="top"></a>
+<h1 class="firstHeading">Talk:ADC</h1>
+<div id="bodyContent">
+
+
+ <!-- start content -->
+<div class="table-scroll"><table class="toc" id="toc" summary="Contents"><tr><td><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1"><a href="#Bandwidth_Gain.3F"><span class="tocnumber">1</span> <span class="toctext">Bandwidth Gain?</span></a></li>
+<li class="toclevel-1"><a href="#Paths_.5Bresolved.5D"><span class="tocnumber">2</span> <span class="toctext">Paths [resolved]</span></a></li>
+<li class="toclevel-1"><a href="#Denial_of_Service_Opportunities_.5Bresolved_in_0.10.5D"><span class="tocnumber">3</span> <span class="toctext">Denial of Service Opportunities [resolved in 0.10]</span></a></li>
+<li class="toclevel-1"><a href="#Nick_changes"><span class="tocnumber">4</span> <span class="toctext">Nick changes</span></a></li>
+<li class="toclevel-1"><a href="#CID_system_broken.3F"><span class="tocnumber">5</span> <span class="toctext">CID system broken?</span></a></li>
+<li class="toclevel-1"><a href="#Unicode_Normalization_.5Bresolved_in_0.10.5D"><span class="tocnumber">6</span> <span class="toctext">Unicode Normalization [resolved in 0.10]</span></a></li>
+<li class="toclevel-1"><a href="#Protocol_extensions_and_feature_announcement_.5BResolved_in_0.10.5D"><span class="tocnumber">7</span> <span class="toctext">Protocol extensions and feature announcement [Resolved in 0.10]</span></a></li>
+<li class="toclevel-1"><a href="#Subscriptions_.5BResolved_in_0.10.5D"><span class="tocnumber">8</span> <span class="toctext">Subscriptions [Resolved in 0.10]</span></a></li>
+<li class="toclevel-1"><a href="#Additional_Error_code.2C_Required_SUP_.5BResolved_in_0.10.5D"><span class="tocnumber">9</span> <span class="toctext">Additional Error code, Required SUP [Resolved in 0.10]</span></a></li>
+<li class="toclevel-1"><a href="#Local.2Fglobal_IDs_and_added_security_.5BResolved_in_0.10.5D"><span class="tocnumber">10</span> <span class="toctext">Local/global IDs and added security [Resolved in 0.10]</span></a></li>
+<li class="toclevel-1"><a href="#Inconsistencies_between_the_draft_and_dc.2B.2B"><span class="tocnumber">11</span> <span class="toctext">Inconsistencies between the draft and dc++</span></a></li>
+<li class="toclevel-1"><a href="#AJAX_for_chat.2Fstatus.2Fcontrol_.3F"><span class="tocnumber">12</span> <span class="toctext">AJAX for chat/status/control ?</span></a></li>
+<li class="toclevel-1"><a href="#ADC_Hublist_format_-_Country_codes"><span class="tocnumber">13</span> <span class="toctext">ADC Hublist format - Country codes</span></a></li>
+</ul>
+</td></tr></table></div>
+<a name="Bandwidth_Gain.3F"></a><h2> Bandwidth Gain? </h2>
+<p>Hmm I read a bit through the ADC Protocoll and wondered, if there would not also be a huge bandwidth gain by introducing some kind of Deconnect function.. So that if a client wants a connection  he sends the CTM/RCM  just once and if he no longer wants something he sends the Deconnect...       <a class="archived-inert" href="#" title="Page not archived">Quicksilver</a>
+</p>
+<ul><li> Keeping that many connections open at one time is not very good with DC++'s threading model.  People with large shares would have a very large thread count if everyone who had something requested got to stay connected.  I do think the idea has some merits, however, especially in the context of an upload queue. - <a href="/User_Pseudo">Pseudo</a>
+<ul><li> I don't see the difference for the threading... a client should just "imagine" he receives a CTM every 60 seconds from a user until he receives Deconnect from that user, so there is no need to keep the connections open...<a class="archived-inert" href="#" title="Page not archived">Quicksilver</a>
+<ul><li> There is no disconnect command, and how does the uploader know the difference between an intentional disconnection and one because of network problems? - <a href="/User_Pseudo">Pseudo</a>
+<ul><li> What disconnect Command? If a user disconnects from a client it could be handled like before or not? And if a user disconnects from a hub, interprete a connection timeout or a received Quit like Deconnect. Where is the Problem?   Quicksilver
+<ul><li> User A queues file B from users C, D. A successfully downloads from C, but D doesn't know. How would you propose to handle this lacking a disconnect command? - <a class="new disabled-chrome" href="#" title="Not available in this archive">cologic</a>
+<ul><li> After A gets a download from C, A could send a Deconnect to D? ...        <a class="archived-inert" href="#" title="Page not archived">Quicksilver</a>
+<ul><li> Please, try to seperate implementation issues with protocol issues. The threading-solution is dc++-specific. The 60s timegap between connection attempts is also not defined in the protcol. <a href="/User_Fusbar">fusbar</a>
+</li></ul>
+</li></ul>
+</li></ul>
+</li></ul>
+</li></ul>
+</li></ul>
+</li><li> Please state what you mean by "deconnect" -- it's not a real word. --<a href="/User_GargoyleMT">GargoyleMT</a> 12:42, 7 Aug 2005 (EDT)
+<ul><li> Yes sry for my neologism. At the Moment when a client wants something from another client he sends about every minute a CTM, the bandwidth used by this is large (especially when few slots are availabel..). So why not Send a CTM just once to a user.. This user connects then every minute as if he would receive Constantly CTMs by the other user. If a client would in the old way no longer send CTM he would now send instead this "Deconnect", to tell the other client that at the moment he no longer needs to connect. Call this "Deconnect" how ever you want,  I just didn't want to mix it up with disconnect or sth else...     <a class="archived-inert" href="#" title="Page not archived">Quicksilver</a>
+<ul><li> So you want a flag on CTM (to indicate to repeat it), and to introduce another hub command to cancel the repetition so you can save... 50 or 100 bytes of hub bandwidth?  It doesn't seem worth it, since it's directed; any broadcast command will take up much more bandwidth.  --<a href="/User_GargoyleMT">GargoyleMT</a> 16:33, 7 Aug 2005 (EDT)
+<ul><li> Yes thats what I want to, save 100Bytes with an average nick  another 100Bytes if it was a RCM, the Problem is that many users with full slots get CTMs by a lot of people and they get them over hours, in fact CTMs use more bandwidth then MyInfos(MyInfo+Userip Package is about 170Byte and you get less of these). The Bandwidth used up here may not play in the league of passive searches or searches in General. But now there is a new Protocoll so its now or never for this request.   <a class="archived-inert" href="#" title="Page not archived">Quicksilver</a>
+<ul><li>Does ADC even say that it needs disconnecting when it gets a no-slot message? It seems to be currently specified as "53 Slots full", and I cant see any documentation for the severity value 5 saying you should disconnect. If both parties prefer to stay connected, that should be allowed. If any party doesnt like that, just disconnect and go CTM/RCTM again. This way no party needs to expend resources if it doesnt want to.
+</li><li> You have not understood the protocol at all. CTM is a 1-1 message. MyINFO search.. et.c. is 1-N message. In three hubs under my control, the bandwidth-use of CTM/RCTM is less than 0.10%. <a href="/User_Fusbar">fusbar</a>
+<ul><li> If I have 100 users and 50k CTMs/RCMs while 1K MyINFO that seems to me like there is about the same ammount of CTM/RCM-Data thats how I understand it, but propably I am overestimating the CTMs because I just host small hubs. I thought in huger hubs CTM/RCM would equally rise like Myinfos, because the more sources(so indirectly also N-1), that may be a wrong assumption. Don't get me wrong I won't defend this, it just came to me it would be neat.. less work for the hub, though less security checks if CTMs have correct ip..less bandwidth.  If you say its not worth the thing then its okay. Done, throw it away, sry to bother you.  <a class="archived-inert" href="#" title="Page not archived">Quicksilver</a>
+<ul><li> Are those counts of the command, or the size of the command?  fusbar provided some statistics about frequency of commands on a hub he has access to - it's in <a href="/Hub_Performance">Hub Performance</a>.  It doesn't particularly prove or disprove your idea, but it takes an awful lot of directed commands to equal a single broadcast command.  Plus, putting the onus on the uploader seems wrong and a potential area of abuse.  --<a href="/User_GargoyleMT">GargoyleMT</a> 16:23, 10 Aug 2005 (EDT)
+</li></ul>
+</li></ul>
+</li></ul>
+</li></ul>
+</li></ul>
+</li></ul>
+</li><li> These were counts of commands sent, so even on this hundred user hub its still about 70% more myinfo data. And fusbars info seems to me pretty well disproveing my idea. Now, where would lie the positive aspects of it that are left? An upload list is no argument, that can be done with CTMs all the same. Onlyth positive things left is that if Multisource clients were standard it wouldn't cause any more traffic (or would even that not make a difference with CTMs?). Also we would have a protocol set intervall in which clients would try to connect, what seems to me rather positive for security. About the potential of abuse, I'd say rather not since the other client "awaits" a connect, slotlocking may still be the better way for fakers and simply not connecting could also be a reply on normal CTMs.      <a class="archived-inert" href="#" title="Page not archived">Quicksilver</a>
+<ul><li> Well, any potential bandwidth savings would depend on if users transfer single files or multiple files, wouldn't it?  If everyone transferred 200 megabyte files, there would be a reduction in CTMs when not using segmented downloads.  However, if everyone downloaded that same file segmented into 20 megabyte files, there wouldn't be any appreciable difference between segmented transfers and non-segmented ones - at least not that I can imagine.  Having a hub-set CTM time doesn't have much of a draw for me - how long before you'd want to expand that to chat, PM, search?  And lag would make it non-exact anyhow.  I think it's best left up to hubsofts to either delay or drop commands that come too fast - that will let them adapt to their available upload bandwidth - which is the real limitation anyhow.  --<a href="/User_GargoyleMT">GargoyleMT</a> 11:19, 13 Aug 2005 (EDT)
+<ul><li> Ah yes bad idea of me about the connection-time... I thought the ctms would make a difference because anyone who had already some sources would still send out CTMs to everyone else who has the file but who is maxed out. Don't know if this would make much difference, maybe a factor of 2 in Bandwidth for ctms, maybe more I don't know. Probably it won't matter.   <a class="archived-inert" href="#" title="Page not archived">Quicksilver</a>
+</li></ul>
+</li></ul>
+</li><li> There's not much bandwidth to be saved here since it's not a broadcast command. A presumed slot queue extension would avoid polling the CTM, but if someones interested in creating it remains to be seen <a class="new disabled-chrome" href="#" title="Not available in this archive">ATD</a>
+</li></ul>
+<a name="Paths_.5Bresolved.5D"></a><h2> Paths <i>[resolved]</i> </h2>
+<ul><li> The draft doesn't mention that / is the path separator.  --<a href="/User_GargoyleMT">GargoyleMT</a> 12:11, 20 Sep 2005 (EDT)
+<ul><li> "The â€˜/â€™ is used to separate directories" and the example of "The shared files are identified relative to the unnamed root â€˜/â€™ (â€œ/dir/subdir/filename.extâ€?)" seem clear to me... --<a href="/User_Pseudo">Pseudo</a>
+<ul><li> Ah, I was relying on search too much.  "Separator" doesn't occur in that body of text, and "separate" is used frequently enough in the rest of the document that it's a poor search term.  I guess the person in <a class="archived-inert" href="#" title="Page not archived">Talk:XmlBZList</a> must've missed it in a similar fashion.  --<a href="/User_GargoyleMT">GargoyleMT</a> 14:40, 20 Sep 2005 (EDT)
+</li></ul>
+</li></ul>
+</li><li> Resolved then --<a href="/User_ATD">ATD</a>
+</li></ul>
+<a name="Denial_of_Service_Opportunities_.5Bresolved_in_0.10.5D"></a><h2> Denial of Service Opportunities <i>[resolved in 0.10]</i> </h2>
+<p>Any user has access to all CIDs and all IPs. They can fake any packet to any user. This is a problem and
+has a few serious repercussions. This is specific to UDP C-C searches only.
+</p>
+<ul><li> <b>Client DoS</b>
+</li></ul>
+<p>If they fake a search of a broad enough topic, they can easily cause traffic multiplication of a factor 40
+(see below).
+This should be more than enough to have users with even a limited upload to DoS any other user.
+</p>
+<ul><li> <b>Hub DoS</b>
+</li></ul>
+<p>By sending multiple searches all from one user, an attacker can exhaust any resource limit in the other users for this one specific user.
+</p><p>If the attacker creates searches from multiple users, the attacker could be able to trigger the total search reply resource limit of the clients in the hub. If one user's upload does not suffice, multiple clients can easily cooperate to do the same.
+</p><p><br/>
+<i>TRAFFIC MULTIPLICATION</i>
+</p><p>The multiplication term of 40 was determined as such:
+</p><p>A maximum of 10 search results per user <a class="external autonumber" href="http://dcplusplus.sourceforge.net/ADC.htm#_Toc96606394" rel="nofollow" title="http://dcplusplus.sourceforge.net/ADC.htm#_Toc96606394">[1]</a> and a multiplication related to size:
+</p><p>A search request of the form:
+</p><p>USCH FCID TCID TO&lt;token&gt; ++&lt;String&gt;
+</p><p>results in an answer:
+</p><p>URES TCID FCID SI&lt;size&gt; SL0 TO&lt;token&gt; FN&lt;filename+path&gt; TRNFT77MXDZCXNQBNKWVEA4Y7WBYMUEYOVM7VKTIY TD0
+</p><p>Search Length: 21 + sizeof(token) + sizeof (String)
+</p><p>Result Lenght: 73 + sizeof(token) + sizeof (size) + sizeof (filename+path)
+</p><p>Say we make the size of the token 8 bytes. we search for a small string, say in a scifi hub "star".
+Our search packet would be 33 bytes.
+The size of the replies are hard to determine. The filesize will range from 5-10 bytes: say we have an average of 7 bytes. Lets be gently and say filename+path are 50 bytes. This results in a reply packet of 130 bytes.
+</p><p>This means another reply multiplication of 4, easily!
+</p><p>Jove.
+</p><p><br/>
+</p>
+<ul><li> Your point about <b>Hub DoS</b> isn't very clear - you don't talk about UDP active clients responding through the hub when the searcher is UDP passive, but that is integral to the idea of triggering flood protection on the hub.  --<a href="/User_GargoyleMT">GargoyleMT</a> 12:06, 29 Sep 2005 (EDT)
+<ul><li> The <b>Hub Dos</b> would be created by <b>Client DoS</b>ing every user. You do not DoS the hub itself, only it's users. They can't do anything about it, nor can the hub. It requires a lot of bw or some cooperation with different clients. --<a href="/User_Jove">Jove</a> 07:23, 28 Oct 2005 (EDT)
+</li></ul>
+</li><li> The <b>Client DoS</b> is no real threat as a sound socket implementation will always simply drop excess UDP traffic. A continuous long-term attack could only reduce UDP search reliability on the network, which is questionable anyway at this point. --<a class="new disabled-chrome" href="#" title="Not available in this archive">FarCry</a> 16:32, 15 Oct 2005 (EDT)
+<ul><li> It <b>is</b> a problem. If I can send out 100kbit of udp packets, you would get something close to 4Mbit of downstream traffic in UDP search results, coming from all users on the hub. Even if all the other users would limit the amount of traffic they would send to one user (and thus limit the max amount of traffic I could send your way), it would still be hard for you to get any search results from them since they are already dropping requests they think come from you (send by me). And although your pc might not crash, you will have 4Mbit of downstream bw less and your client will have to process ALL UDP packets that reach it to filter out the search results it does want. So you are in the hub, but cannot search and your downloads are seriously slowed down. If I would also send you searches coming from random users in the hub, those would use up your upstream bw too. --<a href="/User_Jove">Jove</a> 07:23, 28 Oct 2005 (EDT)
+</li></ul>
+</li></ul>
+<ul><li> I believe this is a valid concern, I've changed the draft to warn about this and default to server broadcast searches in non-trusted environments. In trusted environments, this is still a valid bandwidth saver, and for example secure signing could make this a valid saver for semi/non-trusted environments as well, but that's for later...remove the resolved tag if you disagree. --<a href="/User_ATD">ATD</a>
+</li></ul>
+<a name="Nick_changes"></a><h2> Nick changes </h2>
+<p>Some propositions for the draft, regarding nick changes ("/nick") while staying connected.
+</p>
+<ul><li> Users should not be able to change nick to someone else's that is in the hub. The hub should return "STA 122" ("Nick taken") if someone tries to do this.
+</li></ul>
+<ul><li> Users should not be able to change nick to a nick which is registered by the hub. The hub should return "STA 121" ("Nick invalid") if someone tries to do this.
+</li></ul>
+<ul><li> Power-users (i.e. operators, hub owners or people in general with power) should not be able to force a nick change of a non-registered user. That is, not force a change for the non-registered user's nick to something else because the power-user want to have his/her nick. The hub should return "STA 122" ("Nick taken") if someone tries to do this. (This is ambigious if the first proposition is held firm.)
+</li></ul>
+<p>All status codes should be in the severity value of '1' as everything should be recoverable by the client.
+</p><p>Concerning if registered users should be allowed to change their nicks at all, is an implementation issue and doesn't need to be addressed in the specs. (That is, we don't need to discuss it here.) --<a class="archived-inert" href="#" title="Page not archived">Pretorian</a>
+</p>
+<ul><li> Those are all policy decisions, and hubs should decide them.  The ADC draft can make policy suggestions, but that's all it should do.  --<a href="/User_GargoyleMT">GargoyleMT</a> 14:35, 4 Oct 2005 (EDT)
+</li></ul>
+<ul><li> Well, in some way, this is already handled by the current ADC spec, no? If a client receives an error instead of it's INF reflected back, it should act accordingly...I'm considering adding a "nick reserved" error code though... --<a href="/User_ATD">ATD</a>
+</li></ul>
+<a name="CID_system_broken.3F"></a><h2> CID system broken? </h2>
+<p>The Client ID used throughout the protocol draft comes with several problems:
+</p>
+<ul><li> There is no incentive to stick to a single CID other than for the general benefit of the network. The well known "Nick Taken" or "ghost" situation is in fact only resolvable on the client side by changing the CID, unless the protocol offers alternatives. Changing one's CID regularly is also an easy way of reducing the number of overall uploads.
+<ul><li> CID or GUID which it was first called (in <a class="external text" href="http://murdoc.extatic.org/dctng/" rel="nofollow" title="http://murdoc.extatic.org/dctng/">DCTNG</a>) was meant to be the new identifier for hubs, which means if you change CID you will not be operator on your hub until you register your new CID, which also means it will be impractical to change CID. If a user doesn't want to upload files there are several other ways to prevent this. The "ghost" situation is solvable on the hub side. --<a class="new disabled-chrome" href="#" title="Not available in this archive">Dj_Offset</a> 01:23, 28 Nov 2005 (CET)
+<ul><li> The incentive to keep a CID by which you are registered is undisputed and I have no doubt that clients will support that by persistently storing it. The opposite situation arises for bans by CID, which makes functionality to change it on the fly or even automatically use a random one for each hub rather likely. I have yet to see a hub implementation that resolves "ghost" situations elegantly. --<a class="new disabled-chrome" href="#" title="Not available in this archive">FarCry</a> 16:16, 2 December 2005 (EST)
+</li></ul>
+</li></ul>
+</li></ul>
+<ul><li> A persistent user handle (for managing favorite user preferences, like auto-slots) is not the same as a source handle for a certain file. One intention of ADC was to solve NMDC's shortcomings that prevented a single client from providing different shares on different hubs. Referring to user and source by the same value would be counter-productive.
+<ul><li> That is why there is a "token" (or nonce) in the CTM command. Lookup the user and hub from the token. However using "VHOST" style shares was not one of the design goals behind the DCTNG initiative. --<a class="new disabled-chrome" href="#" title="Not available in this archive">Dj_Offset</a> 01:23, 28 Nov 2005 (CET)
+<ul><li> How does the token (which is valid for a single connection attempt) relate to the favorite user status (which is persistent)? --<a class="new disabled-chrome" href="#" title="Not available in this archive">FarCry</a> 16:16, 2 December 2005 (EST)
+</li></ul>
+</li></ul>
+</li></ul>
+<ul><li> The use of a single ID in each protocol command on all hubs suggests a global, long-lasting validity, which is hard to accomplish for a client and impossible to guarantee for a hub. As mentioned before, the only acceptable solution for a client to resolve CID conflicts is to generate a new CID for that specific hub. Therefor all client and hub software is forced to implement workarounds for situations in which a user's or source's CID differs across hubs and from local databases. This lack of reliability drastically limits the usefulness of the CID and lets the expense of 14 Bytes per protocol message look inappropriate. A much smaller local ID would be equally useful for a hub implementation and allow for a larger global ID (sent as part of the INF) range to reduce the chance of collisions.
+<ul><li> This is a question about probability, practicality and bandwidth. In the first <a class="external text" href="http://murdoc.extatic.org/dctng/dctng_0_3.html" rel="nofollow" title="http://murdoc.extatic.org/dctng/dctng_0_3.html">DCTNG</a> draft we had a 160bit GUID, which means the chance of an accidental collition is 1 in 1461501637330902918203684832716283019655932542976. This was <a class="external text" href="http://murdoc.extatic.org/dctng/dctng_0_4.html" rel="nofollow" title="http://murdoc.extatic.org/dctng/dctng_0_4.html">later</a> reduced to 128 bit, and 64bit in ADC (still 1 in 18446744073709551616). The bandwidth cost of 64 bits is another story. In case of an intentional collition, well how is this compared to nick hijacking which we already have? CID does not provide a safeguard against this, but hub logins do. Besides a CID is probably longer lasting than nick names. How do you propose doing download queue management if not by using a "constant" CID, we already know how broken nicknames are for this purpose in NMDC. --<a class="new disabled-chrome" href="#" title="Not available in this archive">Dj_Offset</a> 01:23, 28 Nov 2005 (CET)
+<ul><li> The chance for a collision is actually some orders of magnitude higher (you calculated the chance of someone else having your CID, not for an arbitrary collision) and would also be affected by the things I mentioned above (auto-randomization, CID bans). We also already had unintentional collisions in practice, because of a dc++ bug. However, I can't give you exact figures, but I know this: a wider ID is stronger and the current system compromises between strength and bandwidth-use, which is unnecessary, since there are alternatives. Most problems already exist with nicks being used for the same functionality (with the important difference that nicks are visible), of course, but the idea is hopefully not to create something new which comes with the same problems, but something better. --<a class="new disabled-chrome" href="#" title="Not available in this archive">FarCry</a> 16:16, 2 December 2005 (EST)
+</li></ul>
+</li></ul>
+</li></ul>
+<ul><li> Most importantly, the CID (other than a user's nick) is a mere internal entity, which should be of no concern to the end-user. A client software can only hide that detail, if the specifications allow for a flawless implementation. While a user may easily spot certain nick changes (for example from "Bob" to "TheGuyFormerlyKnownAsBob") and understand and react to any problems arising from it, failure based on a mismatch or unwanted match of some invisible internal value is hard to resolve and will most probably result in frustration: Some download won't start although "Bob" is clearly online (he installed the client on a new computer, which gave him a new CID) or that new guy mysteriously always gets an extra slot (because he snatched a friend's CID and uses their auto-slot). A user's system drive may suddenly break and although he memorized his password, he can't recall the CID by which he was registered in all his favorite hubs...
+</li></ul>
+<p><i>Solution proposal:</i>
+</p><p>First of all, the global identity of a client or user is of no significance for the hub's basic forwarding and broadcasting functionality. It imposes unnecessary depencies between network entities (clients and other hubs) which are not in control of eachother and therefor can't resolve problems in a satisfying manner. Instead of using the global ID for message routing, the hub should assign a local ID to each client connecting to the hub. A 24 or 32 bit wide integer should be sufficient for this. If necessary, this can be changed by a protocol extension. Variable-length encoding could preserve the message layout in that case.
+</p><p>The global ID should be divided into user and share/client ID, if the nick alone is not sufficient for the former. It (they) should be provided by the client as an INF field, giving it the opportunity to change it without disconnecting from the hub. The client ID should also be used to indicate the source in C-C UDP messages (alternatively, a combination of hub IP address and local ID could be used). This ID can have any desired width, because it has no impact on message lengths. A minimum of 128 bit would be recommended to further reduce the chance of collisions.
+</p><p>A future protocol extension could lay out rules for authentication of either ID between two clients or a hub and a client. This authentication mechanism can be networked together on a trust basis. Automatic registration upon the first login to a hub would subsequently harden the entire network against ID abuse and make it possible to build a credit system upon the global ID like other p2p systems already implement.
+--<a class="new disabled-chrome" href="#" title="Not available in this archive">FarCry</a> 18:13, 15 Oct 2005 (EDT)
+</p>
+<ul><li> What I proposed here actually solves none of the mentioned problems ;), but should enable backwards-compatible extensions, which then can improve things. Unless hubs and clients implement complex message translation functionality, the currently drafted system can't be used simultaneously with a different approach on the same hub. --<a class="new disabled-chrome" href="#" title="Not available in this archive">FarCry</a> 16:16, 2 December 2005 (EST)
+</li></ul>
+<ul><li>So now from slow Quicksilver some questions about the ID system. Shouldn't we avoid sending a pid even to the hub? A hubowner could allways use etheral to look at the pid? Wouldn't it be better to replace the CID/PID with a RSA public key? Also your MAC address will change with your Hardware, so you would have to store the MAC address anyway, if you want persistency. Usernames have their pros in Identification, they can be remembered! How will you be able to reidentify a user that changed his system? How will an Op Connect to a hub that uses two clients and would therefore have duplicate MAC? So to allow this I am shure many Clients will soon implement a spoofing function as workaround. A public RSA Key would be truly unique and easy to verify, also could be used for encryption of PMs, singing of salted passwords... --Quicksilver
+</li></ul>
+<a name="Unicode_Normalization_.5Bresolved_in_0.10.5D"></a><h2> Unicode Normalization <i>[resolved in 0.10]</i></h2>
+<ul><li> The unicode standard defines different ways to represent at character(composed, decomposed). e.g the swedish letter Ã¥ this could be represented both as U+00E5 and U+0061 U+030A which looks the same when displayed. In case of ADC this could lead to problems in some areas, specifically the login process and searches. If the hub and the client stores the password in different forms it will result in different hashes which would lead to "unexplained" errors that users probably wouldn't understand. Searching could be resolved using a lexicographic comparison, but it would probably be more expensive than a regular binary comparison.
+<ul><li> This is one of the things a CID would fix. -- <a class="new disabled-chrome" href="#" title="Not available in this archive">Dj_Offset</a> 01:26, 28 Nov 2005 (CET)
+</li></ul>
+</li></ul>
+<p><i>Solution proposal:</i>
+The draft should specify a normalization form that should be used for all communication. From my understanding one of the forms NFC/NFKC would be best suited for this. I would propose NFC to retain as much of the original formatting as possible.
+</p><p><a class="external text" href="http://www.unicode.org/reports/tr15/" rel="nofollow" title="http://www.unicode.org/reports/tr15/">more info and sample implementation code</a>
+</p><p>--<a class="new disabled-chrome" href="#" title="Not available in this archive">Trem</a> 16:24, 16 November 2005 (EST)
+</p><p>Normalization form C chosen. --<a href="/User_ATD">ATD</a>
+</p>
+<a name="Protocol_extensions_and_feature_announcement_.5BResolved_in_0.10.5D"></a><h2> Protocol extensions and feature announcement <i>[Resolved in 0.10]</i> </h2>
+<p>The signaling of support for certain protocol extensions in the current draft is handled by the SUP command, which is only meant to be exchanged between connected parties (message types C, H and I), which is sufficient as long as the negotiated feature relates to the current connection only (e.g. ZLIB compression). With REGX, the draft however already includes a feature proposal that affects routed traffic. A user could be interested in knowing how many other clients on the hub support that feature, to decide wether to search by regular expression or not. 
+</p><p>There are other features imaginable, which would only be useful if a client knew about support for them before establishing a connection. Secure client-to-client connections are an example for that and judging from DC++'s source code, a new INF parameter has been introduced to transport the necessary information. I think we might run out of descriptive or fitting 2-character combinations very soon, if every potential extension gets its own flag. There's also a risk of two extensions using the same parameter ID accidentally, because their designers are not aware of the other feature. Therefor it would be good to standardize feature announcement through INF parameters with a defined set of fields. I would suggest using one field for enabled support (e.g. "S+") and one for disabled support ("S-") to allow for easy early processing or even processing without awareness of the respective feature (see below). The field ID should be followed immediately by a feature name of fixed length (FourCC) or a name that is separated from additional feature parameters by a specified delimiter (e.g. ":") for the same reason.
+--<a class="new disabled-chrome" href="#" title="Not available in this archive">FarCry</a> 21:20, 17 December 2005 (EST)
+</p><p>SU field in INF --<a href="/User_ATD">ATD</a>
+</p>
+<a name="Subscriptions_.5BResolved_in_0.10.5D"></a><h2> Subscriptions <i>[Resolved in 0.10]</i> </h2>
+<p>Directly related to the signaling of feature support is the idea of broadcast subscriptions. It's not necessary to have them in the BASE specifications, but they can increase efficiency as an extension. A new message type could be introduced (e.g. S) that causes a broadcast of the command to all clients having a certain feature enabled. The feature name would be provided as the second parameter (after source CID) of the command. This way a regular expression search can be selectively forwarded only to the clients that can really process them (are supporting REGX). Or if a user doesn't want to unencrypted downloads, he doesn't have to search shares of users that don't offer secure connections.
+</p><p>Logical modifiers ("client does NOT support feature A") or even complete expressions ("client supports A OR (B AND NOT C)") would be nice, but can of course be left to an extension of the extension :).
+--<a class="new disabled-chrome" href="#" title="Not available in this archive">FarCry</a> 21:20, 17 December 2005 (EST)
+</p>
+<ul><li> qhub's already using the S type for server-only messages (to be sent to all hubs, but not to clients)... I'd rather not have to come up with a new letter :) --<a href="/User_Pseudo">Pseudo</a>
+</li><li> Type F added --<a href="/User_ATD">ATD</a>
+</li></ul>
+<p><br/>
+</p>
+<a name="Additional_Error_code.2C_Required_SUP_.5BResolved_in_0.10.5D"></a><h2> Additional Error code, Required SUP <i>[Resolved in 0.10]</i> </h2>
+<p>I think there more then one thinkable cases where you may need this error and where i think 
+"protocol error" isn't appropriate, because it's not specific enough.
+I would like to suggest the use of errorcode 44 as follows:
+</p><p>"44 Required feature missing, flag â€œFCâ€? specifies the FOURCC of the missing feature."
+</p><p>--<a class="new disabled-chrome" href="#" title="Not available in this archive">Pur</a> 05:40, 14 January 2006 (EST)
+</p><p>Added.
+--<a href="/User_ATD">ATD</a>
+</p>
+<a name="Local.2Fglobal_IDs_and_added_security_.5BResolved_in_0.10.5D"></a><h2> Local/global IDs and added security <i>[Resolved in 0.10]</i> </h2>
+<p>Since I now see hope for a separation of hub-local routing IDs and global client IDs, I'd like to summarize the changes to the protocol which seem to be appropriate to me for achieving this:
+</p>
+<ul><li> The source CID should be removed from the default message layout and source and target local routing IDs should be part of type-specific message layouts. I- and H-type messages don't need information about their origin, unless the protocol is meant to function in a connectionless scheme. The source CID is already redundant in the current draft, and routing IDs just make it a little more obvious.
+</li><li> The login procedure can stay at the same amount of round-trips, but there has to be a point at which the local ID for a connecting client is assigned by the hub. There are three possible solutions:
+</li></ul>
+<p>a) The hub sends the local ID of the client as an INF field in the first IINF.
+b) The hub sends one additional command (SID, for example) for this specific purpose only.
+c) The first client INF uses message type H and thus doesn't have to contain a source ID. The client figures his ID out from the BINFs, identifying his own by matching them against its global ID. Its local ID is the source ID parameter in that message.
+I dislike option a) very much, think that b) is acceptable, but favor c).
+</p>
+<ul><li> The INF needs one additional field for the global ID. I suggest "ID" for the parameter name. The global ID should be 192 bits binary as this makes accidental collisions very unlikely and is also the size of a standard Tiger hash (see below).
+</li></ul>
+<p>The local ID could be 20 bits wide for a zero-overhead base32 encoding or 32 bits wide for the smallest usable power of 2. I'm not sure which is better.
+</p><p>With this we get rid of the compromise between bandwidth cost and global ID size that the current CID system suffers from, but there's more: The 192 bit wide global ID could in fact be a hash over the client's identity data, effectively hiding it from other clients. In addition to the ID field, the client also provides the data from which it was generated in its initial INF to the hub. The hub would then check if ID and identity data match and strip the field from the INF before forwarding it to other clients (yes, intrusive, but it already does that with "OP", "HI" and "I4"). The hub would thus be the only entity a client would trust with its actual identity data, making it impossible for other clients to steal it. This may as well be defined as an extension to the more basic local/global ID system, but is simple enough to make it a BASE feature.
+</p><p>The identity data ("PP" for pass phrase?) could either be a variable-(but minimum-)length string of printable characters or base32 encoded binary data of a fixed size.
+</p><p>There's unfortunately no similarly easy way to remove the client-hub trust relationship as well, but extensions that introduce a third authentication party would fit in seamlessly, as (based on SUP) the client could simply replace the field with its identity data with one that contains information on how to verify the ID alternatively.
+--<a class="new disabled-chrome" href="#" title="Not available in this archive">FarCry</a> 18:46, 20 January 2006 (EST)
+</p><p>Fixed --<a href="/User_ATD">ATD</a>
+</p>
+<a name="Inconsistencies_between_the_draft_and_dc.2B.2B"></a><h2> Inconsistencies between the draft and dc++ </h2>
+<p>I think by following the current draft, it's impossible to send a Private Message in the name of the hub. The <b>MSG</b> field needs a <b>PM&lt;group-sid&gt;</b> flag to send a PM. But the hub has no SID. In fact, DC++ and ADCH++, and I think other softwares too use AAAA as a hub-sid, but it's specified nowhere, thus it's not a good idea to use that for PMing, since nothing guarantees that the client will receive it and can process the message. Despite of this, DC++ has a new "Ignore private messages from hub" option, which looks like a feature called for life by ADC. -- <a class="archived-inert" href="#" title="Page not archived">FleetCommand</a> 10:02, 20 October 2006 (CEST)
+</p>
+<dl><dd>You are mis-interpreting the meaing of a private message. A PM-field in a MSG means "send this message to a group or to a 'new' window (not main chat)". A private message means "send this message to only that user". Look at D and E without a PM-flag; The message will be only to one user, but will (should) appear in main chat. (Whether DC++ do [or not do] that, I don't know.) <a class="archived-inert" href="#" title="Page not archived">Pretorian</a> 17:08, 8 December 2006 (CET)
+<dl><dd>I'm not mis-interpreting. The meaning of a "Private message" is a "message in a new window, which is not the main chat" for me :) So you can see it's impossible to send a "message in a new window" when you're the hub. Despite of this, there is an optioin to ignore them in DC++ -- <a class="archived-inert" href="#" title="Page not archived">FleetCommand</a> 19:46, 8 December 2006 (CET)
+</dd></dl>
+</dd></dl>
+<a name="AJAX_for_chat.2Fstatus.2Fcontrol_.3F"></a><h2> AJAX for chat/status/control ? </h2>
+<p>I know this would mean a complete rewrite, and am really not expecting answers, but i'm postulating the question just in case someone finds it useful.
+</p><p>How 'bout separating dc in two? one part being the transfer engine, using plain old dc to setup and maintain transfers, and AJAX to send the filelist, communicate with the server, and for remote control too. On the other hand there would be an ajax GUI, accesible from a web browser, that allows users to chat, pm each other, do searches, browse filelists and add files to their queue.
+</p><p>some major advantages of this system would be:
+</p><p>the posibility of extending dc: since AJAX is extensible by definition, nothing else needs to be said.
+</p><p>taking load off the server: typical user and op commands (+whois, +kick, etc) are sent as text to the server, wich then must parse, validate and execute the command; causing a lot of server load (especially when the command has an invalid syntax, 'cause it must be resent, reparsed and revalidated). With AJAX validation could occur on the client, taking no load from the server. Then the command can be parsed into binary code and sent to the server who only needs to execute it, and as it is in binary format, execution would be extremely quick compared to old dc. Then the answer could simply be an index for an array sent to the client upon login, which would allow the full text answer for the command to be displayed after sending only a byte of info. Much less server load.
+</p><p>There are a lot more advantages but i'd like to keep it short. If you wish to take this direction, say so in here and I will more than joyfully help with the designing and development of the ajax side of the app
+</p><p>Best regards
+<i><small>—The preceding unsigned comment was added by <a class="new disabled-chrome" href="#" title="Not available in this archive">200.104.153.28</a> (<a class="new disabled-chrome" href="#" title="Not available in this archive">talk</a> • <a class="disabled-chrome" href="#" title="Page not archived">contribs</a>) 16:24, 24 November 2006  (UTC)</small></i>
+</p>
+<dl><dd>Is it safe to move validation of privileged commands to the user's end?  I also suspect you're overestimating the cost of parsing/validating those commands.  AJAX may have its place, but I don't know if those reasons are the best for using it.  --<a href="/User_GargoyleMT">GargoyleMT</a> 01:55, 28 November 2006 (CET)
+</dd></dl>
+<dl><dd><dl><dd>Hi! me again
+</dd><dd>what do you mean with validation of privileged commands? if it is that privileged commands could be faked from the user's side then maybe I didn't explain myself well. with validation I meant syntax validation, and besides, since it would be coded in ajax their wouldn't be any knowledge on the user's behalf of the commands, because the commandlist aswell as the syntax validation instructions would be sent to the user according to his priviledges, upon logon. And i'm not overestimating the cost of validation/parsing in that the message sent would weigh much less than the oldstyle dc way of sending stuff. If you think this isn't an issue then try setting up a dc server on a 512 DSL line =).
+</dd></dl>
+</dd></dl>
+<dl><dd><dl><dd>If you wish to further learn about how ajax (when properly coded) would help take the load off the server, then checkout www.eyeos.org. This is an online operating system, and their demo server serves about 70000 users worldwide from a pentium MMX 233 mHz server in spain (with 512 MB of RAM)
+</dd></dl>
+</dd></dl>
+<dl><dd><dl><dd>Greetz!--<a class="new disabled-chrome" href="#" title="Not available in this archive">Tijuana</a> 01:20, 2 December 2006 (CET)
+<dl><dd>I'm not familiar with AJAX, but the point is that hubs have to provide for client misbehavior and attempts at (protocol) abuse.  If AJAX can cope with that, good.  If so, you'll probably want to petition Arne directly.  There have been changes to ADC since the first draft was published, but nothing that extensive.  There are some 3rd party clients and hubs now too, so if you want it changed, lobby for it before too many implementations pop up.  --<a href="/User_GargoyleMT">GargoyleMT</a> 14:51, 6 December 2006 (CET)
+<dl><dd>Forgive my ignorance, but how would I contact arne and/or lobby for this? --<a class="new disabled-chrome" href="#" title="Not available in this archive">Tijuana</a> 19:38, 18 December 2006 (CET)
+<dl><dd>Email him.  His email address is in the header of each file in the source code, and you can also use the contact form on the <a class="external text" href="http://sf.net/projects/dcplusplus/" rel="nofollow" title="http://sf.net/projects/dcplusplus/">Sourceforge project page</a> and/or guess it from his user name there (@users.sourceforge.net). --<a href="/User_GargoyleMT">GargoyleMT</a> 15:09, 19 December 2006 (CET)
+</dd></dl>
+</dd></dl>
+</dd></dl>
+</dd></dl>
+</dd></dl>
+<a name="ADC_Hublist_format_-_Country_codes"></a><h2>ADC Hublist format - Country codes</h2>
+<p>If i think of it, it would be better if xml hublists would use a two letter country code (as specified in ISO 3166-1 alpha-2) and perhaps aswell the  exceptional reservations (eg.: XI could stand for International) that would enable clients to have tranlate the code into the language they want (as far i have seen its almost always just the english country names) and perhaps a minor merit that the size is lesser. <a href="/User_Ketsuron">Ketsuron</a> 17:11, 27 January 2007 (CET)
+</p>
+<!-- Saved in parser cache with key dcpp_mediawiki:pcache:idhash:1220-0!1!0!0!!en!2 and timestamp 20070204090516 -->
+
+<!-- end content -->
+<div class="visualClear"></div>
+</div>
+</div>
+</div>
+<div id="column-one">
+<div class="portlet" id="p-cactions">
+<h5>Views</h5>
+<ul>
+<li id="ca-nstab-main"><a href="/ADC">Article</a></li>
+<li class="selected" id="ca-talk"><a href="/Talk_ADC">Discussion</a></li>
+<li class="istalk" id="ca-edit"><a class="disabled-chrome" href="#" title="Not available in this archive">Edit</a></li>
+<li id="ca-addsection"><a class="disabled-chrome" href="#" title="Not available in this archive">+</a></li>
+<li id="ca-history"><a class="disabled-chrome" href="#" title="Not available in this archive">History</a></li>
+</ul>
+</div>
+<div class="portlet" id="p-personal">
+<h5>Personal tools</h5>
+<div class="pBody">
+<ul>
+<li id="pt-login"><a class="disabled-chrome" href="#" title="Not available in this archive">Log in / create account</a></li>
+</ul>
+</div>
+</div>
+<div class="portlet" id="p-logo">
+<a href="/" style=""></a>
+</div>
+
+<div class="portlet" id="p-navigation">
+<h5>Navigation</h5>
+<div class="pBody">
+<ul>
+<li id="n-mainpage"><a href="/">Main Page</a></li>
+<li id="n-currentevents"><a href="/DCppWiki_Current_events">Current events</a></li>
+<li id="n-recentchanges"><a class="disabled-chrome" href="#" title="Page not archived">Recent changes</a></li>
+<li id="n-randompage"><a class="disabled-chrome" href="#" title="Page not archived">Random page</a></li>
+<li id="n-help"><a href="/Help_Contents">Help</a></li>
+<li id="n-allpages"><a href="/Special_Allpages">All pages</a></li></ul>
+</div>
+</div>
+<div class="portlet" id="p-search">
+<h5><label for="searchInput">Search</label></h5>
+<div class="pBody" id="searchBody">
+<form action="/search" id="searchform" method="get"><div>
+<input accesskey="f" id="searchInput" name="search" type="text" value=""/>
+<input class="searchButton" id="searchGoButton" name="go" type="submit" value="Go"/> 
+				<input class="searchButton" name="fulltext" type="submit" value="Search"/>
+</div></form>
+</div>
+</div>
+<div class="portlet" id="p-tb">
+<h5>Toolbox</h5>
+<div class="pBody">
+<ul>
+<li id="t-whatlinkshere"><a class="disabled-chrome" href="#" title="Page not archived">What links here</a></li>
+<li id="t-recentchangeslinked"><a class="disabled-chrome" href="#" title="Page not archived">Related changes</a></li>
+<li id="t-upload"><a class="disabled-chrome" href="#" title="Page not archived">Upload file</a></li>
+<li id="t-specialpages"><a class="disabled-chrome" href="#" title="Page not archived">Special pages</a></li>
+<li id="t-print"><a class="disabled-chrome" href="#" title="Not available in this archive">Printable version</a></li> <li id="t-permalink"><a class="disabled-chrome" href="#" title="Not available in this archive">Permanent link</a></li> </ul>
+</div>
+</div>
+</div><!-- end of the left (by default at least) column -->
+<div class="visualClear"></div>
+<div id="footer"><div class="archive-note">This is a static archive of the <b>DCppWiki</b> (dcpp.net/wiki), the DC++ project wiki and NMDC protocol reference. It was reconstructed from <a href="https://web.archive.org/">Internet Archive</a> snapshots of 2005 to 2007, each page taken from its last good capture. Links to pages the archive never captured are shown <span style="color:#ba0000">red</span> and cannot be opened. The MonoBook skin CSS is the stock MediaWiki 1.6 file, since dcpp.net’s own copy was not archived.</div>
+<div id="f-poweredbyico"><a href="http://www.mediawiki.org/"><img alt="MediaWiki" src="/skin/common/images/poweredby_mediawiki_88x31.png"/></a></div>
+<ul id="f-list">
+<li id="lastmod"> This page was last modified 16:11, 27 January 2007.</li>
+<li id="viewcount">This page has been accessed 6,981 times.</li>
+<li id="privacy"><a href="/DCppWiki_Privacy_policy">Privacy policy</a></li>
+<li id="about"><a href="/DCppWiki_About">About DCppWiki</a></li>
+<li id="disclaimer"><a href="/DCppWiki_General_disclaimer">Disclaimers</a></li>
+</ul>
+</div>
+
+</div>
+<!-- Served by lilo in 0.22 secs. -->
+</body></html>

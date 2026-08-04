@@ -1,0 +1,131 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en" dir="ltr">
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta name="keywords" content="Unicode support,$GetNickList,$MyINFO,$NickList,ADC,Chat,Unicode support" />
+<link rel="shortcut icon" href="/favicon.ico" />
+		<title>Unicode support - DCppWiki</title>
+		<style type="text/css" media="screen,projection">/*<![CDATA[*/ @import "/wiki/skins/monobook/main.css?7"; /*]]>*/</style>
+		<link rel="stylesheet" type="text/css" media="print" href="/wiki/skins/common/commonPrint.css" />
+		<!--[if lt IE 5.5000]><style type="text/css">@import "/wiki/skins/monobook/IE50Fixes.css";</style><![endif]-->
+		<!--[if IE 5.5000]><style type="text/css">@import "/wiki/skins/monobook/IE55Fixes.css";</style><![endif]-->
+		<!--[if IE 6]><style type="text/css">@import "/wiki/skins/monobook/IE60Fixes.css";</style><![endif]-->
+		<!--[if IE 7]><style type="text/css">@import "/wiki/skins/monobook/IE70Fixes.css?1";</style><![endif]-->
+		<!--[if lt IE 7]><script type="text/javascript" src="/wiki/skins/common/IEFixes.js"></script>
+		<meta http-equiv="imagetoolbar" content="no" /><![endif]-->
+		<script type="text/javascript">var skin = 'monobook';var stylepath = '/wiki/skins';</script>
+		<script type="text/javascript" src="/wiki/skins/common/wikibits.js"><!-- wikibits js --></script>
+		<script type="text/javascript" src="/wiki/index.php?title=-&amp;action=raw&amp;gen=js"><!-- site js --></script>
+		<style type="text/css">/*<![CDATA[*/
+@import "/wiki/index.php?title=MediaWiki:Common.css&action=raw&ctype=text/css&smaxage=18000";
+@import "/wiki/index.php?title=MediaWiki:Monobook.css&action=raw&ctype=text/css&smaxage=18000";
+@import "/wiki/index.php?title=-&action=raw&gen=css&maxage=18000";
+/*]]>*/</style>
+		<!-- Head Scripts -->
+			</head>
+<body  class="ns-0 ltr">
+	<div id="globalWrapper">
+		<div id="column-content">
+	<div id="content">
+		<a name="top" id="top"></a>
+				<h1 class="firstHeading">Unicode support</h1>
+		<div id="bodyContent">
+			<h3 id="siteSub">From DCppWiki</h3>
+			<div id="contentSub"></div>
+									<div id="jump-to-nav">Jump to: <a href="#column-one">navigation</a>, <a href="#searchInput">search</a></div>			<!-- start content -->
+			<div class="metadata" id="historical" style="width: 95%; background: #ffffdd; border: 1px solid #aaaa88; margin: 0 auto; padding: 0 10px 0 10px; text-align: center;">
+<p><b>This article is obsolete. It contains information that is old and/or inaccurate, but is kept primarily for historical interest.</b><br />
+If you want to revive discussion regarding the subject, you may try using the  <a href="/wiki/index.php/Talk:Unicode_support" title="Talk:Unicode support">Talk page</a> (though your voice may not be heard).
+</p>
+</div>
+<p><i>Note: this proposal is largely irrelevant, as the new <a href="/wiki/index.php/ADC" title="ADC">ADC</a> protocol is designed to use UTF-8 from the ground up.</i>
+</p><p>(Note that this proposal is geared towards working over old unicode-unaware hubs. A proposal for aware hubs should probably let the hub communicate the choosen encoding for all clients in the hub, ie. forcing everyones encoding to be the same. This is, after all, a scenario which makes sense: clients should understand eachother, hence use the same encoding)
+</p><p>UTF-8 is US-ASCII clean/transparent, which is good. This allows UTF-8 to be readily used in <a href="/wiki/index.php/%24NickList" title="$NickList">$NickList</a>/<a href="/wiki/index.php/%24GetNickList" title="$GetNickList">$GetNickList</a>, <a href="/wiki/index.php/Chat" title="Chat">Chat</a> and <a href="/wiki/index.php/%24MyINFO" title="$MyINFO">$MyINFO</a> in current hubs.
+</p><p>The biggest problem is how to communicate the choice of encoding to other clients. Optimally, a client should know immediately on login to a hub, each clients used encoding, without any roundtrips to each client or other inefficient methods.
+</p><p>One proposed way to do unicode-flagged chat is:
+</p>
+<pre>&lt;<i>&lt;nick&gt;</i>&gt;<b>?</b><i>&lt;message&gt;</i>|
+</pre>
+<p>The <b>?</b> here is a special flag value. Current proposal is 0xA0, since this will make UTF-8 chat using US-ASCII look like normal chat, making it backwards compatible, but will on the other hand require unicode clients to decode the chat message in two steps, the nickname and the message part separately (well, depending on your decoder. Some will just ignore the invalid 0xA0 character, some will discard the entire string). Most current clients will send a space here, and wont allow the user to edit this position. The overall format of the message, including &lt;, &gt; and || will not change for UTF-8 encoded chat. This means no hub upgrade are needed, and unicode chat will look garbled to unicode-ignorant clients when using any character codes above 127, though its easy to detect a unicode message and discard that if the client doesnt support it. The 0xA0 flag will not be optimal for descr/nick encoding, since the client need not always chat at once after login.
+</p><p>Its also been said that the 0xA0 flag in chat should/could be used for CTCP instead of utf-8 chat. I think that might be a good idea, though using CTCP in mainchat to tell clients which encoding one is using for descr/nick doesnt seem very efficient to me, but it will work for chat (just like 0xA0) if embedding the chat into the ctcp message also.
+</p><p>Another way to do this is to use a bit in the "info-byte" of the MyINFO. The highest bit is afaik unused by nmdc, and not in use by any large quantity of people. Even if somebody uses it, this usage is probably more useful. Setting this bit means this client is using utf-8 in descr, nick and chat. This is the best method to do this, in terms of latency and bandwidth. The propagation of the MyINFO message is optimal for these kinds of flags.
+</p>
+<!-- Saved in parser cache with key dcpp_mediawiki:pcache:idhash:1061-0!1!0!0!!en!2 and timestamp 20061208143613 -->
+<div class="printfooter">
+Retrieved from "<a href="http://www.dcpp.net/wiki/index.php/Unicode_support">http://www.dcpp.net/wiki/index.php/Unicode_support</a>"</div>
+			<div id="catlinks"><p class='catlinks'><a href="/wiki/index.php?title=Special:Categories&amp;article=Unicode_support" title="Special:Categories">Category</a>: <span dir='ltr'><a href="/wiki/index.php/Category:Obsolete_articles" title="Category:Obsolete articles">Obsolete articles</a></span></p></div>			<!-- end content -->
+			<div class="visualClear"></div>
+		</div>
+	</div>
+		</div>
+		<div id="column-one">
+	<div id="p-cactions" class="portlet">
+		<h5>Views</h5>
+		<ul>
+				 <li id="ca-nstab-main" class="selected"><a href="/wiki/index.php/Unicode_support">Article</a></li>
+				 <li id="ca-talk"><a href="/wiki/index.php/Talk:Unicode_support">Discussion</a></li>
+				 <li id="ca-edit"><a href="/wiki/index.php?title=Unicode_support&amp;action=edit">Edit</a></li>
+				 <li id="ca-history"><a href="/wiki/index.php?title=Unicode_support&amp;action=history">History</a></li>
+		</ul>
+	</div>
+	<div class="portlet" id="p-personal">
+		<h5>Personal tools</h5>
+		<div class="pBody">
+			<ul>
+				<li id="pt-login"><a href="/wiki/index.php?title=Special:Userlogin&amp;returnto=Unicode_support">Log in / create account</a></li>
+			</ul>
+		</div>
+	</div>
+	<div class="portlet" id="p-logo">
+		<a style="background-image: url(/wiki/logo-135.png);" href="/wiki/index.php/Main_Page" title="Main Page"></a>
+	</div>
+	<script type="text/javascript"> if (window.isMSIE55) fixalpha(); </script>
+		<div class='portlet' id='p-navigation'>
+		<h5>Navigation</h5>
+		<div class='pBody'>
+			<ul>
+				<li id="n-mainpage"><a href="/wiki/index.php/Main_Page">Main Page</a></li>
+				<li id="n-currentevents"><a href="/wiki/index.php/DCppWiki:Current_events">Current events</a></li>
+				<li id="n-recentchanges"><a href="/wiki/index.php/Special:Recentchanges">Recent changes</a></li>
+				<li id="n-randompage"><a href="/wiki/index.php/Special:Random">Random page</a></li>
+				<li id="n-help"><a href="/wiki/index.php/Help:Contents">Help</a></li>
+			</ul>
+		</div>
+	</div>
+		<div id="p-search" class="portlet">
+		<h5><label for="searchInput">Search</label></h5>
+		<div id="searchBody" class="pBody">
+			<form action="/wiki/index.php/Special:Search" id="searchform"><div>
+				<input id="searchInput" name="search" type="text" accesskey="f" value="" />
+				<input type='submit' name="go" class="searchButton" id="searchGoButton"	value="Go" />&nbsp;
+				<input type='submit' name="fulltext" class="searchButton" value="Search" />
+			</div></form>
+		</div>
+	</div>
+	<div class="portlet" id="p-tb">
+		<h5>Toolbox</h5>
+		<div class="pBody">
+			<ul>
+				<li id="t-whatlinkshere"><a href="/wiki/index.php/Special:Whatlinkshere/Unicode_support">What links here</a></li>
+				<li id="t-recentchangeslinked"><a href="/wiki/index.php/Special:Recentchangeslinked/Unicode_support">Related changes</a></li>
+<li id="t-upload"><a href="/wiki/index.php/Special:Upload">Upload file</a></li>
+<li id="t-specialpages"><a href="/wiki/index.php/Special:Specialpages">Special pages</a></li>
+				<li id="t-print"><a href="/wiki/index.php?title=Unicode_support&amp;printable=yes">Printable version</a></li>				<li id="t-permalink"><a href="/wiki/index.php?title=Unicode_support&amp;oldid=3425">Permanent link</a></li>			</ul>
+		</div>
+	</div>
+		</div><!-- end of the left (by default at least) column -->
+			<div class="visualClear"></div>
+			<div id="footer">
+				<div id="f-poweredbyico"><a href="http://www.mediawiki.org/"><img src="/wiki/skins/common/images/poweredby_mediawiki_88x31.png" alt="MediaWiki" /></a></div>
+			<ul id="f-list">
+				<li id="lastmod"> This page was last modified 22:22, 26 November 2005.</li>
+				<li id="viewcount">This page has been accessed 980 times.</li>
+				<li id="privacy"><a href="/wiki/index.php/DCppWiki:Privacy_policy" title="DCppWiki:Privacy policy">Privacy policy</a></li>
+				<li id="about"><a href="/wiki/index.php/DCppWiki:About" title="DCppWiki:About">About DCppWiki</a></li>
+				<li id="disclaimer"><a href="/wiki/index.php/DCppWiki:General_disclaimer" title="DCppWiki:General disclaimer">Disclaimers</a></li>
+			</ul>
+		</div>
+	<script type="text/javascript"> if (window.runOnloadHook) runOnloadHook();</script>
+</div>
+<!-- Served by lilo in 0.11 secs. -->
+</body></html>

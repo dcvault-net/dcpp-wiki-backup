@@ -1,0 +1,139 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en" dir="ltr">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="KEYWORDS" content="Bloom Filter" />
+<meta name="robots" content="index,follow" />
+<link rel="shortcut icon" href="/favicon.ico" />
+    <title>Bloom Filter - DCppWiki</title>
+    <style type="text/css" media="screen,projection">/*<![CDATA[*/ @import "/wiki/skins/monobook/main.css"; /*]]>*/</style>
+    <link rel="stylesheet" type="text/css" media="print" href="/wiki/skins/common/commonPrint.css" />
+    <!--[if lt IE 5.5000]><style type="text/css">@import "/wiki/skins/monobook/IE50Fixes.css";</style><![endif]-->
+    <!--[if IE 5.5000]><style type="text/css">@import "/wiki/skins/monobook/IE55Fixes.css";</style><![endif]-->
+    <!--[if gte IE 6]><style type="text/css">@import "/wiki/skins/monobook/IE60Fixes.css";</style><![endif]-->
+    <!--[if lt IE 7]><script type="text/javascript" src="/wiki/skins/common/IEFixes.js"></script>
+    <meta http-equiv="imagetoolbar" content="no" /><![endif]-->
+    <script type="text/javascript" src="/wiki/index.php?title=-&amp;action=raw&amp;gen=js"></script>    <script type="text/javascript" src="/wiki/skins/common/wikibits.js"></script>
+    <style type="text/css">/*<![CDATA[*/
+@import "/wiki/index.php?title=MediaWiki:Monobook.css&action=raw&ctype=text/css&smaxage=18000";
+@import "/wiki/index.php?title=-&action=raw&gen=css&maxage=18000";
+/*]]>*/</style>              </head>
+  <body                 class="ns-0">
+    <div id="globalWrapper">
+      <div id="column-content">
+	<div id="content">
+	  <a name="top" id="top"></a>
+	  	  <h1 class="firstHeading">Bloom Filter</h1>
+	  <div id="bodyContent">
+	    <h3 id="siteSub">From DCppWiki</h3>
+	    <div id="contentSub"></div>
+	    	    	    <!-- start content -->
+	    <p>One of the larger bandwidth consumers of a hub is search propagation, due to its frequency and broadcast nature. <b>Bloom filters</b> provide one method of mitigating that issue.
+</p>
+<table id='toc' class='toc'><tr><td><div id='toctitle'><h2>Contents</h2></div>
+<ul>
+<li class='toclevel-1'><a href="#Bloom_Filters_and_DC"><span class="tocnumber">1</span> <span class="toctext">Bloom Filters and DC</span></a></li>
+<li class='toclevel-1'><a href="#Substring_considerations"><span class="tocnumber">2</span> <span class="toctext">Substring considerations</span></a></li>
+<li class='toclevel-1'><a href="#Optimal_n-gram_length"><span class="tocnumber">3</span> <span class="toctext">Optimal n-gram length</span></a></li>
+<li class='toclevel-1'><a href="#Interaction_with_hashes"><span class="tocnumber">4</span> <span class="toctext">Interaction with hashes</span></a></li>
+<li class='toclevel-1'><a href="#Hub-side_treatment"><span class="tocnumber">5</span> <span class="toctext">Hub-side treatment</span></a></li>
+<li class='toclevel-1'><a href="#Protocol_Implementation"><span class="tocnumber">6</span> <span class="toctext">Protocol Implementation</span></a></li>
+</ul>
+</td></tr></table>
+<p><script type="text/javascript"> if (window.showTocToggle) { var tocShowText = "show"; var tocHideText = "hide"; showTocToggle(); } </script>
+</p>
+<div class="editsection" style="float:right;margin-left:5px;">[<a href="/wiki/index.php?title=Bloom_Filter&amp;action=edit&amp;section=1" title="Bloom Filter">edit</a>]</div><a name="Bloom_Filters_and_DC"></a><h2>Bloom Filters and DC</h2>
+<p>Bloom filters are a way of summarizing the content of a set by hashing its elements' values into a specified codomain with a range designed to allow for easy manipulation, and enabling a bit in an array at the resulting index. They provide approximate set membership information. By applying this to a user's share, a hub can refrain from sending a search to that user when he's guaranteed not to respond due to a lack of matching files; Bloom filters may exhibit false positives but not false negatives.
+</p>
+<div class="editsection" style="float:right;margin-left:5px;">[<a href="/wiki/index.php?title=Bloom_Filter&amp;action=edit&amp;section=2" title="Bloom Filter">edit</a>]</div><a name="Substring_considerations"></a><h2>Substring considerations</h2>
+<p>The description of bloom filters above neglects that DC's searches are of a (multiple, but that's not a problem) substring nature. Accordingly, the standard bloom filter will not function. This may be solved by splitting search terms into n-grams, these being all of the substrings of length n in a search term (the word "palindromes"'s n-grams might be palin, alind, lindr, indro, ndrom, drome, and romes for n = 5, for example). When adding a term to the bloom filter table, add all of those n-grams. When checking for a term's presence, check for all of the n-grams as well.
+</p>
+<div class="editsection" style="float:right;margin-left:5px;">[<a href="/wiki/index.php?title=Bloom_Filter&amp;action=edit&amp;section=3" title="Bloom Filter">edit</a>]</div><a name="Optimal_n-gram_length"></a><h2>Optimal n-gram length</h2>
+<p>Simulations of varying values of n have shown that for diverse workloads, n = 5 is optimal, and n = 4 is quite close.
+</p>
+<div class="editsection" style="float:right;margin-left:5px;">[<a href="/wiki/index.php?title=Bloom_Filter&amp;action=edit&amp;section=4" title="Bloom Filter">edit</a>]</div><a name="Interaction_with_hashes"></a><h2>Interaction with hashes</h2>
+<p>Hashes behave quite differently than other DC search terms, in that they're not substrings. Thus, one should only insert the hashes of entire hash strings.
+</p><p>File-hashes also use up <i>much</i> more space in a table than hashes from text-strings do: text-string n-grams will have a few, out of all possible n-grams, common occurences, while file-hashes are random, so storing file-hashes (atleast in the same table as for text) is not a good idea.
+</p>
+<div class="editsection" style="float:right;margin-left:5px;">[<a href="/wiki/index.php?title=Bloom_Filter&amp;action=edit&amp;section=5" title="Bloom Filter">edit</a>]</div><a name="Hub-side_treatment"></a><h2>Hub-side treatment</h2>
+<p>A hub should store the Bloom filter tables for each connected client, and verify that that client might potentially respond to a search query before forwarding it a search. It should assume an initially completely-filled table, so that clients which don't send it a bloom filter still receive all searches.
+</p>
+<div class="editsection" style="float:right;margin-left:5px;">[<a href="/wiki/index.php?title=Bloom_Filter&amp;action=edit&amp;section=6" title="Bloom Filter">edit</a>]</div><a name="Protocol_Implementation"></a><h2>Protocol Implementation</h2>
+<p>The client should specify in its <a href="/wiki/index.php/%24Supports" title="$Supports">$Supports</a> command that it supports bloom filtering. A hub wishing to use that to its advantage should then send reply with its own Supports noting that it too agrees to use Bloom filters, and  the  size of the tables it's expecting to receive. From then on, any change in shares by the client should be signalled to the hub via  xor-updates from the last one sent.
+</p>
+<!-- Saved in parser cache with key dcpp_mediawiki:pcache:idhash:943-0!1!0!0!!en!2 and timestamp 20060526153308 -->
+<div class="printfooter">
+Retrieved from "<a href="http://www.dcpp.net/wiki/index.php/Bloom_Filter">http://www.dcpp.net/wiki/index.php/Bloom_Filter</a>"</div>
+	    <div id="catlinks"><p class='catlinks'><a href="/wiki/index.php?title=Special:Categories&amp;article=Bloom_Filter" title="Special:Categories">Categories</a>: <a href="/wiki/index.php/Category:Proposals" title="Category:Proposals">Proposals</a></p></div>	    <!-- end content -->
+	    <div class="visualClear"></div>
+	  </div>
+	</div>
+      </div>
+      <div id="column-one">
+	<div id="p-cactions" class="portlet">
+	  <h5>Views</h5>
+	  <ul>
+	    <li id="ca-nstab-main"
+	       class="selected"	       ><a href="/wiki/index.php/Bloom_Filter">Article</a></li><li id="ca-talk"
+	       	       ><a href="/wiki/index.php/Talk:Bloom_Filter">Discussion</a></li><li id="ca-edit"
+	       	       ><a href="/wiki/index.php?title=Bloom_Filter&amp;action=edit">Edit</a></li><li id="ca-history"
+	       	       ><a href="/wiki/index.php?title=Bloom_Filter&amp;action=history">History</a></li>	  </ul>
+	</div>
+	<div class="portlet" id="p-personal">
+	  <h5>Personal tools</h5>
+	  <div class="pBody">
+	    <ul>
+	    <li id="pt-login"><a href="/wiki/index.php?title=Special:Userlogin&amp;returnto=Bloom_Filter">Create an account or log in</a></li>	    </ul>
+	  </div>
+	</div>
+	<div class="portlet" id="p-logo">
+	  <a style="background-image: url(/wiki/logo-135.png);"
+	    href="/wiki/index.php/Main_Page"
+	    title="Main Page"></a>
+	</div>
+	<script type="text/javascript"> if (window.isMSIE55) fixalpha(); </script>
+		<div class='portlet' id='p-navigation'>
+	  <h5>Navigation</h5>
+	  <div class='pBody'>
+	    <ul>
+	    	      <li id="n-mainpage"><a href="/wiki/index.php/Main_Page">Main Page</a></li>
+	     	      <li id="n-currentevents"><a href="/wiki/index.php/DCppWiki:Current_events">Current events</a></li>
+	     	      <li id="n-recentchanges"><a href="/wiki/index.php/Special:Recentchanges">Recent changes</a></li>
+	     	      <li id="n-randompage"><a href="/wiki/index.php/Special:Random">Random page</a></li>
+	     	      <li id="n-help"><a href="/wiki/index.php/Help:Contents">Help</a></li>
+	     	    </ul>
+	  </div>
+	</div>
+		<div id="p-search" class="portlet">
+	  <h5><label for="searchInput">Search</label></h5>
+	  <div class="pBody">
+	    <form name="searchform" action="/wiki/index.php/Special:Search" id="searchform">
+	      <input id="searchInput" name="search" type="text"
+	        accesskey="f" value="" />
+	      <input type='submit' name="go" class="searchButton" id="searchGoButton"
+	        value="Go"
+	        />&nbsp;<input type='submit' name="fulltext"
+	        class="searchButton"
+	        value="Search" />
+	    </form>
+	  </div>
+	</div>
+	<div class="portlet" id="p-tb">
+	  <h5>Toolbox</h5>
+	  <div class="pBody">
+	    <ul>
+		  		  <li id="t-whatlinkshere"><a href="/wiki/index.php/Special:Whatlinkshere/Bloom_Filter">What links here</a></li>
+		  		  <li id="t-recentchangeslinked"><a href="/wiki/index.php/Special:Recentchangeslinked/Bloom_Filter">Related changes</a></li>
+		                	      	      	      	      	      	      	      <li id="t-upload"><a href="/wiki/index.php/Special:Upload">Upload file</a></li>	      	      <li id="t-specialpages"><a href="/wiki/index.php/Special:Specialpages">Special pages</a></li>	      	      	      <li id="t-print"><a href="/wiki/index.php?title=Bloom_Filter&amp;amp%3Bcurid=943&amp;amp%3Baction=history&amp;printable=yes">Printable version</a></li>
+	      	    </ul>
+	  </div>
+	</div>
+	      </div><!-- end of the left (by default at least) column -->
+      <div class="visualClear"></div>
+      <div id="footer">
+    <div id="f-poweredbyico"><a href="http://www.mediawiki.org/"><img src="/wiki/skins/common/images/poweredby_mediawiki_88x31.png" alt="MediaWiki" /></a></div>		<ul id="f-list">
+	  <li id="f-lastmod"> This page was last modified 16:00, 24 April 2006.</li>	  <li id="f-viewcount">This page has been accessed 442 times.</li>	  	  	  	  <li id="f-about"><a href="/wiki/index.php/DCppWiki:About" title="DCppWiki:About">About DCppWiki</a></li>	  <li id="f-disclaimer"><a href="/wiki/index.php/DCppWiki:General_disclaimer" title="DCppWiki:General disclaimer">Disclaimers</a></li>	  	</ul>
+      </div>
+    </div>
+    <!-- Served by brig.tchserver.net in 0.46 secs. -->  </body>
+</html>

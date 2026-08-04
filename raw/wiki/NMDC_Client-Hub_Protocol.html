@@ -1,0 +1,342 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en" dir="ltr">
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+		<meta name="keywords" content="NMDC Client-Hub Protocol,$BadPass,$BotINFO,$BotList,$Capabilities,$Close,$ConnectToMe,$FeaturedNetworks,$ForceMove,$GetINFO,$GetNickList" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="search" type="application/opensearchdescription+xml" href="/wiki/opensearch_desc.php" title="DCppWiki (English)" />
+		<title>NMDC Client-Hub Protocol - DCppWiki</title>
+		<style type="text/css" media="screen,projection">/*<![CDATA[*/ @import "/wiki/skins/monobook/main.css?42b"; /*]]>*/</style>
+		<link rel="stylesheet" type="text/css" media="print" href="/wiki/skins/common/commonPrint.css?42b" />
+		<link rel="stylesheet" type="text/css" media="handheld" href="/wiki/skins/monobook/handheld.css?42b" />
+		<!--[if lt IE 5.5000]><style type="text/css">@import "/wiki/skins/monobook/IE50Fixes.css?42b";</style><![endif]-->
+		<!--[if IE 5.5000]><style type="text/css">@import "/wiki/skins/monobook/IE55Fixes.css?42b";</style><![endif]-->
+		<!--[if IE 6]><style type="text/css">@import "/wiki/skins/monobook/IE60Fixes.css?42b";</style><![endif]-->
+		<!--[if IE 7]><style type="text/css">@import "/wiki/skins/monobook/IE70Fixes.css?42b";</style><![endif]-->
+		<!--[if lt IE 7]><script type="text/javascript" src="/wiki/skins/common/IEFixes.js?42b"></script>
+		<meta http-equiv="imagetoolbar" content="no" /><![endif]-->
+		
+		<script type= "text/javascript">/*<![CDATA[*/
+var skin = "monobook";
+var stylepath = "/wiki/skins";
+var wgArticlePath = "/wiki/index.php/$1";
+var wgScriptPath = "/wiki";
+var wgServer = "http://dcpp.net";
+var wgCanonicalNamespace = "";
+var wgCanonicalSpecialPageName = false;
+var wgNamespaceNumber = 0;
+var wgPageName = "NMDC_Client-Hub_Protocol";
+var wgTitle = "NMDC Client-Hub Protocol";
+var wgArticleId = "951";
+var wgIsArticle = true;
+var wgUserName = null;
+var wgUserLanguage = "en";
+var wgContentLanguage = "en";
+var wgBreakFrames = false;
+var wgCurRevisionId = "5149";
+/*]]>*/</script>
+                
+		<script type="text/javascript" src="/wiki/skins/common/wikibits.js?42b"><!-- wikibits js --></script>
+		<script type="text/javascript" src="/wiki/index.php?title=-&amp;action=raw&amp;gen=js"><!-- site js --></script>
+		<style type="text/css">/*<![CDATA[*/
+@import "/wiki/index.php?title=MediaWiki:Common.css&usemsgcache=yes&action=raw&ctype=text/css&smaxage=18000";
+@import "/wiki/index.php?title=MediaWiki:Monobook.css&usemsgcache=yes&action=raw&ctype=text/css&smaxage=18000";
+@import "/wiki/index.php?title=-&action=raw&gen=css&maxage=18000";
+/*]]>*/</style>
+		<!-- Head Scripts -->
+			</head>
+<body  class="mediawiki ns-0 ltr page-NMDC_Client-Hub_Protocol">
+	<div id="globalWrapper">
+		<div id="column-content">
+	<div id="content">
+		<a name="top" id="top"></a>
+				<h1 class="firstHeading">NMDC Client-Hub Protocol</h1>
+		<div id="bodyContent">
+			<h3 id="siteSub">From DCppWiki</h3>
+			<div id="contentSub"></div>
+									<div id="jump-to-nav">Jump to: <a href="#column-one">navigation</a>, <a href="#searchInput">search</a></div>			<!-- start content -->
+			<table id="toc" class="toc" summary="Contents"><tr><td><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1"><a href="#Standard_Client-Hub_protocol"><span class="tocnumber">1</span> <span class="toctext">Standard Client-Hub protocol</span></a></li>
+<li class="toclevel-1"><a href="#Extensions"><span class="tocnumber">2</span> <span class="toctext">Extensions</span></a>
+<ul>
+<li class="toclevel-2"><a href="#DC.2B.2B_extensions"><span class="tocnumber">2.1</span> <span class="toctext">DC++ extensions</span></a></li>
+<li class="toclevel-2"><a href="#BCDC.2B.2B_extensions"><span class="tocnumber">2.2</span> <span class="toctext">BCDC++ extensions</span></a></li>
+<li class="toclevel-2"><a href="#Proposals"><span class="tocnumber">2.3</span> <span class="toctext">Proposals</span></a></li>
+</ul>
+</li>
+</ul>
+</td></tr></table><script type="text/javascript"> if (window.showTocToggle) { var tocShowText = "show"; var tocHideText = "hide"; showTocToggle(); } </script>
+<a name="Standard_Client-Hub_protocol"></a><h2><span class="editsection">[<a href="/wiki/index.php?title=NMDC_Client-Hub_Protocol&amp;action=edit&amp;section=1" title="Edit section: Standard Client-Hub protocol">edit</a>]</span> <span class="mw-headline">Standard Client-Hub protocol</span></h2>
+<table border="1" cellpadding="5" cellspacing="0" class="wikitable">
+<tr>
+<th>Command
+</th><th>Origin
+</th><th>Description
+</th></tr>
+<tr>
+<td><a href="/wiki/index.php/Chat" title="Chat">&lt;&gt;</a>
+</td><td>both
+</td><td>Send a chat message to all users.
+</td></tr>
+<tr>
+<td><a href="/wiki/index.php/%24BadPass" title="$BadPass">$BadPass</a>
+</td><td>hub
+</td><td>The supplied password was invalid.
+</td></tr>
+<tr>
+<td><a href="/wiki/index.php/%24Close" title="$Close">$Close</a>
+</td><td>client
+</td><td>Request the hub to disconnect a user.
+</td></tr>
+<tr>
+<td><a href="/wiki/index.php/%24ConnectToMe" title="$ConnectToMe">$ConnectToMe</a>
+</td><td>both
+</td><td>Request someone to connect to you.
+</td></tr>
+<tr>
+<td><a href="/wiki/index.php/%24ForceMove" title="$ForceMove">$ForceMove</a>
+</td><td>hub
+</td><td>Ask the client to redirect a user to a different hub.
+</td></tr>
+<tr>
+<td><a href="/wiki/index.php/%24GetINFO" title="$GetINFO">$GetINFO</a>
+</td><td>client
+</td><td>Request someone's <a href="/wiki/index.php/%24MyINFO" title="$MyINFO">$MyINFO</a>.
+</td></tr>
+<tr>
+<td><a href="/wiki/index.php/%24GetNickList" title="$GetNickList">$GetNickList</a>
+</td><td>client
+</td><td>Request the <a href="/wiki/index.php/%24NickList" title="$NickList">$NickList</a> and <a href="/wiki/index.php/%24OpList" title="$OpList">$OpList</a>.
+</td></tr>
+<tr>
+<td><a href="/wiki/index.php/%24GetPass" title="$GetPass">$GetPass</a>
+</td><td>hub
+</td><td>The specified nickname is registered, ask for the password.
+</td></tr>
+<tr>
+<td><a href="/wiki/index.php/%24Hello" title="$Hello">$Hello</a>
+</td><td>both
+</td><td>Used to announce to everyone (including you) that you are logged on.
+</td></tr>
+<tr>
+<td><a href="/wiki/index.php/%24HubIsFull" title="$HubIsFull">$HubIsFull</a>
+</td><td>hub
+</td><td>States that the hub is full and the client cannot join it.
+</td></tr>
+<tr>
+<td><a href="/wiki/index.php/%24HubName" title="$HubName">$HubName</a>
+</td><td>hub
+</td><td>Specifies a name/description for the hub.
+</td></tr>
+<tr>
+<td><a href="/wiki/index.php/%24Key" title="$Key">$Key</a>
+</td><td>client
+</td><td>The response to the <a href="/wiki/index.php/%24Lock" title="$Lock">$Lock</a> command; see: <a href="/wiki/index.php/LockToKey" title="LockToKey">LockToKey</a>.
+</td></tr>
+<tr>
+<td><a href="/wiki/index.php/%24Kick" title="$Kick">$Kick</a>
+</td><td>client
+</td><td>Request that the hub kick target user.
+</td></tr>
+<tr>
+<td><a href="/wiki/index.php/%24Lock" title="$Lock">$Lock</a>
+</td><td>hub
+</td><td>The first part of the <a href="/wiki/index.php/Client-Hub_Handshake" title="Client-Hub Handshake">Client-Hub Handshake</a>.
+</td></tr>
+<tr>
+<td><a href="/wiki/index.php/%24LogedIn" title="$LogedIn">$LogedIn</a>
+</td><td>hub
+</td><td>Indicates that current user is an operator.
+</td></tr>
+<tr>
+<td><a href="/wiki/index.php/%24MyINFO" title="$MyINFO">$MyINFO</a>
+</td><td>both
+</td><td>Contains details about users (share size / connection type / description / email).
+</td></tr>
+<tr>
+<td><a href="/wiki/index.php/%24MyPass" title="$MyPass">$MyPass</a>
+</td><td>client
+</td><td>Send the password for the current account.
+</td></tr>
+<tr>
+<td><a href="/wiki/index.php/%24MultiConnectToMe" title="$MultiConnectToMe">$MultiConnectToMe</a>
+</td><td>client
+</td><td>Request someone from a linked hub to connect to you.
+</td></tr>
+<tr>
+<td><a href="/wiki/index.php/%24MultiSearch" title="$MultiSearch">$MultiSearch</a>
+</td><td>both
+</td><td>Search the hub and linked hubs for files.
+</td></tr>
+<tr>
+<td><a href="/wiki/index.php/%24NickList" title="$NickList">$NickList</a>
+</td><td>hub
+</td><td>A list of all users who are online.
+</td></tr>
+<tr>
+<td><a href="/wiki/index.php/%24OpForceMove" title="$OpForceMove">$OpForceMove</a>
+</td><td>client
+</td><td>Request the hub to send a redirect to a user.
+</td></tr>
+<tr>
+<td><a href="/wiki/index.php/%24OpList" title="$OpList">$OpList</a>
+</td><td>hub
+</td><td>A list of all online Operators.
+</td></tr>
+<tr>
+<td><a href="/wiki/index.php/%24Quit" title="$Quit">$Quit</a>
+</td><td>hub
+</td><td>Announce that a user has left the hub.
+</td></tr>
+<tr>
+<td><a href="/wiki/index.php/%24RevConnectToMe" title="$RevConnectToMe">$RevConnectToMe</a>
+</td><td>both
+</td><td>Request someone to send you a <a href="/wiki/index.php/%24ConnectToMe" title="$ConnectToMe">$ConnectToMe</a> (used for passive users).
+</td></tr>
+<tr>
+<td><a href="/wiki/index.php/%24Search" title="$Search">$Search</a>
+</td><td>both
+</td><td>Initiate a search.
+</td></tr>
+<tr>
+<td><a href="/wiki/index.php/%24SR" title="$SR">$SR</a>
+</td><td>both
+</td><td>Search result matching previous search.
+</td></tr>
+<tr>
+<td><a href="/wiki/index.php/%24To" title="$To">$To</a>
+</td><td>both
+</td><td>A private message from one user to another.
+</td></tr>
+<tr>
+<td><a href="/wiki/index.php/%24ValidateDenide" title="$ValidateDenide">$ValidateDenide</a>
+</td><td>hub
+</td><td>The hub rejects the client's requested nickname.
+</td></tr>
+<tr>
+<td><a href="/wiki/index.php/%24ValidateNick" title="$ValidateNick">$ValidateNick</a>
+</td><td>client
+</td><td>The client requests a particular nickname.
+</td></tr>
+<tr>
+<td><a href="/wiki/index.php/%24Version" title="$Version">$Version</a>
+</td><td>client
+</td><td>Version number of the protocol in use
+</td></tr></table>
+<a name="Extensions"></a><h2><span class="editsection">[<a href="/wiki/index.php?title=NMDC_Client-Hub_Protocol&amp;action=edit&amp;section=2" title="Edit section: Extensions">edit</a>]</span> <span class="mw-headline">Extensions</span></h2>
+<ul><li> <a href="/wiki/index.php/%24UserIP" title="$UserIP">$UserIP</a> (hub and client)
+</li><li> <a href="/wiki/index.php/%24BotINFO" title="$BotINFO">$BotINFO</a> &amp; <a href="/wiki/index.php/%24HubINFO" title="$HubINFO">$HubINFO</a> (client) &amp; (hub)
+</li><li> <a href="/wiki/index.php/%24UserCommand" title="$UserCommand">$UserCommand</a> (hub)
+</li><li> <a href="/wiki/index.php/%24HubTopic" title="$HubTopic">$HubTopic</a> (hub)
+</li><li> <a href="/wiki/index.php/%24Capabilities" title="$Capabilities">$Capabilities</a> (hub)
+</li><li> <a href="/wiki/index.php/%24BotList" title="$BotList">$BotList</a> (hub)
+</li><li> <a href="/wiki/index.php/%24FeaturedNetworks" title="$FeaturedNetworks">$FeaturedNetworks</a>
+</li></ul>
+<a name="DC.2B.2B_extensions"></a><h3><span class="editsection">[<a href="/wiki/index.php?title=NMDC_Client-Hub_Protocol&amp;action=edit&amp;section=3" title="Edit section: DC++ extensions">edit</a>]</span> <span class="mw-headline">DC++ extensions</span></h3>
+<ul><li> <a href="/wiki/index.php/%24Supports" title="$Supports">$Supports</a> (hub and client)
+<ul><li> <a href="/wiki/index.php/UserCommand" title="UserCommand">UserCommand</a>
+</li><li> <a href="/wiki/index.php/NoGetINFO" title="NoGetINFO">NoGetINFO</a>
+</li><li> <a href="/wiki/index.php/UserIP2" title="UserIP2">UserIP2</a>
+</li><li> <a href="/wiki/index.php/NoHello" title="NoHello">NoHello</a>
+</li><li> <a href="/wiki/index.php/GetZBlock" title="GetZBlock">GetZBlock</a>
+</li><li> <a href="/wiki/index.php/TTHSearch" title="TTHSearch">TTHSearch</a>
+</li></ul>
+</li></ul>
+<a name="BCDC.2B.2B_extensions"></a><h3><span class="editsection">[<a href="/wiki/index.php?title=NMDC_Client-Hub_Protocol&amp;action=edit&amp;section=4" title="Edit section: BCDC++ extensions">edit</a>]</span> <span class="mw-headline">BCDC++ extensions</span></h3>
+<ul><li> <a href="/wiki/index.php/TTH_Hash" title="TTH Hash">TTH Hash</a> (detailed, also client-to-client)
+</li></ul>
+<a name="Proposals"></a><h3><span class="editsection">[<a href="/wiki/index.php?title=NMDC_Client-Hub_Protocol&amp;action=edit&amp;section=5" title="Edit section: Proposals">edit</a>]</span> <span class="mw-headline">Proposals</span></h3>
+<ul><li> <a href="/wiki/index.php/CTCP" title="CTCP">CTCP</a>
+</li><li> <a href="/wiki/index.php/Bloom_Filter" title="Bloom Filter">Bloom Filter</a>
+</li><li> <a href="/wiki/index.php/QuickList" title="QuickList">QuickList</a> (hub - deprecated)
+</li><li> Replacement protocol: <a href="/wiki/index.php/ADC" title="ADC">ADC</a>
+</li><li> <a href="/wiki/index.php/Unicode_support" title="Unicode support">Unicode_support</a>
+</li><li> <a href="/wiki/index.php/HubConfig" title="HubConfig">HubConfig</a> (hub, to communicate hub configuration options to clients)
+</li><li> <a href="/wiki/index.php/%24Z" title="$Z">ZLine</a> (ZLib compression of hub-client communication.
+</li><li> <a href="/wiki/index.php/ChatOnly" title="ChatOnly">ChatOnly</a>
+</li><li> <a href="/wiki/index.php/ViewportOptions" title="ViewportOptions">ViewportOptions</a>
+</li></ul>
+
+<!-- Saved in parser cache with key dcpp_mediawiki:pcache:idhash:951-0!1!0!!en!2 and timestamp 20070213031413 -->
+<div class="printfooter">
+Retrieved from "<a href="http://dcpp.net/wiki/index.php/NMDC_Client-Hub_Protocol">http://dcpp.net/wiki/index.php/NMDC_Client-Hub_Protocol</a>"</div>
+			<div id="catlinks"><p class='catlinks'><a href="/wiki/index.php/Special:Categories" title="Special:Categories">Category</a>: <span dir='ltr'><a href="/wiki/index.php/Category:NMDC_commands" title="Category:NMDC commands">NMDC commands</a></span></p></div>			<!-- end content -->
+			<div class="visualClear"></div>
+		</div>
+	</div>
+		</div>
+		<div id="column-one">
+	<div id="p-cactions" class="portlet">
+		<h5>Views</h5>
+		<div class="pBody">
+			<ul>
+						 <li id="ca-nstab-main" class="selected"><a href="/wiki/index.php/NMDC_Client-Hub_Protocol">Article</a></li>
+						 <li id="ca-talk"><a href="/wiki/index.php/Talk:NMDC_Client-Hub_Protocol">Discussion</a></li>
+						 <li id="ca-edit"><a href="/wiki/index.php?title=NMDC_Client-Hub_Protocol&amp;action=edit">Edit</a></li>
+						 <li id="ca-history"><a href="/wiki/index.php?title=NMDC_Client-Hub_Protocol&amp;action=history">History</a></li>
+				</ul>
+		</div>
+	</div>
+	<div class="portlet" id="p-personal">
+		<h5>Personal tools</h5>
+		<div class="pBody">
+			<ul>
+				<li id="pt-login"><a href="/wiki/index.php?title=Special:Userlogin&amp;returnto=NMDC_Client-Hub_Protocol">Log in / create account</a></li>
+			</ul>
+		</div>
+	</div>
+	<div class="portlet" id="p-logo">
+		<a style="background-image: url(/wiki/logo-135.png);" href="/wiki/index.php/Main_Page" title="Main Page"></a>
+	</div>
+	<script type="text/javascript"> if (window.isMSIE55) fixalpha(); </script>
+		<div class='portlet' id='p-navigation'>
+		<h5>Navigation</h5>
+		<div class='pBody'>
+			<ul>
+				<li id="n-mainpage"><a href="/wiki/index.php/Main_Page">Main Page</a></li>
+				<li id="n-currentevents"><a href="/wiki/index.php/DCppWiki:Current_events">Current events</a></li>
+				<li id="n-recentchanges"><a href="/wiki/index.php/Special:Recentchanges">Recent changes</a></li>
+				<li id="n-randompage"><a href="/wiki/index.php/Special:Random">Random page</a></li>
+				<li id="n-help"><a href="/wiki/index.php/Help:Contents">Help</a></li>
+			</ul>
+		</div>
+	</div>
+		<div id="p-search" class="portlet">
+		<h5><label for="searchInput">Search</label></h5>
+		<div id="searchBody" class="pBody">
+			<form action="/wiki/index.php/Special:Search" id="searchform"><div>
+				<input id="searchInput" name="search" type="text" accesskey="f" value="" />
+				<input type='submit' name="go" class="searchButton" id="searchGoButton"	value="Go" />&nbsp;
+				<input type='submit' name="fulltext" class="searchButton" id="mw-searchButton" value="Search" />
+			</div></form>
+		</div>
+	</div>
+	<div class="portlet" id="p-tb">
+		<h5>Toolbox</h5>
+		<div class="pBody">
+			<ul>
+				<li id="t-whatlinkshere"><a href="/wiki/index.php/Special:Whatlinkshere/NMDC_Client-Hub_Protocol">What links here</a></li>
+				<li id="t-recentchangeslinked"><a href="/wiki/index.php/Special:Recentchangeslinked/NMDC_Client-Hub_Protocol">Related changes</a></li>
+<li id="t-upload"><a href="/wiki/index.php/Special:Upload">Upload file</a></li>
+<li id="t-specialpages"><a href="/wiki/index.php/Special:Specialpages">Special pages</a></li>
+				<li id="t-print"><a href="/wiki/index.php?title=NMDC_Client-Hub_Protocol&amp;printable=yes">Printable version</a></li>				<li id="t-permalink"><a href="/wiki/index.php?title=NMDC_Client-Hub_Protocol&amp;oldid=5149">Permanent link</a></li>			</ul>
+		</div>
+	</div>
+		</div><!-- end of the left (by default at least) column -->
+			<div class="visualClear"></div>
+			<div id="footer">
+				<div id="f-poweredbyico"><a href="http://www.mediawiki.org/"><img src="/wiki/skins/common/images/poweredby_mediawiki_88x31.png" alt="Powered by MediaWiki" /></a></div>
+			<ul id="f-list">
+				<li id="lastmod"> This page was last modified 23:03, 28 September 2006.</li>
+				<li id="viewcount">This page has been accessed 18,659 times.</li>
+				<li id="privacy"><a href="/wiki/index.php/DCppWiki:Privacy_policy" title="DCppWiki:Privacy policy">Privacy policy</a></li>
+				<li id="about"><a href="/wiki/index.php/DCppWiki:About" title="DCppWiki:About">About DCppWiki</a></li>
+				<li id="disclaimer"><a href="/wiki/index.php/DCppWiki:General_disclaimer" title="DCppWiki:General disclaimer">Disclaimers</a></li>
+			</ul>
+		</div>
+		
+	
+		<script type="text/javascript">if (window.runOnloadHook) runOnloadHook();</script>
+</div>
+<!-- Served by lilo in 0.063 secs. --></body></html>

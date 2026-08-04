@@ -1,0 +1,18 @@
+# secrets / local state -- never commit
+.wrangler/
+.claude/
+.dev.vars
+.env
+.env.*
+*.env
+*.secret
+*_token*
+*.pem
+
+# node / os
+node_modules/
+Thumbs.db
+.DS_Store
+desktop.ini
+*.swp
+*~

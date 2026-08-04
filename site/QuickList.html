@@ -1,0 +1,273 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html dir="ltr" lang="en" xml:lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<meta content="QuickList,$BadPass,$ConnectToMe,$ForceMove,$GetINFO,$GetNickList,$GetPass,$Hello,$HubName,$Key,$Kick" name="keywords"/>
+
+
+<title>QuickList - DCppWiki</title>
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Head Scripts -->
+<link href="/skin/monobook/main.css" media="screen" rel="stylesheet"/><link href="/skin/common/commonPrint.css" media="print" rel="stylesheet"/><link href="/overrides.css" media="all" rel="stylesheet"/></head>
+<body class="mediawiki ns-0 ltr page-QuickList">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content">
+<a id="top" name="top"></a>
+<h1 class="firstHeading">QuickList</h1>
+<div id="bodyContent">
+
+
+ <!-- start content -->
+<p>This is the accepted version of the QuickList protocol as suggested by the QuickList team. The QuickList team did not exist until I wrote this sentence, but that doesn't stop me from drafting a couple of inspiring people into the group and give credit in no particular order. Many thanks to:
+</p>
+<ul><li> Neimad
+</li><li> Meltingfire
+</li><li> fusbar
+</li><li> ender
+</li><li> Gumboot
+</li><li> Sedulus
+</li><li> TasMan
+</li><li> Trem0r
+</li><li> arnetheduck
+</li><li> Knoton
+</li></ul>
+<p>I will use the terms NDC and NHUB to denote a client or hub not featuring QuickList and QDC and QHUB for those that do. The term DC is used when the type is not yet established or of no importance. EACH and ALL signals that a message is sent N times, one message for each connected user. Also note that the terms IF, MAY, SHOULD and MUST, have the same meaning as in the internet RFC specs.
+</p>
+<div class="table-scroll"><table class="toc" id="toc" summary="Contents"><tr><td><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1"><a href="#Walkthrough"><span class="tocnumber">1</span> <span class="toctext">Walkthrough</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Connecting"><span class="tocnumber">1.1</span> <span class="toctext">Connecting</span></a></li>
+<li class="toclevel-2"><a href="#Identification"><span class="tocnumber">1.2</span> <span class="toctext">Identification</span></a></li>
+<li class="toclevel-2"><a href="#Authentication"><span class="tocnumber">1.3</span> <span class="toctext">Authentication</span></a></li>
+<li class="toclevel-2"><a href="#Acceptance"><span class="tocnumber">1.4</span> <span class="toctext">Acceptance</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Explanation"><span class="tocnumber">2</span> <span class="toctext">Explanation</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Connecting_2"><span class="tocnumber">2.1</span> <span class="toctext">Connecting</span></a></li>
+<li class="toclevel-2"><a href="#Identification_2"><span class="tocnumber">2.2</span> <span class="toctext">Identification</span></a></li>
+<li class="toclevel-2"><a href="#Authentication_2"><span class="tocnumber">2.3</span> <span class="toctext">Authentication</span></a></li>
+<li class="toclevel-2"><a href="#Acceptance_2"><span class="tocnumber">2.4</span> <span class="toctext">Acceptance</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Commands_Sent"><span class="tocnumber">3</span> <span class="toctext">Commands Sent</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Connecting_3"><span class="tocnumber">3.1</span> <span class="toctext">Connecting</span></a></li>
+<li class="toclevel-2"><a href="#Identification_3"><span class="tocnumber">3.2</span> <span class="toctext">Identification</span></a></li>
+<li class="toclevel-2"><a href="#Authentication_3"><span class="tocnumber">3.3</span> <span class="toctext">Authentication</span></a></li>
+<li class="toclevel-2"><a href="#Acceptance_3"><span class="tocnumber">3.4</span> <span class="toctext">Acceptance</span></a></li>
+<li class="toclevel-2"><a href="#Connected"><span class="tocnumber">3.5</span> <span class="toctext">Connected</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Commands_Accepted"><span class="tocnumber">4</span> <span class="toctext">Commands Accepted</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Connecting_4"><span class="tocnumber">4.1</span> <span class="toctext">Connecting</span></a></li>
+<li class="toclevel-2"><a href="#Identification_4"><span class="tocnumber">4.2</span> <span class="toctext">Identification</span></a></li>
+<li class="toclevel-2"><a href="#Authentication_4"><span class="tocnumber">4.3</span> <span class="toctext">Authentication</span></a></li>
+<li class="toclevel-2"><a href="#Acceptance_4"><span class="tocnumber">4.4</span> <span class="toctext">Acceptance</span></a></li>
+<li class="toclevel-2"><a href="#Connected_2"><span class="tocnumber">4.5</span> <span class="toctext">Connected</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Notes"><span class="tocnumber">5</span> <span class="toctext">Notes</span></a></li>
+</ul>
+</td></tr></table></div>
+<a name="Walkthrough"></a><h2> <span class="mw-headline">Walkthrough</span></h2>
+<a name="Connecting"></a><h3> <span class="mw-headline">Connecting</span></h3>
+<ol><li> A DC connects to QHUB and does nothing
+</li><li> QHUB sends $Lock which starts with <code>EXTENDEDPROTOCOL</code>
+</li><li> QHUB also sends <a href="/$HubName">$HubName</a>
+</li><li> A DC must send <a href="/$Key">$Key</a>
+</li><li> A DC may also send '<a href="/$Supports">$Supports</a> QuickList|' to signal in is in fact a QDC
+</li><li> QHUB responds with '$Supports QuickList|'
+</li></ol>
+<a name="Identification"></a><h3> <span class="mw-headline">Identification</span></h3>
+<ol><li> A QDC may but should not send <a href="/$Version">$Version</a>
+</li><li> A QDC must send <a href="/$MyINFO">$MyINFO</a>
+</li></ol>
+<a name="Authentication"></a><h3> <span class="mw-headline">Authentication</span></h3>
+<ol><li> QHUB may send <a href="/$GetPass">$GetPass</a>
+</li><li> QDC responds with <a href="/$MyPass">$MyPass</a>
+</li><li> QHUB may send <a href="/$BadPass">$BadPass</a> and disconnect
+</li><li> QHUB may send <a href="/$ValidateDenide">$ValidateDenide</a> and disconnect
+</li></ol>
+<a name="Acceptance"></a><h3> <span class="mw-headline">Acceptance</span></h3>
+<ol><li> QHUB may send <a href="/$LogedIn">$LogedIn</a> to signal that H: should not be incremented
+</li><li> QHUB sends all clients MyINFO to the QDC
+</li><li> QHUB sends <a href="/$OpList">$OpList</a> to the QDC
+</li><li> QHUB may send <a href="/$Hello">$Hello</a> to all clients but should send it to non QDC only
+</li><li> QHUB sends <a href="/$MyINFO">$MyINFO</a> to all QDC clients
+</li></ol>
+<a name="Explanation"></a><h2> <span class="mw-headline">Explanation</span></h2>
+<a name="Connecting_2"></a><h3> <span class="mw-headline">Connecting</span></h3>
+<p>This part has been through some changes. There was an argument of having the client start with <a href="/$Supports">$Supports</a> and then having the hub respond to that. Having the client start with <code>$Supports</code> as a response to <code>EXTENDEDPROTOCOL</code> is in a sense much cleaner.
+</p>
+<ul><li> I have found that <a href="/$HubName">$HubName</a> can be sent pretty much at any time. I do it in conjunction with <a href="/$Lock">$Lock</a>.
+</li><li> $Supports are in the same format as in the client protocol; <code>'$Supports &lt;feat1&gt; &lt;feat2&gt; &lt;feat3&gt;|'</code>
+</li></ul>
+<a name="Identification_2"></a><h3> <span class="mw-headline">Identification</span></h3>
+<ul><li> sending <a href="/$MyPass">$MyPass</a> early has been removed from the spec.
+</li></ul>
+<a name="Authentication_2"></a><h3> <span class="mw-headline">Authentication</span></h3>
+<p>As previously mentioned <a href="/$GetPass">$GetPass</a> is only sent if the user has an account and the <a href="/$MyPass">$MyPass</a> was not sent in the identification process. <a href="/$BadPass">$BadPass</a> or <a href="/$ValidateDenide">$ValidateDenide</a> is sent when proper as usual.
+</p>
+<a name="Acceptance_2"></a><h3> <span class="mw-headline">Acceptance</span></h3>
+<p>From testing I have found that <a href="/$Hello">$Hello</a> and <a href="/$MyINFO">$MyINFO</a> can be sent together without having to wait for a <a href="/$GetINFO">$GetINFO</a>.
+</p>
+<ul><li> Let the hub decide if the account should be treated as a VIP, i.e. not increment H: in the tag, hence it is not mandatory for accounts. A QDC should only respond to this message for account logins only.
+</li><li> <a href="/$OpList">$OpList</a> was missing.
+</li></ul>
+<p><br/>
+</p>
+<a name="Commands_Sent"></a><h2> <span class="mw-headline">Commands Sent</span></h2>
+<p>Messages that a QHUB sends in each state, QDC ignores otherwise;
+</p>
+<a name="Connecting_3"></a><h3> <span class="mw-headline">Connecting</span></h3>
+<ul><li> <a href="/$Lock">$Lock</a>
+</li><li> <a href="/$HubName">$HubName</a>
+</li><li> <a href="/$Supports">$Supports</a>
+</li></ul>
+<a name="Identification_3"></a><h3> <span class="mw-headline">Identification</span></h3>
+<a name="Authentication_3"></a><h3> <span class="mw-headline">Authentication</span></h3>
+<ul><li> <a href="/$GetPass">$GetPass</a>
+</li><li> <a href="/$BadPass">$BadPass</a>
+</li><li> <a href="/$ValidateDenide">$ValidateDenide</a>
+</li></ul>
+<a name="Acceptance_3"></a><h3> <span class="mw-headline">Acceptance</span></h3>
+<ul><li> <a href="/$LogedIn">$LogedIn</a>
+</li><li> <a href="/$MyINFO">$MyINFO</a>
+</li><li> <a href="/$MyINFO">$MyINFO</a> stream
+</li></ul>
+<a name="Connected"></a><h3> <span class="mw-headline">Connected</span></h3>
+<ul><li> <a href="/$To">$To</a>
+</li><li> <a href="/$Search">$Search</a>
+</li><li> <a href="/$SR">$SR</a>
+</li><li> <a href="/$ConnectToMe">$ConnectToMe</a>
+</li><li> <a href="/$RevConnectToMe">$RevConnectToMe</a>
+</li><li> <a href="/$ForceMove">$ForceMove</a>
+</li></ul>
+<a name="Commands_Accepted"></a><h2> <span class="mw-headline">Commands Accepted</span></h2>
+<p>Messages that a QHUB listens to in each state, QHUB ignores otherwise;
+</p>
+<a name="Connecting_4"></a><h3> <span class="mw-headline">Connecting</span></h3>
+<ul><li> <a href="/$Key">$Key</a>
+</li><li> <a href="/$Supports">$Supports</a>
+</li></ul>
+<a name="Identification_4"></a><h3> <span class="mw-headline">Identification</span></h3>
+<ul><li> <a href="/$Version">$Version</a>
+</li><li> <a href="/$MyINFO">$MyINFO</a>
+</li></ul>
+<a name="Authentication_4"></a><h3> <span class="mw-headline">Authentication</span></h3>
+<ul><li> <a href="/$MyPass">$MyPass</a>
+</li></ul>
+<a name="Acceptance_4"></a><h3> <span class="mw-headline">Acceptance</span></h3>
+<a name="Connected_2"></a><h3> <span class="mw-headline">Connected</span></h3>
+<ul><li> <a href="/$GetNickList">$GetNickList</a>
+</li><li> <a href="/$MyINFO">$MyINFO</a>
+</li><li> <a href="/$To">$To</a>
+</li><li> <a href="/$Search">$Search</a>
+</li><li> <a href="/$SR">$SR</a>
+</li><li> <a href="/$ConnectToMe">$ConnectToMe</a>
+</li><li> <a href="/$RevConnectToMe">$RevConnectToMe</a>
+</li><li> <a href="/$Kick">$Kick</a>
+</li><li> <a href="/$OpForceMove">$OpForceMove</a>
+</li></ul>
+<a name="Notes"></a><h2> <span class="mw-headline">Notes</span></h2>
+<ul><li> <a href="/$ValidateNick">$ValidateNick</a> deprecated and ignored
+</li><li> <a href="/$GetNickList">$GetNickList</a> only valid when connected, a QDC does not receive a <a href="/$NickList">$NickList</a>, but a series of <a href="/$MyINFO">$MyINFOs</a> directly.
+</li><li> <a href="/$Hello">$Hello</a> deprecated and ignored
+</li><li> <a href="/$GetINFO">$GetINFO</a> deprecated and ignored
+</li><li> <a href="/$MyINFO">$MyINFO</a> is always accepted as valid and denotes a new or updated client.
+</li></ul>
+<!-- Saved in parser cache with key dcpp_mediawiki:pcache:idhash:1038-0!1!0!!en!2 and timestamp 20070217211009 -->
+
+<div id="catlinks"><p class="catlinks"><a class="disabled-chrome" href="#" title="Page not archived">Category</a>: <span dir="ltr"><a href="/Category_NMDC_Protocol_Extensions">NMDC Protocol Extensions</a></span></p></div> <!-- end content -->
+<div class="visualClear"></div>
+</div>
+</div>
+</div>
+<div id="column-one">
+<div class="portlet" id="p-cactions">
+<h5>Views</h5>
+<div class="pBody">
+<ul>
+<li class="selected" id="ca-nstab-main"><a href="/QuickList">Article</a></li>
+<li id="ca-talk"><a href="/Talk_QuickList">Discussion</a></li>
+<li id="ca-edit"><a class="disabled-chrome" href="#" title="Not available in this archive">Edit</a></li>
+<li id="ca-history"><a class="disabled-chrome" href="#" title="Not available in this archive">History</a></li>
+</ul>
+</div>
+</div>
+<div class="portlet" id="p-personal">
+<h5>Personal tools</h5>
+<div class="pBody">
+<ul>
+<li id="pt-login"><a class="disabled-chrome" href="#" title="Not available in this archive">Log in / create account</a></li>
+</ul>
+</div>
+</div>
+<div class="portlet" id="p-logo">
+<a href="/" style=""></a>
+</div>
+
+<div class="portlet" id="p-navigation">
+<h5>Navigation</h5>
+<div class="pBody">
+<ul>
+<li id="n-mainpage"><a href="/">Main Page</a></li>
+<li id="n-currentevents"><a href="/DCppWiki_Current_events">Current events</a></li>
+<li id="n-recentchanges"><a class="disabled-chrome" href="#" title="Page not archived">Recent changes</a></li>
+<li id="n-randompage"><a class="disabled-chrome" href="#" title="Page not archived">Random page</a></li>
+<li id="n-help"><a href="/Help_Contents">Help</a></li>
+<li id="n-allpages"><a href="/Special_Allpages">All pages</a></li></ul>
+</div>
+</div>
+<div class="portlet" id="p-search">
+<h5><label for="searchInput">Search</label></h5>
+<div class="pBody" id="searchBody">
+<form action="/search" id="searchform" method="get"><div>
+<input accesskey="f" id="searchInput" name="search" type="text" value=""/>
+<input class="searchButton" id="searchGoButton" name="go" type="submit" value="Go"/> 
+				<input class="searchButton" id="mw-searchButton" name="fulltext" type="submit" value="Search"/>
+</div></form>
+</div>
+</div>
+<div class="portlet" id="p-tb">
+<h5>Toolbox</h5>
+<div class="pBody">
+<ul>
+<li id="t-whatlinkshere"><a class="disabled-chrome" href="#" title="Page not archived">What links here</a></li>
+<li id="t-recentchangeslinked"><a class="disabled-chrome" href="#" title="Page not archived">Related changes</a></li>
+<li id="t-upload"><a class="disabled-chrome" href="#" title="Page not archived">Upload file</a></li>
+<li id="t-specialpages"><a class="disabled-chrome" href="#" title="Page not archived">Special pages</a></li>
+<li id="t-print"><a class="disabled-chrome" href="#" title="Not available in this archive">Printable version</a></li> <li id="t-permalink"><a class="disabled-chrome" href="#" title="Not available in this archive">Permanent link</a></li> </ul>
+</div>
+</div>
+</div><!-- end of the left (by default at least) column -->
+<div class="visualClear"></div>
+<div id="footer"><div class="archive-note">This is a static archive of the <b>DCppWiki</b> (dcpp.net/wiki), the DC++ project wiki and NMDC protocol reference. It was reconstructed from <a href="https://web.archive.org/">Internet Archive</a> snapshots of 2005 to 2007, each page taken from its last good capture. Links to pages the archive never captured are shown <span style="color:#ba0000">red</span> and cannot be opened. The MonoBook skin CSS is the stock MediaWiki 1.6 file, since dcpp.net’s own copy was not archived.</div>
+<div id="f-poweredbyico"><a href="http://www.mediawiki.org/"><img alt="Powered by MediaWiki" src="/skin/common/images/poweredby_mediawiki_88x31.png"/></a></div>
+<ul id="f-list">
+<li id="lastmod"> This page was last modified 09:09, 30 September 2006.</li>
+<li id="viewcount">This page has been accessed 2,092 times.</li>
+<li id="privacy"><a href="/DCppWiki_Privacy_policy">Privacy policy</a></li>
+<li id="about"><a href="/DCppWiki_About">About DCppWiki</a></li>
+<li id="disclaimer"><a href="/DCppWiki_General_disclaimer">Disclaimers</a></li>
+</ul>
+</div>
+
+</div>
+<!-- Served by lilo in 0.141 secs. --></body></html>

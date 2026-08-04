@@ -1,0 +1,160 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html dir="ltr" lang="en" xml:lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<meta content="Packet Dump of Client-Client Handshake,$ConnectToMe,$Direction,$FileLength,$Get,$Key,$Lock,$MyNick,$Send,$Supports,ADCGet" name="keywords"/>
+
+<title>Packet Dump of Client-Client Handshake - DCppWiki</title>
+
+
+
+
+
+
+
+
+
+
+
+<!-- Head Scripts -->
+<link href="/skin/monobook/main.css" media="screen" rel="stylesheet"/><link href="/skin/common/commonPrint.css" media="print" rel="stylesheet"/><link href="/overrides.css" media="all" rel="stylesheet"/></head>
+<body class="ns-0 ltr">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content">
+<a id="top" name="top"></a>
+<h1 class="firstHeading">Packet Dump of Client-Client Handshake</h1>
+<div id="bodyContent">
+
+
+ <!-- start content -->
+<p>Peer 1 is the client connection to Peer 2.  Peer 2 has requested the connection with <a href="/$ConnectToMe">$ConnectToMe</a> on the hub they are both connected to.  Peer 1 connects and then Peer 2 asks for Peer 1's filelist. Both are running <a class="archived-inert" href="#" title="Page not archived">RevConnect</a> 0.668.
+</p>
+<hr/>
+<div class="table-scroll"><table class="toc" id="toc" summary="Contents"><tr><td><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1"><a href="#Peer_1"><span class="tocnumber">1</span> <span class="toctext">Peer 1</span></a></li>
+<li class="toclevel-1"><a href="#Peer_2"><span class="tocnumber">2</span> <span class="toctext">Peer 2</span></a></li>
+<li class="toclevel-1"><a href="#Peer_1_2"><span class="tocnumber">3</span> <span class="toctext">Peer 1</span></a></li>
+<li class="toclevel-1"><a href="#Peer_2_2"><span class="tocnumber">4</span> <span class="toctext">Peer 2</span></a></li>
+<li class="toclevel-1"><a href="#Peer_1_3"><span class="tocnumber">5</span> <span class="toctext">Peer 1</span></a></li>
+<li class="toclevel-1"><a href="#Peer_2_3"><span class="tocnumber">6</span> <span class="toctext">Peer 2</span></a></li>
+<li class="toclevel-1"><a href="#Peer_1_4"><span class="tocnumber">7</span> <span class="toctext">Peer 1</span></a></li>
+</ul>
+</td></tr></table></div>
+<a name="Peer_1"></a><h4>Peer 1</h4>
+<p><code>
+<a href="/$MyNick">$MyNick</a> peer1|<a href="/$Lock">$Lock</a> EXTENDEDPROTOCOLABCABCABCABCABCABC Pk=DCPLUSPLUS0.668ABCABC|
+</code>
+</p>
+<a name="Peer_2"></a><h4>Peer 2</h4>
+<p><code>
+<a href="/$MyNick">$MyNick</a> peer2|<a href="/$Lock">$Lock</a> EXTENDEDPROTOCOLABCABCABCABCABCABC Pk=DCPLUSPLUS0.668ABCABC|<a href="/$Supports">$Supports</a> <a href="/MiniSlots">MiniSlots</a> <a href="/XmlBZList">XmlBZList</a> <a href="/ADCGet">ADCGet</a> <a href="/TTHL">TTHL</a> <a href="/TTHF">TTHF</a> <a href="/GetZBlock">GetZBlock</a> <a href="/ZLIG">ZLIG</a> |<a href="/$Direction">$Direction</a> Download 17762|<a href="/$Key">$Key</a> ........A .....0.0. 0. 0. 0. 0. 0.|
+</code>
+</p>
+<a name="Peer_1_2"></a><h4>Peer 1</h4>
+<p><code>
+<a href="/$Supports">$Supports</a> <a href="/MiniSlots">MiniSlots</a> <a href="/XmlBZList">XmlBZList</a> <a href="/ADCGet">ADCGet</a> <a href="/TTHL">TTHL</a> <a href="/TTHF">TTHF</a> <a href="/GetZBlock">GetZBlock</a> <a href="/ZLIG">ZLIG</a> |<a href="/$Direction">$Direction</a> Upload 6494|<a href="/$Key">$Key</a>    ........A .....0.0. 0. 0. 0. 0. 0.|
+</code>
+</p>
+<a name="Peer_2_2"></a><h4>Peer 2</h4>
+<p><code>
+<a href="/$Get">$Get</a> files.xml.bz2$1|
+</code>
+</p>
+<a name="Peer_1_3"></a><h4>Peer 1</h4>
+<p><code>
+<a href="/$FileLength">$FileLength</a> 220057|
+</code>
+</p>
+<a name="Peer_2_3"></a><h4>Peer 2</h4>
+<p><code>
+<a href="/$Send">$Send</a>|
+</code>
+</p>
+<a name="Peer_1_4"></a><h4>Peer 1</h4>
+<p>&lt;&lt;raw data of file&gt;&gt;
+</p>
+<hr/>
+<p>Connection can be dropped at that point.  You know the file is done when you have  220057  bytes of raw data.
+Or Peer 2 can send another $Get command.
+</p>
+<!-- Saved in parser cache with key dcpp_mediawiki:pcache:idhash:1028-0!1!0!0!!en!2 and timestamp 20070203010934 -->
+
+<div id="catlinks"><p class="catlinks"><a class="disabled-chrome" href="#" title="Not available in this archive">Category</a>: <span dir="ltr"><a href="/Category_Protocol_documentation">Protocol documentation</a></span></p></div> <!-- end content -->
+<div class="visualClear"></div>
+</div>
+</div>
+</div>
+<div id="column-one">
+<div class="portlet" id="p-cactions">
+<h5>Views</h5>
+<ul>
+<li class="selected" id="ca-nstab-main"><a href="/Packet_Dump_of_Client-Client_Handshake">Article</a></li>
+<li class="new" id="ca-talk"><a class="disabled-chrome" href="#" title="Not available in this archive">Discussion</a></li>
+<li id="ca-edit"><a class="disabled-chrome" href="#" title="Not available in this archive">Edit</a></li>
+<li id="ca-history"><a class="disabled-chrome" href="#" title="Not available in this archive">History</a></li>
+</ul>
+</div>
+<div class="portlet" id="p-personal">
+<h5>Personal tools</h5>
+<div class="pBody">
+<ul>
+<li id="pt-login"><a class="disabled-chrome" href="#" title="Not available in this archive">Log in / create account</a></li>
+</ul>
+</div>
+</div>
+<div class="portlet" id="p-logo">
+<a href="/" style=""></a>
+</div>
+
+<div class="portlet" id="p-navigation">
+<h5>Navigation</h5>
+<div class="pBody">
+<ul>
+<li id="n-mainpage"><a href="/">Main Page</a></li>
+<li id="n-currentevents"><a href="/DCppWiki_Current_events">Current events</a></li>
+<li id="n-recentchanges"><a class="disabled-chrome" href="#" title="Page not archived">Recent changes</a></li>
+<li id="n-randompage"><a class="disabled-chrome" href="#" title="Page not archived">Random page</a></li>
+<li id="n-help"><a href="/Help_Contents">Help</a></li>
+<li id="n-allpages"><a href="/Special_Allpages">All pages</a></li></ul>
+</div>
+</div>
+<div class="portlet" id="p-search">
+<h5><label for="searchInput">Search</label></h5>
+<div class="pBody" id="searchBody">
+<form action="/search" id="searchform" method="get"><div>
+<input accesskey="f" id="searchInput" name="search" type="text" value=""/>
+<input class="searchButton" id="searchGoButton" name="go" type="submit" value="Go"/> 
+				<input class="searchButton" name="fulltext" type="submit" value="Search"/>
+</div></form>
+</div>
+</div>
+<div class="portlet" id="p-tb">
+<h5>Toolbox</h5>
+<div class="pBody">
+<ul>
+<li id="t-whatlinkshere"><a class="disabled-chrome" href="#" title="Page not archived">What links here</a></li>
+<li id="t-recentchangeslinked"><a class="disabled-chrome" href="#" title="Page not archived">Related changes</a></li>
+<li id="t-upload"><a class="disabled-chrome" href="#" title="Page not archived">Upload file</a></li>
+<li id="t-specialpages"><a class="disabled-chrome" href="#" title="Page not archived">Special pages</a></li>
+<li id="t-print"><a class="disabled-chrome" href="#" title="Not available in this archive">Printable version</a></li> <li id="t-permalink"><a class="disabled-chrome" href="#" title="Not available in this archive">Permanent link</a></li> </ul>
+</div>
+</div>
+</div><!-- end of the left (by default at least) column -->
+<div class="visualClear"></div>
+<div id="footer"><div class="archive-note">This is a static archive of the <b>DCppWiki</b> (dcpp.net/wiki), the DC++ project wiki and NMDC protocol reference. It was reconstructed from <a href="https://web.archive.org/">Internet Archive</a> snapshots of 2005 to 2007, each page taken from its last good capture. Links to pages the archive never captured are shown <span style="color:#ba0000">red</span> and cannot be opened. The MonoBook skin CSS is the stock MediaWiki 1.6 file, since dcpp.net’s own copy was not archived.</div>
+<div id="f-poweredbyico"><a href="http://www.mediawiki.org/"><img alt="MediaWiki" src="/skin/common/images/poweredby_mediawiki_88x31.png"/></a></div>
+<ul id="f-list">
+<li id="lastmod"> This page was last modified 18:24, 11 August 2006.</li>
+<li id="viewcount">This page has been accessed 3,249 times.</li>
+<li id="privacy"><a href="/DCppWiki_Privacy_policy">Privacy policy</a></li>
+<li id="about"><a href="/DCppWiki_About">About DCppWiki</a></li>
+<li id="disclaimer"><a href="/DCppWiki_General_disclaimer">Disclaimers</a></li>
+</ul>
+</div>
+
+</div>
+<!-- Served by lilo in 0.07 secs. -->
+</body></html>

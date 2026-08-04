@@ -1,0 +1,1970 @@
+{
+ "articles": {
+  "$ADCGET": {
+   "timestamp": "20061230021539",
+   "url": "http://www.dcpp.net/wiki/index.php/$ADCGET"
+  },
+  "$BadPass": {
+   "timestamp": "20070203224309",
+   "url": "http://www.dcpp.net:80/wiki/index.php/%24BadPass"
+  },
+  "$BotINFO": {
+   "timestamp": "20070204113344",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=%24BotINFO&amp;action=edit&amp;section=4"
+  },
+  "$BotList": {
+   "timestamp": "20070204024456",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=%24BotList&amp;printable=yes"
+  },
+  "$Cancel": {
+   "timestamp": "20061207150502",
+   "url": "http://www.dcpp.net:80/wiki/index.php/%24Cancel"
+  },
+  "$Canceled": {
+   "timestamp": "20070204041932",
+   "url": "http://www.dcpp.net:80/wiki/index.php/%24Canceled"
+  },
+  "$Close": {
+   "timestamp": "20061209000339",
+   "url": "http://www.dcpp.net:80/wiki/index.php/%24Close"
+  },
+  "$ConnectToMe": {
+   "timestamp": "20070203180452",
+   "url": "http://www.dcpp.net:80/wiki/index.php/%24ConnectToMe"
+  },
+  "$Direction": {
+   "timestamp": "20070203101320",
+   "url": "http://www.dcpp.net:80/wiki/index.php/%24Direction"
+  },
+  "$Error": {
+   "timestamp": "20070203100914",
+   "url": "http://www.dcpp.net:80/wiki/index.php/%24Error"
+  },
+  "$FeaturedNetworks": {
+   "timestamp": "20070204024213",
+   "url": "http://www.dcpp.net:80/wiki/index.php/%24FeaturedNetworks"
+  },
+  "$FileLength": {
+   "timestamp": "20070204024156",
+   "url": "http://www.dcpp.net:80/wiki/index.php/%24FileLength"
+  },
+  "$ForceMove": {
+   "timestamp": "20061208050851",
+   "url": "http://www.dcpp.net:80/wiki/index.php/%24ForceMove"
+  },
+  "$Get": {
+   "timestamp": "20070204042018",
+   "url": "http://www.dcpp.net:80/wiki/index.php/%24Get"
+  },
+  "$GetINFO": {
+   "timestamp": "20060906230243",
+   "url": "http://www.dcpp.net:80/wiki/index.php/%24GetINFO"
+  },
+  "$GetListLen": {
+   "timestamp": "20070204112452",
+   "url": "http://www.dcpp.net:80/wiki/index.php/%24GetListLen"
+  },
+  "$GetNickList": {
+   "timestamp": "20070204112720",
+   "url": "http://www.dcpp.net:80/wiki/index.php/%24GetNickList"
+  },
+  "$GetPass": {
+   "timestamp": "20060602024222",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=%24GetPass&amp;action=edit&amp;section=2"
+  },
+  "$GetZBlock": {
+   "timestamp": "20061011120321",
+   "url": "http://www.dcpp.net:80/wiki/index.php/%24GetZBlock"
+  },
+  "$Hello": {
+   "timestamp": "20061213144651",
+   "url": "http://www.dcpp.net:80/wiki/index.php/%24Hello"
+  },
+  "$HubINFO": {
+   "timestamp": "20060521164159",
+   "url": "http://dcpp.net:80/wiki/index.php/%24HubINFO"
+  },
+  "$HubIsFull": {
+   "timestamp": "20070204095911",
+   "url": "http://www.dcpp.net:80/wiki/index.php/%24HubIsFull"
+  },
+  "$HubName": {
+   "timestamp": "20070204041907",
+   "url": "http://www.dcpp.net:80/wiki/index.php/%24HubName"
+  },
+  "$HubTopic": {
+   "timestamp": "20061207064436",
+   "url": "http://www.dcpp.net:80/wiki/index.php/%24HubTopic"
+  },
+  "$Key": {
+   "timestamp": "20070204095826",
+   "url": "http://www.dcpp.net:80/wiki/index.php/%24Key"
+  },
+  "%24Key": {
+   "timestamp": "20060510124635",
+   "url": "http://dcpp.net:80/wiki/index.php/%2524Key"
+  },
+  "$Kick": {
+   "timestamp": "20070203195846",
+   "url": "http://www.dcpp.net:80/wiki/index.php/%24Kick"
+  },
+  "$Lock": {
+   "timestamp": "20061207064227",
+   "url": "http://www.dcpp.net:80/wiki/index.php/%24Lock"
+  },
+  "%24Lock": {
+   "timestamp": "20060510124647",
+   "url": "http://dcpp.net:80/wiki/index.php/%2524Lock"
+  },
+  "$LogedIn": {
+   "timestamp": "20070203180708",
+   "url": "http://www.dcpp.net:80/wiki/index.php/%24LogedIn"
+  },
+  "$MaxedOut": {
+   "timestamp": "20061207201058",
+   "url": "http://www.dcpp.net:80/wiki/index.php/%24MaxedOut"
+  },
+  "$MyINFO": {
+   "timestamp": "20070210025807",
+   "url": "http://www.dcpp.net:80/wiki/index.php/%24MyINFO"
+  },
+  "$MyNick": {
+   "timestamp": "20070204042108",
+   "url": "http://www.dcpp.net:80/wiki/index.php/%24MyNick"
+  },
+  "$MyPass": {
+   "timestamp": "20061007122007",
+   "url": "http://www.dcpp.net:80/wiki/index.php/%24MyPass"
+  },
+  "$NickList": {
+   "timestamp": "20070204070923",
+   "url": "http://www.dcpp.net:80/wiki/index.php/%24NickList"
+  },
+  "$OpForceMove": {
+   "timestamp": "20070203224703",
+   "url": "http://www.dcpp.net:80/wiki/index.php/%24OpForceMove"
+  },
+  "$OpList": {
+   "timestamp": "20061010084305",
+   "url": "http://www.dcpp.net:80/wiki/index.php/%24OpList"
+  },
+  "$Ping": {
+   "timestamp": "20070203160516",
+   "url": "http://www.dcpp.net:80/wiki/index.php/%24Ping"
+  },
+  "$Quit": {
+   "timestamp": "20070203160607",
+   "url": "http://www.dcpp.net:80/wiki/index.php/%24Quit"
+  },
+  "$RevConnectToMe": {
+   "timestamp": "20061208143238",
+   "url": "http://www.dcpp.net:80/wiki/index.php/%24RevConnectToMe"
+  },
+  "$Search": {
+   "timestamp": "20070206103354",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=%24Search&amp;printable=yes"
+  },
+  "$SecuredExecutor": {
+   "timestamp": "20060602040422",
+   "url": "http://www.dcpp.net:80/wiki/index.php/%24SecuredExecutor"
+  },
+  "$Send": {
+   "timestamp": "20070204095839",
+   "url": "http://www.dcpp.net:80/wiki/index.php/%24Send"
+  },
+  "$Sending": {
+   "timestamp": "20060522023448",
+   "url": "http://www.dcpp.net:80/wiki/index.php/%24Sending"
+  },
+  "$SR": {
+   "timestamp": "20070204142018",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=%24SR&amp;action=edit"
+  },
+  "$Supports": {
+   "timestamp": "20070204090541",
+   "url": "http://www.dcpp.net:80/wiki/index.php/%24Supports"
+  },
+  "$To": {
+   "timestamp": "20070204141655",
+   "url": "http://www.dcpp.net:80/wiki/index.php/%24To"
+  },
+  "$UGetBlock": {
+   "timestamp": "20070124125035",
+   "url": "http://dcpp.net:80/wiki/index.php/%24UGetBlock"
+  },
+  "$UGetZBlock": {
+   "timestamp": "20070204071328",
+   "url": "http://www.dcpp.net:80/wiki/index.php/%24UGetZBlock"
+  },
+  "$UserCommand": {
+   "timestamp": "20070204142621",
+   "url": "http://www.dcpp.net:80/wiki/index.php/%24UserCommand"
+  },
+  "$UserIP": {
+   "timestamp": "20061208051039",
+   "url": "http://www.dcpp.net:80/wiki/index.php/%24UserIP"
+  },
+  "%24UserIP": {
+   "timestamp": "20061129024703",
+   "url": "http://dcpp.net:80/wiki/index.php/%2524UserIP"
+  },
+  "$ValidateDenide": {
+   "timestamp": "20061012113514",
+   "url": "http://www.dcpp.net:80/wiki/index.php/%24ValidateDenide"
+  },
+  "$ValidateNick": {
+   "timestamp": "20061208050621",
+   "url": "http://www.dcpp.net:80/wiki/index.php/%24ValidateNick"
+  },
+  "$Version": {
+   "timestamp": "20061009173538",
+   "url": "http://www.dcpp.net:80/wiki/index.php/%24Version"
+  },
+  "%24Version": {
+   "timestamp": "20061129024240",
+   "url": "http://dcpp.net:80/wiki/index.php/%2524Version"
+  },
+  "$Z": {
+   "timestamp": "20070203160407",
+   "url": "http://www.dcpp.net:80/wiki/index.php/%24Z"
+  },
+  "-": {
+   "timestamp": "20061214150019",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=-&amp;action=raw&amp;gen=js"
+  },
+  "00Caz12_Home.htm": {
+   "timestamp": "20060518113334",
+   "url": "http://www.dcpp.net:80/wiki/index.php/00Caz12_Home.htm"
+  },
+  "2005": {
+   "timestamp": "20070203200041",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=2005&amp;action=edit"
+  },
+  "ADC": {
+   "timestamp": "20070210025850",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=ADC&amp;action=history"
+  },
+  "ADCGet": {
+   "timestamp": "20070204142032",
+   "url": "http://www.dcpp.net:80/wiki/index.php/ADCGet"
+  },
+  "Alyandon": {
+   "timestamp": "20060519112957",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Alyandon"
+  },
+  "ApexDCPlusPlus": {
+   "timestamp": "20070204112616",
+   "url": "http://www.dcpp.net:80/wiki/index.php/ApexDCPlusPlus"
+  },
+  "Aquila": {
+   "timestamp": "20070206075743",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Aquila&amp;action=edit"
+  },
+  "Asami": {
+   "timestamp": "20070213060924",
+   "url": "http://dcpp.net:80/wiki/index.php/Asami"
+  },
+  "ASH": {
+   "timestamp": "20070203160552",
+   "url": "http://www.dcpp.net:80/wiki/index.php/ASH"
+  },
+  "AXDC": {
+   "timestamp": "20060519112548",
+   "url": "http://www.dcpp.net:80/wiki/index.php/AXDC"
+  },
+  "Baka.Server": {
+   "timestamp": "20070213073137",
+   "url": "http://dcpp.net:80/wiki/index.php/Baka.Server"
+  },
+  "BCDCPlusPlus": {
+   "timestamp": "20070204142200",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=BCDCPlusPlus&amp;curid=1141&amp;diff=4614&amp;oldid=4540"
+  },
+  "BDCH": {
+   "timestamp": "20070204095938",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=BDCH&amp;action=edit"
+  },
+  "BDCPlusPlus": {
+   "timestamp": "20060519071313",
+   "url": "http://www.dcpp.net:80/wiki/index.php/BDCPlusPlus"
+  },
+  "BeDC": {
+   "timestamp": "20070213073424",
+   "url": "http://dcpp.net:80/wiki/index.php/BeDC"
+  },
+  "BlackDC": {
+   "timestamp": "20070203180653",
+   "url": "http://www.dcpp.net:80/wiki/index.php/BlackDC"
+  },
+  "Bloom_Filter": {
+   "timestamp": "20060526154646",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Bloom_Filter&amp;curid=943&amp;action=history"
+  },
+  "BotList": {
+   "timestamp": "20070204113040",
+   "url": "http://www.dcpp.net:80/wiki/index.php/BotList"
+  },
+  "BZList": {
+   "timestamp": "20070204142612",
+   "url": "http://www.dcpp.net:80/wiki/index.php/BZList"
+  },
+  "Chat": {
+   "timestamp": "20070204071315",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Chat"
+  },
+  "Chat_only": {
+   "timestamp": "20070203195732",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Chat_only"
+  },
+  "ChatOnly": {
+   "timestamp": "20061207200901",
+   "url": "http://www.dcpp.net:80/wiki/index.php/ChatOnly"
+  },
+  "CHUNK": {
+   "timestamp": "20070203224542",
+   "url": "http://www.dcpp.net:80/wiki/index.php/CHUNK"
+  },
+  "Client": {
+   "timestamp": "20060722161236",
+   "url": "http://dcpp.net:80/wiki/index.php/Client"
+  },
+  "Client-Client_Protocol": {
+   "timestamp": "20070206011011",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Client-Client_Protocol&amp;action=edit&amp;section=8"
+  },
+  "Client-Hub_Handshake": {
+   "timestamp": "20061129024255",
+   "url": "http://dcpp.net:80/wiki/index.php/Client-Hub_Handshake"
+  },
+  "Client-Hub_Protocol": {
+   "timestamp": "20070206010939",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Client-Hub_Protocol&amp;printable=yes"
+  },
+  "ClientID": {
+   "timestamp": "20070204142445",
+   "url": "http://www.dcpp.net:80/wiki/index.php/ClientID"
+  },
+  "Clients": {
+   "timestamp": "20070217035416",
+   "url": "http://dcpp.net:80/wiki/index.php/Clients"
+  },
+  "CTCP": {
+   "timestamp": "20060728155635",
+   "url": "http://www.dcpp.net:80/wiki/index.php/CTCP"
+  },
+  "Current_events": {
+   "timestamp": "20061213035957",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Current_events"
+  },
+  "CZDCPlusPlus": {
+   "timestamp": "20061208050931",
+   "url": "http://www.dcpp.net:80/wiki/index.php/CZDCPlusPlus"
+  },
+  "DB_Hub": {
+   "timestamp": "20070205220735",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=DB_Hub&amp;curid=1884&amp;diff=4458&amp;oldid=0"
+  },
+  "DCDaemon": {
+   "timestamp": "20070210091828",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=DCDaemon&amp;redirect=no"
+  },
+  "DCDB": {
+   "timestamp": "20070213053845",
+   "url": "http://dcpp.net:80/wiki/index.php/DCDB"
+  },
+  "DCDM": {
+   "timestamp": "20060509055103",
+   "url": "http://www.dcpp.net:80/wiki/index.php/DCDM"
+  },
+  "DCDMPlusPlus": {
+   "timestamp": "20070203213140",
+   "url": "http://www.dcpp.net:80/wiki/index.php/DCDMPlusPlus"
+  },
+  "DCGUI": {
+   "timestamp": "20060519112751",
+   "url": "http://www.dcpp.net:80/wiki/index.php/DCGUI"
+  },
+  "DCGUI-QT": {
+   "timestamp": "20060518085604",
+   "url": "http://www.dcpp.net:80/wiki/index.php/DCGUI-QT"
+  },
+  "DCHPlusPlus": {
+   "timestamp": "20070210115216",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=DCHPlusPlus&amp;action=edit&amp;section=1"
+  },
+  "DCHPlusPlus/": {
+   "timestamp": "20070102052728",
+   "url": "http://www.dcpp.net:80/wiki/index.php/DCHPlusPlus/"
+  },
+  "DCHsharp": {
+   "timestamp": "20070203132254",
+   "url": "http://www.dcpp.net:80/wiki/index.php/DCHsharp"
+  },
+  "Dchub": {
+   "timestamp": "20070204100215",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Dchub&amp;action=edit"
+  },
+  "DConnect_Daemon": {
+   "timestamp": "20070210092219",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=DConnect_Daemon&amp;amp%3Bprintable=yes&amp;printable=yes"
+  },
+  "Dcosx": {
+   "timestamp": "20060519112819",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Dcosx"
+  },
+  "DCPlusPlus": {
+   "timestamp": "20070209003415",
+   "url": "http://www.dcpp.net:80/wiki/index.php/DCPlusPlus"
+  },
+  "DCPlusPlus_Timer": {
+   "timestamp": "20060519071519",
+   "url": "http://www.dcpp.net:80/wiki/index.php/DCPlusPlus_Timer"
+  },
+  "DCPlusPlusK": {
+   "timestamp": "20060519113039",
+   "url": "http://www.dcpp.net:80/wiki/index.php/DCPlusPlusK"
+  },
+  "DCPlusPlusK_CDM": {
+   "timestamp": "20070203182831",
+   "url": "http://dcpp.net:80/wiki/index.php/DCPlusPlusK_CDM"
+  },
+  "DCPRO": {
+   "timestamp": "20070203195957",
+   "url": "http://www.dcpp.net:80/wiki/index.php/DCPRO"
+  },
+  "Dcsearch": {
+   "timestamp": "20070213054057",
+   "url": "http://dcpp.net:80/wiki/index.php/Dcsearch"
+  },
+  "Dcsh": {
+   "timestamp": "20061217150825",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Dcsh&amp;redirect=no"
+  },
+  "DCSH": {
+   "timestamp": "20070204113053",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=DCSH&amp;action=edit"
+  },
+  "DCSharp": {
+   "timestamp": "20070204042353",
+   "url": "http://www.dcpp.net:80/wiki/index.php/DCSharp"
+  },
+  "DCTC": {
+   "timestamp": "20070213073614",
+   "url": "http://dcpp.net:80/wiki/index.php/DCTC"
+  },
+  "DCWatch": {
+   "timestamp": "20070213073544",
+   "url": "http://dcpp.net:80/wiki/index.php/DCWatch"
+  },
+  "DcXx": {
+   "timestamp": "20060519112605",
+   "url": "http://www.dcpp.net:80/wiki/index.php/DcXx"
+  },
+  "DDCH": {
+   "timestamp": "20060507035501",
+   "url": "http://www.dcpp.net:80/wiki/index.php/DDCH"
+  },
+  "DDCPlusPlus": {
+   "timestamp": "20070204003302",
+   "url": "http://www.dcpp.net:80/wiki/index.php/DDCPlusPlus"
+  },
+  "Delayed_entry": {
+   "timestamp": "20070203180323",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Delayed_entry"
+  },
+  "DHub": {
+   "timestamp": "20070213060606",
+   "url": "http://dcpp.net:80/wiki/index.php/DHub"
+  },
+  "Doldaconnect": {
+   "timestamp": "20060524082852",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Doldaconnect"
+  },
+  "FulDC": {
+   "timestamp": "20060906112147",
+   "url": "http://www.dcpp.net:80/wiki/index.php/FulDC"
+  },
+  "GetTestZBlock": {
+   "timestamp": "20060519082103",
+   "url": "http://www.dcpp.net:80/wiki/index.php/GetTestZBlock"
+  },
+  "GetZBlock": {
+   "timestamp": "20070204095900",
+   "url": "http://www.dcpp.net:80/wiki/index.php/GetZBlock"
+  },
+  "GLO-Search": {
+   "timestamp": "20070213060321",
+   "url": "http://dcpp.net:80/wiki/index.php/GLO-Search"
+  },
+  "GoofyPlusPlus": {
+   "timestamp": "20060519071234",
+   "url": "http://www.dcpp.net:80/wiki/index.php/GoofyPlusPlus"
+  },
+  "GPL": {
+   "timestamp": "20070204042144",
+   "url": "http://www.dcpp.net:80/wiki/index.php/GPL"
+  },
+  "GTKdc": {
+   "timestamp": "20060519112832",
+   "url": "http://www.dcpp.net:80/wiki/index.php/GTKdc"
+  },
+  "GtkDC": {
+   "timestamp": "20061212171709",
+   "url": "http://www.dcpp.net:80/wiki/index.php/GtkDC"
+  },
+  "HeXHub": {
+   "timestamp": "20060526153204",
+   "url": "http://www.dcpp.net:80/wiki/index.php/HeXHub"
+  },
+  "Hub": {
+   "timestamp": "20070207045513",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Hub&amp;printable=yes"
+  },
+  "Hub_Performance": {
+   "timestamp": "20070204142904",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Hub_Performance&amp;action=edit&amp;section=9"
+  },
+  "Hub_software_detection": {
+   "timestamp": "20070204112515",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Hub_software_detection"
+  },
+  "HubConfig": {
+   "timestamp": "20060519082051",
+   "url": "http://www.dcpp.net:80/wiki/index.php/HubConfig"
+  },
+  "Hubetta": {
+   "timestamp": "20070207071545",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Hubetta&amp;curid=1715&amp;diff=4457&amp;oldid=0"
+  },
+  "Hublist": {
+   "timestamp": "20070203195416",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Hublist"
+  },
+  "Hublist_Pinger": {
+   "timestamp": "20060518014813",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Hublist_Pinger&amp;action=history"
+  },
+  "HubRules": {
+   "timestamp": "20070210091910",
+   "url": "http://www.dcpp.net:80/wiki/index.php/HubRules"
+  },
+  "Hubs": {
+   "timestamp": "20070204142320",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Hubs&amp;action=edit&amp;section=3"
+  },
+  "Huffman_Encoded_File_Format": {
+   "timestamp": "20060905013238",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Huffman_Encoded_File_Format"
+  },
+  "IceDCPlusPlus": {
+   "timestamp": "20070204024049",
+   "url": "http://www.dcpp.net:80/wiki/index.php/IceDCPlusPlus"
+  },
+  "IDCH": {
+   "timestamp": "20060527022341",
+   "url": "http://www.dcpp.net:80/wiki/index.php/IDCH"
+  },
+  "IDCPlusPlus": {
+   "timestamp": "20070203180436",
+   "url": "http://www.dcpp.net:80/wiki/index.php/IDCPlusPlus"
+  },
+  "IHUB": {
+   "timestamp": "20060602091850",
+   "url": "http://dcpp.net:80/wiki/index.php/IHUB"
+  },
+  "JdbHub": {
+   "timestamp": "20060905064736",
+   "url": "http://www.dcpp.net:80/wiki/index.php/JdbHub"
+  },
+  "JxHub": {
+   "timestamp": "20070204002747",
+   "url": "http://www.dcpp.net:80/wiki/index.php/JxHub"
+  },
+  "KoalaDC": {
+   "timestamp": "20060519112922",
+   "url": "http://www.dcpp.net:80/wiki/index.php/KoalaDC"
+  },
+  "LDCPlusPlus": {
+   "timestamp": "20070204070932",
+   "url": "http://www.dcpp.net:80/wiki/index.php/LDCPlusPlus"
+  },
+  "LGPL": {
+   "timestamp": "20060518102437",
+   "url": "http://www.dcpp.net:80/wiki/index.php/LGPL"
+  },
+  "LockToKey": {
+   "timestamp": "20070210091818",
+   "url": "http://www.dcpp.net:80/wiki/index.php/LockToKey"
+  },
+  "Main_Page": {
+   "timestamp": "20070221104910",
+   "url": "http://dcpp.net:80/wiki/index.php/Main_Page"
+  },
+  "McDCPlusPlus": {
+   "timestamp": "20061007173917",
+   "url": "http://www.dcpp.net:80/wiki/index.php/McDCPlusPlus"
+  },
+  "MDCH": {
+   "timestamp": "20060518102842",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=MDCH&amp;action=edit&amp;section=1"
+  },
+  "Mdcplusplus": {
+   "timestamp": "20060519071341",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Mdcplusplus"
+  },
+  "Microdc": {
+   "timestamp": "20070204095850",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Microdc"
+  },
+  "MiniSlots": {
+   "timestamp": "20070204142540",
+   "url": "http://www.dcpp.net:80/wiki/index.php/MiniSlots"
+  },
+  "Mircdc": {
+   "timestamp": "20060519112855",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Mircdc"
+  },
+  "MLDonkey": {
+   "timestamp": "20070204071305",
+   "url": "http://www.dcpp.net:80/wiki/index.php/MLDonkey"
+  },
+  "Moglo": {
+   "timestamp": "20070213055736",
+   "url": "http://dcpp.net:80/wiki/index.php/Moglo"
+  },
+  "MoGLO": {
+   "timestamp": "20070213073255",
+   "url": "http://dcpp.net:80/wiki/index.php/MoGLO"
+  },
+  "MOSPlusPlus": {
+   "timestamp": "20070213060012",
+   "url": "http://dcpp.net:80/wiki/index.php/MOSPlusPlus"
+  },
+  "MPPS": {
+   "timestamp": "20060902014305",
+   "url": "http://www.dcpp.net:80/wiki/index.php/MPPS"
+  },
+  "MyHub": {
+   "timestamp": "20070205141802",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=MyHub&amp;printable=yes"
+  },
+  "NAAF": {
+   "timestamp": "20070204100028",
+   "url": "http://www.dcpp.net:80/wiki/index.php/NAAF"
+  },
+  "NeXTPlusPlus": {
+   "timestamp": "20060517183843",
+   "url": "http://www.dcpp.net:80/wiki/index.php/NeXTPlusPlus"
+  },
+  "NitroHub": {
+   "timestamp": "20070205094446",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=NitroHub&amp;action=edit&amp;section=1"
+  },
+  "NMDC": {
+   "timestamp": "20070216104716",
+   "url": "http://www.dcpp.net:80/wiki/index.php/NMDC"
+  },
+  "Nmdc-hub": {
+   "timestamp": "20070204231648",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Nmdc-hub&amp;action=edit"
+  },
+  "NMDC_Client-Client_Protocol": {
+   "timestamp": "20060720130342",
+   "url": "http://www.dcpp.net:80/wiki/index.php/NMDC_Client-Client_Protocol"
+  },
+  "NMDC_Client-Hub_Protocol": {
+   "timestamp": "20070213073744",
+   "url": "http://dcpp.net:80/wiki/index.php/NMDC_Client-Hub_Protocol"
+  },
+  "NMDC_Hub": {
+   "timestamp": "20070210223758",
+   "url": "http://www.dcpp.net:80/wiki/index.php/NMDC_Hub"
+  },
+  "NMDC_vs_DCPlusPlus": {
+   "timestamp": "20061007122759",
+   "url": "http://www.dcpp.net:80/wiki/index.php/NMDC_vs_DCPlusPlus"
+  },
+  "NMDCH": {
+   "timestamp": "20070203195825",
+   "url": "http://www.dcpp.net:80/wiki/index.php/NMDCH"
+  },
+  "NoGetINFO": {
+   "timestamp": "20061128162439",
+   "url": "http://dcpp.net:80/wiki/index.php/NoGetINFO"
+  },
+  "NoHello": {
+   "timestamp": "20070203132157",
+   "url": "http://www.dcpp.net:80/wiki/index.php/NoHello"
+  },
+  "November_22": {
+   "timestamp": "20070204041918",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=November_22&amp;action=edit"
+  },
+  "Odc": {
+   "timestamp": "20061213035929",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Odc"
+  },
+  "ODCH": {
+   "timestamp": "20070203180614",
+   "url": "http://www.dcpp.net:80/wiki/index.php/ODCH"
+  },
+  "OmegaPlusPlus": {
+   "timestamp": "20060519071407",
+   "url": "http://www.dcpp.net:80/wiki/index.php/OmegaPlusPlus"
+  },
+  "Open_DC_Hub": {
+   "timestamp": "20070204090755",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Open_DC_Hub&amp;action=edit"
+  },
+  "OpenDC": {
+   "timestamp": "20070204042339",
+   "url": "http://www.dcpp.net:80/wiki/index.php/OpenDC"
+  },
+  "OpenDCd": {
+   "timestamp": "20070204090443",
+   "url": "http://www.dcpp.net:80/wiki/index.php/OpenDCd"
+  },
+  "Orph": {
+   "timestamp": "20070203160433",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Orph"
+  },
+  "Packet_Dump_of_Client-Client_Handshake": {
+   "timestamp": "20070203160953",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Packet_Dump_of_Client-Client_Handshake"
+  },
+  "PDCPlusPlus": {
+   "timestamp": "20060519113054",
+   "url": "http://www.dcpp.net:80/wiki/index.php/PDCPlusPlus"
+  },
+  "PeerwebDCPlusPlus": {
+   "timestamp": "20070204100530",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=PeerwebDCPlusPlus&amp;action=edit&amp;section=1"
+  },
+  "Phantom": {
+   "timestamp": "20070203195747",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Phantom"
+  },
+  "PhantomDCPlusPlus": {
+   "timestamp": "20060519113110",
+   "url": "http://www.dcpp.net:80/wiki/index.php/PhantomDCPlusPlus"
+  },
+  "PHP": {
+   "timestamp": "20061012121550",
+   "url": "http://www.dcpp.net:80/wiki/index.php/PHP"
+  },
+  "PhpDC": {
+   "timestamp": "20070204112741",
+   "url": "http://www.dcpp.net:80/wiki/index.php/PhpDC"
+  },
+  "PHPDC-Hub": {
+   "timestamp": "20070204100109",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=PHPDC-Hub&amp;printable=yes"
+  },
+  "PtokaX": {
+   "timestamp": "20070206042353",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=PtokaX&amp;curid=1033&amp;action=history"
+  },
+  "Public_Hublists": {
+   "timestamp": "20070220180427",
+   "url": "http://dcpp.net:80/wiki/index.php/Public_Hublists"
+  },
+  "Py-dchub": {
+   "timestamp": "20070204141855",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Py-dchub"
+  },
+  "PyDC": {
+   "timestamp": "20060519112717",
+   "url": "http://www.dcpp.net:80/wiki/index.php/PyDC"
+  },
+  "Qhub": {
+   "timestamp": "20070204112606",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Qhub"
+  },
+  "QuickDC": {
+   "timestamp": "20070203231239",
+   "url": "http://dcpp.net:80/wiki/index.php/QuickDC"
+  },
+  "QuickList": {
+   "timestamp": "20070217211523",
+   "url": "http://dcpp.net:80/wiki/index.php?title=QuickList&amp;action=edit&amp;section=10"
+  },
+  "RDCPlusPlus": {
+   "timestamp": "20070203180914",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=RDCPlusPlus&amp;action=edit"
+  },
+  "ReaperHub": {
+   "timestamp": "20061007122822",
+   "url": "http://www.dcpp.net:80/wiki/index.php/ReaperHub"
+  },
+  "RedirectHub": {
+   "timestamp": "20070204141630",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=RedirectHub&amp;printable=yes"
+  },
+  "Registering_hubs": {
+   "timestamp": "20070203200242",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Registering_hubs&amp;action=edit"
+  },
+  "Sababadc": {
+   "timestamp": "20060515170946",
+   "url": "http://dcpp.net:80/wiki/index.php/Sababadc"
+  },
+  "SababaDC": {
+   "timestamp": "20070203202618",
+   "url": "http://dcpp.net:80/wiki/index.php?title=SababaDC&amp;action=edit"
+  },
+  "SasserPlusPlus": {
+   "timestamp": "20060518042113",
+   "url": "http://www.dcpp.net:80/wiki/index.php/SasserPlusPlus"
+  },
+  "SbHub": {
+   "timestamp": "20070204100132",
+   "url": "http://www.dcpp.net:80/wiki/index.php/SbHub"
+  },
+  "SdHubPlusPlus": {
+   "timestamp": "20070205013431",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=SdHubPlusPlus&amp;amp%3Baction=edit&amp;printable=yes"
+  },
+  "Search_Bots": {
+   "timestamp": "20070213060001",
+   "url": "http://dcpp.net:80/wiki/index.php/Search_Bots"
+  },
+  "SecuredExecutor": {
+   "timestamp": "20060509055223",
+   "url": "http://www.dcpp.net:80/wiki/index.php/SecuredExecutor"
+  },
+  "Shadowdc": {
+   "timestamp": "20070205184017",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Shadowdc&amp;curid=1050&amp;diff=4615&amp;oldid=4304"
+  },
+  "ShakesPeer": {
+   "timestamp": "20070204003141",
+   "url": "http://www.dcpp.net:80/wiki/index.php/ShakesPeer"
+  },
+  "Share": {
+   "timestamp": "20070203132422",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Share"
+  },
+  "Shasta": {
+   "timestamp": "20070204090432",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Shasta"
+  },
+  "SoberPlusPlus": {
+   "timestamp": "20060519071419",
+   "url": "http://www.dcpp.net:80/wiki/index.php/SoberPlusPlus"
+  },
+  "StrongDCPlusPlus": {
+   "timestamp": "20070217211414",
+   "url": "http://dcpp.net:80/wiki/index.php?title=StrongDCPlusPlus&amp;action=edit"
+  },
+  "SubShare": {
+   "timestamp": "20060519113022",
+   "url": "http://www.dcpp.net:80/wiki/index.php/SubShare"
+  },
+  "Tkhub": {
+   "timestamp": "20070204003400",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Tkhub&amp;action=edit"
+  },
+  "TTH_Hash": {
+   "timestamp": "20070204112909",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=TTH_Hash&amp;printable=yes"
+  },
+  "TTHF": {
+   "timestamp": "20070204071105",
+   "url": "http://www.dcpp.net:80/wiki/index.php/TTHF"
+  },
+  "TTHL": {
+   "timestamp": "20060904064816",
+   "url": "http://www.dcpp.net:80/wiki/index.php/TTHL"
+  },
+  "TTHSearch": {
+   "timestamp": "20070204142655",
+   "url": "http://www.dcpp.net:80/wiki/index.php/TTHSearch"
+  },
+  "UltimateHub": {
+   "timestamp": "20070210003921",
+   "url": "http://www.dcpp.net:80/wiki/index.php/UltimateHub"
+  },
+  "Unavailable_Hubs": {
+   "timestamp": "20070203225124",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Unavailable_Hubs&amp;action=history"
+  },
+  "Unicode_support": {
+   "timestamp": "20061208143622",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Unicode_support"
+  },
+  "Unmaintained_Clients": {
+   "timestamp": "20061212171630",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Unmaintained_Clients"
+  },
+  "Unmaintained_Hubs": {
+   "timestamp": "20070213060913",
+   "url": "http://dcpp.net:80/wiki/index.php/Unmaintained_Hubs"
+  },
+  "UserCommand": {
+   "timestamp": "20070203101311",
+   "url": "http://www.dcpp.net:80/wiki/index.php/UserCommand"
+  },
+  "UserIP2": {
+   "timestamp": "20061110175757",
+   "url": "http://dcpp.net:80/wiki/index.php/UserIP2"
+  },
+  "Valknut": {
+   "timestamp": "20070210144704",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Valknut"
+  },
+  "Verlihub": {
+   "timestamp": "20070204142717",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Verlihub&amp;printable=yes"
+  },
+  "ViewportOptions": {
+   "timestamp": "20070204112415",
+   "url": "http://www.dcpp.net:80/wiki/index.php/ViewportOptions"
+  },
+  "WxDC": {
+   "timestamp": "20070213072637",
+   "url": "http://dcpp.net:80/wiki/index.php/WxDC"
+  },
+  "X-hub": {
+   "timestamp": "20070204002932",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=X-hub&amp;printable=yes"
+  },
+  "XHub": {
+   "timestamp": "20070204003246",
+   "url": "http://www.dcpp.net:80/wiki/index.php/XHub"
+  },
+  "XionPlusPlus": {
+   "timestamp": "20060602102150",
+   "url": "http://dcpp.net:80/wiki/index.php?title=XionPlusPlus&amp;curid=1807&amp;action=history"
+  },
+  "XmlBZList": {
+   "timestamp": "20060522023038",
+   "url": "http://www.dcpp.net:80/wiki/index.php/XmlBZList"
+  },
+  "Y.A.B.B.A.": {
+   "timestamp": "20070210224153",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Y.A.B.B.A.&amp;amp%3Bprintable=yes&amp;printable=yes"
+  },
+  "Yabba": {
+   "timestamp": "20070210145045",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Yabba&amp;redirect=no"
+  },
+  "YADCH": {
+   "timestamp": "20070204003317",
+   "url": "http://www.dcpp.net:80/wiki/index.php/YADCH"
+  },
+  "Yhub": {
+   "timestamp": "20070203160312",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Yhub"
+  },
+  "YnHub": {
+   "timestamp": "20070204003058",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=YnHub&amp;action=history"
+  },
+  "ZDCPlusPlus": {
+   "timestamp": "20061010084059",
+   "url": "http://www.dcpp.net:80/wiki/index.php/ZDCPlusPlus"
+  },
+  "ZionPlusPlus": {
+   "timestamp": "20070203132719",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=ZionPlusPlus&amp;printable=yes"
+  },
+  "ZionPlusPlusBlue": {
+   "timestamp": "20070203160657",
+   "url": "http://www.dcpp.net:80/wiki/index.php/ZionPlusPlusBlue"
+  },
+  "ZionPlusPlusGreen": {
+   "timestamp": "20070124133210",
+   "url": "http://dcpp.net:80/wiki/index.php/ZionPlusPlusGreen"
+  },
+  "ZionPlusPlusYellow": {
+   "timestamp": "20070203195712",
+   "url": "http://www.dcpp.net:80/wiki/index.php/ZionPlusPlusYellow"
+  },
+  "ZLIG": {
+   "timestamp": "20060906040728",
+   "url": "http://www.dcpp.net:80/wiki/index.php/ZLIG"
+  },
+  "$Capabilities": {
+   "timestamp": "20070115172758",
+   "url": "http://dcpp.net:80/wiki/index.php?title=%24Capabilities&amp;action=edit"
+  },
+  "$ClientID": {
+   "timestamp": "20060513091548",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=%24ClientID&amp;action=edit"
+  },
+  "$MultiConnectToMe": {
+   "timestamp": "20070204222409",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=%24MultiConnectToMe&amp;action=edit"
+  },
+  "$MultiSearch": {
+   "timestamp": "20070204235509",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=%24MultiSearch&amp;action=edit"
+  },
+  "2002": {
+   "timestamp": "20060518042014",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=2002&amp;action=edit"
+  },
+  "2006": {
+   "timestamp": "20070204100201",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=2006&amp;action=edit"
+  },
+  "Active_mode": {
+   "timestamp": "20070204024417",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Active_mode&amp;action=edit"
+  },
+  "AngelHub": {
+   "timestamp": "20061007173626",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=AngelHub&amp;action=edit"
+  },
+  "Blue_Edge": {
+   "timestamp": "20060518141835",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Blue_Edge&amp;action=edit"
+  },
+  "Bot": {
+   "timestamp": "20070204003204",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Bot&amp;action=edit"
+  },
+  "CDM": {
+   "timestamp": "20060509055230",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=CDM&amp;action=edit"
+  },
+  "DCGui": {
+   "timestamp": "20070203101220",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=DCGui&amp;action=edit"
+  },
+  "December_04": {
+   "timestamp": "20070203160923",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=December_04&amp;action=edit"
+  },
+  "GloSearch": {
+   "timestamp": "20070204235737",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=GloSearch&amp;action=edit"
+  },
+  "Goodtim": {
+   "timestamp": "20060518141714",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Goodtim&amp;action=edit"
+  },
+  "GSDCHub": {
+   "timestamp": "20061209000407",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=GSDCHub&amp;action=edit"
+  },
+  "ImpHub": {
+   "timestamp": "20070203101419",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=ImpHub&amp;action=edit"
+  },
+  "ISDCH": {
+   "timestamp": "20061212171656",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=ISDCH&amp;action=edit"
+  },
+  "January_9": {
+   "timestamp": "20060518163122",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=January_9&amp;action=edit"
+  },
+  "Jose_Rivera": {
+   "timestamp": "20060518133631",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Jose_Rivera&amp;action=edit"
+  },
+  "Jove": {
+   "timestamp": "20070204224011",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Jove&amp;action=edit"
+  },
+  "LatHack": {
+   "timestamp": "20070204095951",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=LatHack&amp;action=edit"
+  },
+  "LinuxDCHub": {
+   "timestamp": "20070203132628",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=LinuxDCHub&amp;action=edit"
+  },
+  "March_12": {
+   "timestamp": "20070203224652",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=March_12&amp;action=edit"
+  },
+  "March_26": {
+   "timestamp": "20060518152622",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=March_26&amp;action=edit"
+  },
+  "MobileDC": {
+   "timestamp": "20070205065739",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=MobileDC&amp;action=edit"
+  },
+  "Netcomandos": {
+   "timestamp": "20070204235634",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Netcomandos&amp;action=edit"
+  },
+  "Nimaci": {
+   "timestamp": "20061212171120",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Nimaci&amp;action=edit"
+  },
+  "NMDC-HUB": {
+   "timestamp": "20070204224002",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=NMDC-HUB&amp;action=edit"
+  },
+  "NMDC_(protocol)": {
+   "timestamp": "20060601212916",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=NMDC_%28protocol%29&amp;action=edit"
+  },
+  "OpPlus": {
+   "timestamp": "20070203132324",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=OpPlus&amp;action=edit"
+  },
+  "Passive_mode": {
+   "timestamp": "20060721143313",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Passive_mode&amp;action=edit"
+  },
+  "Ryalth": {
+   "timestamp": "20070204112651",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Ryalth&amp;action=edit"
+  },
+  "September_27": {
+   "timestamp": "20060518121440",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=September_27&amp;action=edit"
+  },
+  "Slot": {
+   "timestamp": "20070206011039",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Slot&amp;action=edit"
+  },
+  "Sparrow": {
+   "timestamp": "20061213084544",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Sparrow&amp;action=edit"
+  },
+  "Tiny_Box": {
+   "timestamp": "20060518141823",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Tiny_Box&amp;action=edit"
+  },
+  "TnT": {
+   "timestamp": "20070204090608",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=TnT&amp;action=edit"
+  },
+  "UserIP": {
+   "timestamp": "20070204002915",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=UserIP&amp;action=edit"
+  },
+  "Voltron": {
+   "timestamp": "20060518141740",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Voltron&amp;action=edit"
+  },
+  "SpeciRecentchangeslinked": {
+   "timestamp": "20060926170933",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=SpeciRecentchangeslinked&amp;target=PHPDC-Hub&amp;hideminor=0&amp;days=7&amp;limit=50"
+  },
+  "SpeciIpblocklist": {
+   "timestamp": "20060925075042",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=SpeciIpblocklist&amp;ip=&amp;limit=100&amp;offset=0"
+  }
+ },
+ "categories": {
+  "Category:ADC": {
+   "timestamp": "20070203224351",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Category:ADC"
+  },
+  "Category:ADC_clients": {
+   "timestamp": "20070204090454",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Category:ADC_clients"
+  },
+  "Category:ADC_extensions": {
+   "timestamp": "20070204090526",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Category:ADC_extensions"
+  },
+  "Category:ADC_hubs": {
+   "timestamp": "20070204095927",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Category:ADC_hubs"
+  },
+  "Category:DC_Bots": {
+   "timestamp": "20070213060410",
+   "url": "http://dcpp.net:80/wiki/index.php/Category:DC_Bots"
+  },
+  "Category:DC_clients": {
+   "timestamp": "20070213053821",
+   "url": "http://dcpp.net:80/wiki/index.php/Category:DC_clients"
+  },
+  "Category:DC_hubs": {
+   "timestamp": "20070204142750",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Category:DC_hubs&amp;printable=yes"
+  },
+  "Category:DC_infrastructure": {
+   "timestamp": "20070204112641",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Category:DC_infrastructure"
+  },
+  "Category:FreeBSD_DC_hubs": {
+   "timestamp": "20070204071156",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Category:FreeBSD_DC_hubs"
+  },
+  "Category:Linux_DC_hubs": {
+   "timestamp": "20070204024223",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Category:Linux_DC_hubs"
+  },
+  "Category:NMDC_commands": {
+   "timestamp": "20060720055022",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Category:NMDC_commands"
+  },
+  "Category:NMDC_Protocol_Extensions": {
+   "timestamp": "20070204003629",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Category:NMDC_Protocol_Extensions"
+  },
+  "Category:Obsolete_articles": {
+   "timestamp": "20070203224831",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Category:Obsolete_articles"
+  },
+  "Category:Obsolete_software": {
+   "timestamp": "20070213054025",
+   "url": "http://dcpp.net:80/wiki/index.php/Category:Obsolete_software"
+  },
+  "Category:Proposals": {
+   "timestamp": "20060902204000",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Category:Proposals"
+  },
+  "Category:Protocol_documentation": {
+   "timestamp": "20070204003120",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Category:Protocol_documentation"
+  },
+  "Category:Software": {
+   "timestamp": "20070204071144",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Category:Software"
+  },
+  "Category:Windows_DC_clients": {
+   "timestamp": "20070203100742",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Category:Windows_DC_clients"
+  },
+  "Category:Windows_DC_hubs": {
+   "timestamp": "20070204071243",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Category:Windows_DC_hubs"
+  }
+ },
+ "files": {
+  "Image:Bcdcpp0.686b.PNG": {
+   "timestamp": "20060518142211",
+   "url": "http://dcpp.net:80/wiki/index.php?title=Image:Bcdcpp0.686b.PNG&amp;action=edit&amp;externaledit=true&amp;mode=file"
+  },
+  "Image:BlackDC.png": {
+   "timestamp": "20060513094211",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Image:BlackDC.png"
+  },
+  "Image:DCHSharp-0.6-Beta.PNG": {
+   "timestamp": "20060518141636",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Image:DCHSharp-0.6-Beta.PNG"
+  },
+  "Image:DCPlusPlus_hublist.png": {
+   "timestamp": "20061130012430",
+   "url": "http://dcpp.net:80/wiki/index.php/Image:DCPlusPlus_hublist.png"
+  },
+  "Image:Lm128.png": {
+   "timestamp": "20060506153818",
+   "url": "http://dcpp.net:80/wiki/index.php/Image:Lm128.png"
+  },
+  "Image:NMDCv1.0beta9.png": {
+   "timestamp": "20070205013313",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Image:NMDCv1.0beta9.png&amp;action=edit&amp;externaledit=true&amp;mode=file"
+  },
+  "Image:YABBA.png": {
+   "timestamp": "20070210145148",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Image:YABBA.png"
+  }
+ },
+ "meta": {
+  "Category_talk:DC_hubs": {
+   "timestamp": "20070203213113",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Category_talk:DC_hubs&amp;action=edit"
+  },
+  "DCppWiki:About": {
+   "timestamp": "20070204091300",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=DCppWiki:About&amp;amp%3Baction=edit&amp;printable=yes"
+  },
+  "DCppWiki:Community_Portal": {
+   "timestamp": "20060210081233",
+   "url": "http://www.dcpp.net:80/wiki/index.php/DCppWiki:Community_Portal"
+  },
+  "DCppWiki:Current_events": {
+   "timestamp": "20070216045321",
+   "url": "http://dcpp.net:80/wiki/index.php/DCppWiki%3ACurrent_events"
+  },
+  "DCppWiki:General_disclaimer": {
+   "timestamp": "20070205094341",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=DCppWiki:General_disclaimer&amp;action=edit"
+  },
+  "DCppWiki:Privacy_policy": {
+   "timestamp": "20070209003256",
+   "url": "http://www.dcpp.net:80/wiki/index.php/DCppWiki:Privacy_policy"
+  },
+  "DCppWiki:Protected_page": {
+   "timestamp": "20060114064906",
+   "url": "http://www.dcpp.net:80/wiki/index.php/DCppWiki:Protected_page"
+  },
+  "DCppWiki:Site_support": {
+   "timestamp": "20060210081215",
+   "url": "http://www.dcpp.net:80/wiki/index.php/DCppWiki:Site_support"
+  },
+  "DCppWiki_talk:About": {
+   "timestamp": "20070204235724",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=DCppWiki_talk:About&amp;action=edit&amp;section=new"
+  },
+  "DCppWiki_talk:Current_events": {
+   "timestamp": "20070216045748",
+   "url": "http://dcpp.net:80/wiki/index.php/DCppWiki_talk%3ACurrent_events"
+  },
+  "DCppWiki_talk:General_disclaimer": {
+   "timestamp": "20070205141556",
+   "url": "http://www.dcpp.net:80/wiki/index.php/DCppWiki_talk:General_disclaimer"
+  },
+  "Help:Contents": {
+   "timestamp": "20070205013446",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Help:Contents&amp;printable=yes"
+  },
+  "Help:Editing": {
+   "timestamp": "20070219134114",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Help:Editing"
+  },
+  "MediaWiki:Currentevents-url": {
+   "timestamp": "20060526155717",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=MediaWiki:Currentevents-url&amp;curid=139&amp;diff=4358&amp;oldid=1714"
+  },
+  "Talk:$BotINFO": {
+   "timestamp": "20061212171723",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Talk:%24BotINFO"
+  },
+  "Talk:$Hello": {
+   "timestamp": "20060513083241",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Talk:%24Hello"
+  },
+  "Talk:$Kick": {
+   "timestamp": "20060513090423",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Talk:%24Kick"
+  },
+  "Talk:$MyINFO": {
+   "timestamp": "20070204141837",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Talk:%24MyINFO"
+  },
+  "Talk:$NickList": {
+   "timestamp": "20060723234915",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Talk:%24NickList"
+  },
+  "Talk:$Search": {
+   "timestamp": "20060905233611",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Talk:%24Search"
+  },
+  "Talk:$SR": {
+   "timestamp": "20070204041857",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Talk:%24SR"
+  },
+  "Talk:$To": {
+   "timestamp": "20060513090308",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Talk:%24To"
+  },
+  "Talk:$UserIP": {
+   "timestamp": "20060518113319",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Talk:%24UserIP"
+  },
+  "Talk:$Z": {
+   "timestamp": "20060414015257",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Talk:%24Z"
+  },
+  "Talk:-": {
+   "timestamp": "20060721034031",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:-&amp;amp%3Baction=edit&amp;printable=yes"
+  },
+  "Talk:ADC": {
+   "timestamp": "20070204090517",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Talk:ADC"
+  },
+  "Talk:ApexDCPlusPlus": {
+   "timestamp": "20061009222526",
+   "url": "http://dcpp.net:80/wiki/index.php/Talk:ApexDCPlusPlus"
+  },
+  "Talk:ASH": {
+   "timestamp": "20060518051859",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Talk:ASH"
+  },
+  "Talk:BCDCPlusPlus": {
+   "timestamp": "20060518044017",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:BCDCPlusPlus&amp;action=edit&amp;section=new"
+  },
+  "Talk:BDCH": {
+   "timestamp": "20070204141715",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:BDCH&amp;action=edit"
+  },
+  "Talk:Chat_only": {
+   "timestamp": "20060526153339",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Talk:Chat_only"
+  },
+  "Talk:Client-Hub_Protocol": {
+   "timestamp": "20070205130841",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:Client-Hub_Protocol&amp;amp%3Baction=edit&amp;printable=yes"
+  },
+  "Talk:Clients": {
+   "timestamp": "20070203195536",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Talk:Clients"
+  },
+  "Talk:Dchub": {
+   "timestamp": "20061008235057",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:Dchub&amp;action=edit"
+  },
+  "Talk:DCSH": {
+   "timestamp": "20070203195427",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Talk:DCSH"
+  },
+  "Talk:Hub_software_detection": {
+   "timestamp": "20060905174644",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Talk:Hub_software_detection"
+  },
+  "Talk:Hubs": {
+   "timestamp": "20070206042319",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:Hubs&amp;amp%3Baction=edit&amp;printable=yes"
+  },
+  "Talk:LDCPlusPlus": {
+   "timestamp": "20060518140707",
+   "url": "http://dcpp.net:80/wiki/index.php?title=Talk:LDCPlusPlus&amp;amp%3Baction=edit&amp;printable=yes"
+  },
+  "Talk:LockToKey": {
+   "timestamp": "20070210115323",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:LockToKey&amp;action=edit"
+  },
+  "Talk:Main_Page": {
+   "timestamp": "20070204071438",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Talk:Main_Page"
+  },
+  "Talk:NitroHub": {
+   "timestamp": "20061212170913",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Talk:NitroHub"
+  },
+  "Talk:NMDC": {
+   "timestamp": "20070204113323",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:NMDC&amp;action=edit&amp;section=1"
+  },
+  "Talk:NMDC_Client-Hub_Protocol": {
+   "timestamp": "20070203180411",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Talk:NMDC_Client-Hub_Protocol"
+  },
+  "Talk:ODCH": {
+   "timestamp": "20061207064726",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Talk:ODCH"
+  },
+  "Talk:Open_DC_Hub": {
+   "timestamp": "20060907040148",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Talk:Open_DC_Hub"
+  },
+  "Talk:PeerwebDCPlusPlus": {
+   "timestamp": "20070204024840",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:PeerwebDCPlusPlus&amp;action=edit&amp;section=new"
+  },
+  "Talk:PHPDC-Hub": {
+   "timestamp": "20070203200010",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Talk:PHPDC-Hub"
+  },
+  "Talk:PtokaX": {
+   "timestamp": "20070203132455",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Talk:PtokaX"
+  },
+  "Talk:QuickList": {
+   "timestamp": "20060414015736",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Talk:QuickList"
+  },
+  "Talk:RedirectHub": {
+   "timestamp": "20070204142431",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Talk:RedirectHub"
+  },
+  "Talk:Registering_hubs": {
+   "timestamp": "20070203213630",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Talk:Registering_hubs"
+  },
+  "Talk:SababaDC": {
+   "timestamp": "20060519203852",
+   "url": "http://dcpp.net:80/wiki/index.php?title=Talk:SababaDC&amp;amp%3Bredirect=no&amp;printable=yes"
+  },
+  "Talk:Shadowdc": {
+   "timestamp": "20070203195800",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Talk:Shadowdc"
+  },
+  "Talk:ShakesPeer": {
+   "timestamp": "20060518113241",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Talk:ShakesPeer"
+  },
+  "Talk:Tkhub": {
+   "timestamp": "20070203180424",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Talk:Tkhub"
+  },
+  "Talk:UltimateHub": {
+   "timestamp": "20070210025928",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:UltimateHub&amp;action=edit&amp;section=new"
+  },
+  "Talk:Unicode_support": {
+   "timestamp": "20060721033754",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Talk:Unicode_support"
+  },
+  "Talk:X-hub": {
+   "timestamp": "20070204024145",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Talk:X-hub"
+  },
+  "Talk:Y.A.B.B.A.": {
+   "timestamp": "20070210145134",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Talk:Y.A.B.B.A."
+  },
+  "Talk:Yabba": {
+   "timestamp": "20070203160328",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Talk:Yabba"
+  },
+  "Talk:YADCH": {
+   "timestamp": "20060518055710",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Talk:YADCH"
+  },
+  "Talk:ZionPlusPlus": {
+   "timestamp": "20070204142043",
+   "url": "http://www.dcpp.net:80/wiki/index.php/Talk:ZionPlusPlus"
+  },
+  "Template:Supports_Extension": {
+   "timestamp": "20070203225500",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Template:Supports_Extension&amp;action=edit&amp;section=1"
+  },
+  "User:ATD": {
+   "timestamp": "20070204003214",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=User:ATD&amp;action=edit"
+  },
+  "User:Cologic": {
+   "timestamp": "20070204161515",
+   "url": "http://dcpp.net:80/wiki/index.php?title=User:Cologic&amp;action=edit"
+  },
+  "User:Corona": {
+   "timestamp": "20060518222211",
+   "url": "http://dcpp.net:80/wiki/index.php?title=User:Corona&amp;redirect=no"
+  },
+  "User:Fusbar": {
+   "timestamp": "20070204003328",
+   "url": "http://www.dcpp.net:80/wiki/index.php/User:Fusbar"
+  },
+  "User:GargoyleMT": {
+   "timestamp": "20070203224220",
+   "url": "http://www.dcpp.net:80/wiki/index.php/User:GargoyleMT"
+  },
+  "User:Jove": {
+   "timestamp": "20070205065751",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=User:Jove&amp;printable=yes"
+  },
+  "User:Ketsuron": {
+   "timestamp": "20070203195811",
+   "url": "http://www.dcpp.net:80/wiki/index.php/User:Ketsuron"
+  },
+  "User:Pseudo": {
+   "timestamp": "20070205183800",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=User:Pseudo&amp;action=edit"
+  },
+  "User:Sandos": {
+   "timestamp": "20070210064124",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=User:Sandos&amp;redirect=no"
+  },
+  "User:TheParanoidOne": {
+   "timestamp": "20070204100037",
+   "url": "http://www.dcpp.net:80/wiki/index.php/User:TheParanoidOne"
+  },
+  "User:TnT": {
+   "timestamp": "20070203160619",
+   "url": "http://www.dcpp.net:80/wiki/index.php/User:TnT"
+  },
+  "User:Tweety": {
+   "timestamp": "20070204095749",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=User:Tweety&amp;curid=1912&amp;diff=4617&amp;oldid=4616"
+  },
+  "User:Vylen": {
+   "timestamp": "20070204095804",
+   "url": "http://www.dcpp.net:80/wiki/index.php/User:Vylen"
+  },
+  "User_talk:Corona": {
+   "timestamp": "20060518140721",
+   "url": "http://dcpp.net:80/wiki/index.php?title=User_talk:Corona&amp;amp%3Baction=edit&amp;printable=yes"
+  },
+  "User_talk:GargoyleMT": {
+   "timestamp": "20070205130759",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=User_talk:GargoyleMT&amp;curid=1173&amp;diff=4613&amp;oldid=4607"
+  },
+  "User_talk:Ketsuron": {
+   "timestamp": "20070204112545",
+   "url": "http://www.dcpp.net:80/wiki/index.php/User_talk:Ketsuron"
+  },
+  "User_talk:TheParanoidOne": {
+   "timestamp": "20070203224142",
+   "url": "http://www.dcpp.net:80/wiki/index.php/User_talk:TheParanoidOne"
+  },
+  "Category_talk:ADC_hubs": {
+   "timestamp": "20060518062110",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Category_talk:ADC_hubs&amp;action=edit"
+  },
+  "Category_talk:DC_clients": {
+   "timestamp": "20060602044317",
+   "url": "http://dcpp.net:80/wiki/index.php?title=Category_talk:DC_clients&amp;action=edit"
+  },
+  "Category_talk:FreeBSD_DC_hubs": {
+   "timestamp": "20060518055559",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Category_talk:FreeBSD_DC_hubs&amp;action=edit"
+  },
+  "Category_talk:Linux_DC_hubs": {
+   "timestamp": "20060727171304",
+   "url": "http://dcpp.net:80/wiki/index.php?title=Category_talk:Linux_DC_hubs&amp;action=edit"
+  },
+  "Category_talk:NMDC_commands": {
+   "timestamp": "20060523194819",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Category_talk:NMDC_commands&amp;action=edit"
+  },
+  "Category_talk:NMDC_Protocol_Extensions": {
+   "timestamp": "20060519082732",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Category_talk:NMDC_Protocol_Extensions&amp;action=edit"
+  },
+  "Category_talk:Obsolete_software": {
+   "timestamp": "20060519113232",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Category_talk:Obsolete_software&amp;action=edit"
+  },
+  "Category_talk:Protocol_documentation": {
+   "timestamp": "20060518124045",
+   "url": "http://dcpp.net:80/wiki/index.php?title=Category_talk:Protocol_documentation&amp;action=edit"
+  },
+  "Category_talk:Software": {
+   "timestamp": "20060518064316",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Category_talk:Software&amp;action=edit"
+  },
+  "Category_talk:Windows_DC_clients": {
+   "timestamp": "20060519071635",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Category_talk:Windows_DC_clients&amp;action=edit"
+  },
+  "Category_talk:Windows_DC_hubs": {
+   "timestamp": "20060527022446",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Category_talk:Windows_DC_hubs&amp;action=edit"
+  },
+  "DCppWiki_talk:Privacy_policy": {
+   "timestamp": "20070107021910",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=DCppWiki_talk:Privacy_policy&amp;action=edit"
+  },
+  "Help_talk:Contents": {
+   "timestamp": "20070102153729",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Help_talk:Contents&amp;action=edit"
+  },
+  "Image_talk:NMDCv1.0beta9.png": {
+   "timestamp": "20070204003937",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Image_talk:NMDCv1.0beta9.png&amp;action=edit"
+  },
+  "Talk:$BadPass": {
+   "timestamp": "20060602045030",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:%24BadPass&amp;action=edit"
+  },
+  "Talk:$BotList": {
+   "timestamp": "20060907085751",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:%24BotList&amp;action=edit"
+  },
+  "Talk:$Key": {
+   "timestamp": "20060513091625",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:%24Key&amp;action=edit"
+  },
+  "Talk:$Lock": {
+   "timestamp": "20060721142853",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:%24Lock&amp;action=edit"
+  },
+  "Talk:$LogedIn": {
+   "timestamp": "20060602045047",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:%24LogedIn&amp;action=edit"
+  },
+  "Talk:$OpForceMove": {
+   "timestamp": "20060602024124",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:%24OpForceMove&amp;action=edit"
+  },
+  "Talk:$Quit": {
+   "timestamp": "20060602040912",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:%24Quit&amp;action=edit"
+  },
+  "Talk:$Version": {
+   "timestamp": "20060602045059",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:%24Version&amp;action=edit"
+  },
+  "Talk:2005": {
+   "timestamp": "20060414020526",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:2005&amp;action=edit"
+  },
+  "Talk:Aquila": {
+   "timestamp": "20070204071255",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:Aquila&amp;action=edit"
+  },
+  "Talk:Bad_title": {
+   "timestamp": "20060518031844",
+   "url": "http://dcpp.net:80/wiki/index.php?title=Talk:Bad_title&amp;action=edit"
+  },
+  "Talk:BlackDC": {
+   "timestamp": "20060602102133",
+   "url": "http://dcpp.net:80/wiki/index.php?title=Talk:BlackDC&amp;curid=1893&amp;action=history"
+  },
+  "Talk:BotList": {
+   "timestamp": "20070204142735",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:BotList&amp;action=edit"
+  },
+  "Talk:Chat": {
+   "timestamp": "20060725003523",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:Chat&amp;action=edit"
+  },
+  "Talk:Client-Client_Protocol": {
+   "timestamp": "20061207065344",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:Client-Client_Protocol&amp;action=edit"
+  },
+  "Talk:ClientID": {
+   "timestamp": "20060513091850",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:ClientID&amp;action=edit"
+  },
+  "Talk:CZDCPlusPlus": {
+   "timestamp": "20060518044113",
+   "url": "http://dcpp.net:80/wiki/index.php?title=Talk:CZDCPlusPlus&amp;action=edit"
+  },
+  "Talk:DCDaemon": {
+   "timestamp": "20070204003652",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:DCDaemon&amp;action=edit"
+  },
+  "Talk:DCHPlusPlus": {
+   "timestamp": "20070204112348",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:DCHPlusPlus&amp;action=edit"
+  },
+  "Talk:DCHsharp": {
+   "timestamp": "20060518141945",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:DCHsharp&amp;action=edit"
+  },
+  "Talk:DConnect_Daemon": {
+   "timestamp": "20070210091726",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:DConnect_Daemon&amp;action=edit"
+  },
+  "Talk:DCTC": {
+   "timestamp": "20060518154835",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:DCTC&amp;action=edit"
+  },
+  "Talk:FulDC": {
+   "timestamp": "20060727171117",
+   "url": "http://dcpp.net:80/wiki/index.php?title=Talk:FulDC&amp;action=edit"
+  },
+  "Talk:Hublist_Pinger": {
+   "timestamp": "20060518014643",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:Hublist_Pinger&amp;action=edit"
+  },
+  "Talk:Huffman_Encoded_File_Format": {
+   "timestamp": "20060721143926",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:Huffman_Encoded_File_Format&amp;action=edit"
+  },
+  "Talk:JdbHub": {
+   "timestamp": "20060518121413",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:JdbHub&amp;action=edit"
+  },
+  "Talk:JxHub": {
+   "timestamp": "20060518163135",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:JxHub&amp;action=edit"
+  },
+  "Talk:MDCH": {
+   "timestamp": "20060518102548",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:MDCH&amp;action=edit"
+  },
+  "Talk:MPPS": {
+   "timestamp": "20060518141852",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:MPPS&amp;action=edit"
+  },
+  "Talk:MyHub": {
+   "timestamp": "20070203160838",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:MyHub&amp;action=edit"
+  },
+  "Talk:NAAF": {
+   "timestamp": "20070203213649",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:NAAF&amp;action=edit"
+  },
+  "Talk:Nmdc-hub": {
+   "timestamp": "20070204024520",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:Nmdc-hub&amp;action=edit"
+  },
+  "Talk:NoGetINFO": {
+   "timestamp": "20060414020858",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:NoGetINFO&amp;action=edit"
+  },
+  "Talk:NoHello": {
+   "timestamp": "20060513091756",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:NoHello&amp;action=edit"
+  },
+  "Talk:November_22": {
+   "timestamp": "20060414020943",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:November_22&amp;action=edit"
+  },
+  "Talk:OpenDCd": {
+   "timestamp": "20060518152647",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:OpenDCd&amp;action=edit"
+  },
+  "Talk:Orph": {
+   "timestamp": "20060518125350",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:Orph&amp;action=edit"
+  },
+  "Talk:Phantom": {
+   "timestamp": "20060518121454",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:Phantom&amp;action=edit"
+  },
+  "Talk:Py-dchub": {
+   "timestamp": "20070203160942",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:Py-dchub&amp;action=edit"
+  },
+  "Talk:Qhub": {
+   "timestamp": "20070203132408",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:Qhub&amp;action=edit"
+  },
+  "Talk:RDCPlusPlus": {
+   "timestamp": "20070204100316",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:RDCPlusPlus&amp;action=edit"
+  },
+  "Talk:ReaperHub": {
+   "timestamp": "20060518133638",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:ReaperHub&amp;action=edit"
+  },
+  "Talk:SbHub": {
+   "timestamp": "20060518074922",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:SbHub&amp;action=edit"
+  },
+  "Talk:SdHubPlusPlus": {
+   "timestamp": "20061009214314",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:SdHubPlusPlus&amp;action=edit"
+  },
+  "Talk:SecuredExecutor": {
+   "timestamp": "20060414021232",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:SecuredExecutor&amp;action=edit"
+  },
+  "Talk:Shasta": {
+   "timestamp": "20060719084010",
+   "url": "http://dcpp.net:80/wiki/index.php?title=Talk:Shasta&amp;action=edit"
+  },
+  "Talk:TTH_Hash": {
+   "timestamp": "20070203132700",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:TTH_Hash&amp;action=edit"
+  },
+  "Talk:Unavailable_Hubs": {
+   "timestamp": "20061013014247",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:Unavailable_Hubs&amp;action=edit"
+  },
+  "Talk:Unmaintained_Hubs": {
+   "timestamp": "20070203181226",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:Unmaintained_Hubs&amp;action=edit"
+  },
+  "Talk:UserCommand": {
+   "timestamp": "20060414020949",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:UserCommand&amp;action=edit"
+  },
+  "Talk:UserIP2": {
+   "timestamp": "20060513083432",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:UserIP2&amp;action=edit"
+  },
+  "Talk:Valknut": {
+   "timestamp": "20060518085704",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:Valknut&amp;action=edit"
+  },
+  "Talk:Verlihub": {
+   "timestamp": "20060728050627",
+   "url": "http://dcpp.net:80/wiki/index.php?title=Talk:Verlihub&amp;action=edit"
+  },
+  "Talk:Yhub": {
+   "timestamp": "20060518052132",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:Yhub&amp;action=edit"
+  },
+  "Talk:YnHub": {
+   "timestamp": "20060513091452",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:YnHub&amp;action=edit"
+  },
+  "Talk:ZDCPlusPlus": {
+   "timestamp": "20060518111223",
+   "url": "http://dcpp.net:80/wiki/index.php?title=Talk:ZDCPlusPlus&amp;action=edit"
+  },
+  "Talk:ZionPlusPlusBlue": {
+   "timestamp": "20060509055301",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=Talk:ZionPlusPlusBlue&amp;action=edit"
+  },
+  "User:67.181.168.84": {
+   "timestamp": "20060517171253",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=User:67.181.168.84&amp;action=edit"
+  },
+  "User:84.172.177.16": {
+   "timestamp": "20060526153901",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=User:84.172.177.16&amp;action=edit"
+  },
+  "User:84.238.145.222": {
+   "timestamp": "20060526154033",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=User:84.238.145.222&amp;action=edit"
+  },
+  "User:87.255.1.41": {
+   "timestamp": "20060526153740",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=User:87.255.1.41&amp;action=edit"
+  },
+  "User:Chelu": {
+   "timestamp": "20070205094353",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=User:Chelu&amp;action=edit"
+  },
+  "User:Djx3m": {
+   "timestamp": "20060526153644",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=User:Djx3m&amp;action=edit"
+  },
+  "User_talk:150.203.2.85": {
+   "timestamp": "20070203183154",
+   "url": "http://dcpp.net:80/wiki/index.php?title=User_talk:150.203.2.85&amp;action=edit"
+  },
+  "User_talk:152.78.254.245": {
+   "timestamp": "20060518220323",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=User_talk:152.78.254.245&amp;action=edit"
+  },
+  "User_talk:153.19.227.133": {
+   "timestamp": "20070204071523",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=User_talk:153.19.227.133&amp;action=edit"
+  },
+  "User_talk:193.151.67.138": {
+   "timestamp": "20070206042411",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=User_talk:193.151.67.138&amp;action=edit"
+  },
+  "User_talk:213.235.184.138": {
+   "timestamp": "20070204071534",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=User_talk:213.235.184.138&amp;action=edit"
+  },
+  "User_talk:68.248.228.82": {
+   "timestamp": "20070205142045",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=User_talk:68.248.228.82&amp;action=edit"
+  },
+  "User_talk:69.192.151.83": {
+   "timestamp": "20070204071502",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=User_talk:69.192.151.83&amp;action=edit"
+  },
+  "User_talk:70.242.138.108": {
+   "timestamp": "20060602102102",
+   "url": "http://dcpp.net:80/wiki/index.php?title=User_talk:70.242.138.108&amp;action=edit"
+  },
+  "User_talk:82.234.246.47": {
+   "timestamp": "20060518220226",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=User_talk:82.234.246.47&amp;action=edit"
+  },
+  "User_talk:87.250.125.7": {
+   "timestamp": "20061213085029",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=User_talk:87.250.125.7&amp;action=edit"
+  },
+  "User_talk:88.100.199.74": {
+   "timestamp": "20070203133040",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=User_talk:88.100.199.74&amp;action=edit"
+  },
+  "User_talk:ATD": {
+   "timestamp": "20070204003716",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=User_talk:ATD&amp;action=edit"
+  },
+  "User_talk:Chelu": {
+   "timestamp": "20070204224022",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=User_talk:Chelu&amp;action=edit"
+  },
+  "User_talk:Cologic": {
+   "timestamp": "20060518043832",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=User_talk:Cologic&amp;action=edit"
+  },
+  "User_talk:Jove": {
+   "timestamp": "20070204024557",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=User_talk:Jove&amp;action=edit"
+  },
+  "User_talk:Pseudo": {
+   "timestamp": "20070203161034",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=User_talk:Pseudo&amp;action=edit"
+  },
+  "User_talk:Sandos": {
+   "timestamp": "20070203101624",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=User_talk:Sandos&amp;action=edit"
+  },
+  "User_talk:Tweety": {
+   "timestamp": "20061207065131",
+   "url": "http://www.dcpp.net:80/wiki/index.php?title=User_talk:Tweety&amp;action=edit"
+  },
+  "User_talk:Vylen": {
+   "timestamp": "20060602102222",
+   "url": "http://dcpp.net:80/wiki/index.php?title=User_talk:Vylen&amp;curid=1892&amp;action=history"
+  }
+ }
+}
